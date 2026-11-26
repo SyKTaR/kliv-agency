@@ -1,7 +1,7 @@
 import { defineConfig, loadEnv } from 'vite'
 import { resolve } from 'path'
 import { readFileSync } from 'fs'
-import { prepareContact } from './api/contact-data.mjs'
+import { deliverContact } from './api/contact-data.mjs'
 
 const htmlPartialsPlugin = ({ enableFigmaCapture = false } = {}) => ({
   name: 'html-partials',
@@ -70,41 +70,22 @@ export default defineConfig(({ mode }) => {
         next()
       })
       server.middlewares.use('/api/contact', (req, res) => {
+        // Même logique que la fonction Vercel api/contact.js (Notion + Airtable si configuré).
+        const send = ({ status, json }) => {
+          res.statusCode = status
+          res.setHeader('Content-Type', 'application/json')
+          res.end(JSON.stringify(json))
+        }
         if (req.method !== 'POST') {
-          res.statusCode = 405
-          res.end(JSON.stringify({ error: 'Method not allowed' }))
+          deliverContact({ method: req.method, env }).then(send)
           return
         }
         let body = ''
         req.on('data', chunk => { body += chunk })
         req.on('end', async () => {
-          try {
-            const prepared = prepareContact(JSON.parse(body))
-            res.setHeader('Content-Type', 'application/json')
-            if (prepared.spam) { res.statusCode = 200; res.end(JSON.stringify({ success: true })); return }
-            if (prepared.error) { res.statusCode = 400; res.end(JSON.stringify({ error: prepared.error })); return }
-            const fields = prepared.fields
-
-            const airtableRes = await fetch(
-              'https://api.airtable.com/v0/appQiGvTkB5xty0ev/tblI15PkGslM3g5jW',
-              {
-                method: 'POST',
-                headers: {
-                  Authorization: `Bearer ${env.AIRTABLE_TOKEN}`,
-                  'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({ fields, typecast: true }),
-              }
-            )
-            if (!airtableRes.ok) throw new Error(await airtableRes.text())
-            res.statusCode = 200
-            res.setHeader('Content-Type', 'application/json')
-            res.end(JSON.stringify({ success: true }))
-          } catch (err) {
-            console.error('Airtable error:', err)
-            res.statusCode = 500
-            res.end(JSON.stringify({ error: 'Erreur Airtable' }))
-          }
+          let parsed
+          try { parsed = JSON.parse(body) } catch { parsed = null }
+          send(await deliverContact({ method: 'POST', body: parsed, env }))
         })
       })
     }

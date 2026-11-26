@@ -58,5 +58,5 @@ La référence présente certains contrastes insuffisants pour de petits textes.
 Les scripts de recette sont dans le dossier de mission `qa/` :
 
 - `check-static.py` : métadonnées, JSON-LD, liens, champs, images, contrastes calculés, comparaison des fichiers préexistants.
-- `contact-contract.mjs` : contrôleur formulaire dans un double de DOM et handler API avec fetch simulé ; aucun appel Airtable.
+- `contact-contract.mjs` : contrôleur formulaire dans un double de DOM et handler API avec fetch simulé ; aucun appel Airtable. Version à jour (Notion + Airtable) versionnée dans le dépôt : `tests/contact-contract.mjs`, lancée par `npm test` (voir `api/README.md`).
 - `visual-check.cjs` : recette Playwright préparée pour 1440 / 820 / 390, menu, FAQ, calendrier, formulaire et pages internes. **Non exécutée pendant la mission : accès navigateur refusé.** Les captures et l’audit visuel restent à faire avant validation de la phase 1.

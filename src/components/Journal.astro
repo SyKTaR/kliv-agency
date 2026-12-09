@@ -1,0 +1,105 @@
+---
+import MiniCover from './MiniCover.astro';
+import { ARTICLES } from '../data/articles';
+---
+<section class="section section--grey journal" id="journal" aria-labelledby="journal-title" data-journal>
+  <div class="wrap">
+    <header class="sec-head">
+      <h2 id="journal-title" class="display h-sec" data-split>Le journal</h2>
+      <p class="lead" data-reveal>Des conseils simples sur le web, le design et l’IA, publiés en même temps que nos posts LinkedIn.</p>
+    </header>
+
+    <div class="jgrid" data-jgrid>
+      <!-- lecteur d’article : s’ouvre à la place des cartes, le reste se décale dessous -->
+      <div class="reader" data-reader hidden>
+        <div class="reader__bar">
+          <div class="reader__left">
+            <a class="reader__back" href="/journal/" data-reader-close>←  <span class="reader__back-l">Tous les articles</span><span class="reader__back-s">Journal</span></a>
+            <span class="reader__sep" aria-hidden="true">/</span>
+            <span class="pill pill--grey reader__cat" data-reader-cat></span>
+          </div>
+          <div class="reader__right">
+            <span class="reader__read" data-reader-read></span>
+            <button class="reader__close" type="button" aria-label="Fermer l’article" data-reader-close>
+              <svg width="11" height="11" viewBox="0 0 11 11" aria-hidden="true"><path d="M1 1l9 9M10 1l-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <span class="reader__progress" data-reader-progress></span>
+        </div>
+        <div class="reader__scroll" data-reader-scroll tabindex="-1">
+          <div class="reader__inner" data-reader-inner></div>
+        </div>
+      </div>
+
+      {ARTICLES.map((a) => (
+        <a class="jcard" href={`/journal/${a.slug}/`} data-article-link={a.slug} data-reveal>
+          <span class="jcard__cover"><MiniCover kind={a.mini} /></span>
+          <span class="jcard__body">
+            <span class="jcard__meta"><span class="pill pill--grey">{a.cat}</span><span>{a.dateLabel}</span></span>
+            <strong class="jcard__title">{a.title}</strong>
+            <span class="jcard__desc">{a.excerpt}</span>
+            <span class="link">Lire l’article <span class="arr">→</span></span>
+          </span>
+        </a>
+      ))}
+    </div>
+
+    <a class="link journal__all" href="/journal/">Voir tous les articles <span class="arr">→</span></a>
+  </div>
+</section>
+
+<style is:global>
+.journal .wrap{display:flex;flex-direction:column}
+.jgrid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--gutter)*-1);padding:0 var(--gutter) 4px;scrollbar-width:none;overscroll-behavior-x:contain;scroll-padding-inline:var(--gutter)}
+.jgrid::-webkit-scrollbar{display:none}
+@media (min-width:900px){.jgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;overflow:visible;margin:0;padding:0}}
+.jcard{flex:0 0 300px;scroll-snap-align:start;display:flex;flex-direction:column;gap:14px;background:#fff;border-radius:22px;padding:8px 8px 20px;transition:transform .45s var(--ease-out),box-shadow .45s var(--ease-out)}
+@media (min-width:900px){.jcard{gap:0;border-radius:24px;padding:10px 10px 26px}}
+.jcard:hover{transform:translateY(-4px);box-shadow:0 28px 50px -34px rgba(0,0,0,.35)}
+.jcard__cover{position:relative;display:block;aspect-ratio:337/190;border-radius:14px;overflow:hidden}
+@media (min-width:900px){.jcard__cover{border-radius:16px}}
+.jcard:hover .mini__chip{animation:chip 1.4s var(--ease) var(--d,0s) infinite alternate}
+.jcard:hover .mini__cta{animation:pulse 1.2s var(--ease) infinite alternate}
+@keyframes chip{to{transform:translateY(-6px)}}
+@keyframes pulse{to{filter:brightness(1.15);transform:scaleX(1.06)}}
+.jcard__body{display:flex;flex-direction:column;gap:8px;padding:0 8px}
+@media (min-width:900px){.jcard__body{gap:10px;padding:22px 16px 0}}
+.jcard__meta{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mute)}
+@media (min-width:900px){.jcard__meta{gap:8px}}
+.jcard__title{font-weight:600;font-size:18px;line-height:24px}
+@media (min-width:900px){.jcard__title{font-size:20px;line-height:26px}}
+.jcard__desc{font-size:14px;line-height:21px;color:var(--mute)}
+@media (min-width:900px){.jcard__desc{line-height:22px}}
+.journal__all{align-self:center;margin-top:32px}
+@media (min-width:900px){.journal__all{margin-top:56px}}
+/* état « lecture » : l’article prend toute la largeur, les autres cartes passent dessous */
+@media (min-width:900px){
+ .jgrid.is-reading{grid-template-columns:1fr 1fr}
+ .jgrid.is-reading .reader{grid-column:1/-1}
+ .jgrid.is-reading .jcard.is-current{display:none}
+}
+
+/* lecteur */
+.reader{position:fixed;inset:0;z-index:60;background:#fff;display:flex;flex-direction:column;overflow:hidden}
+.reader[hidden]{display:none}
+@media (min-width:900px){.reader{position:relative;inset:auto;z-index:auto;border-radius:24px;height:min(720px,calc(100vh - 150px));box-shadow:0 30px 60px -45px rgba(0,0,0,.4)}}
+.reader__bar{position:relative;flex:none;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 16px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.96)}
+@media (min-width:900px){.reader__bar{height:64px;padding:0 24px}}
+.reader__left{display:flex;align-items:center;gap:12px;min-width:0}
+.reader__back{font-weight:500;font-size:14px;color:var(--mute);white-space:pre;transition:color .2s}
+.reader__back:hover{color:var(--ink)}
+.reader__back-l,.reader__sep,.reader__cat,.reader__read{display:none}
+@media (min-width:900px){.reader__back{color:var(--ink)}.reader__back-l,.reader__sep,.reader__cat,.reader__read{display:inline-flex}.reader__back-s{display:none}}
+.reader__sep{color:var(--mute);font-size:14px}
+.reader__cat{font-size:12px}
+.reader__right{display:flex;align-items:center;gap:16px}
+.reader__read{font-size:13px;color:var(--mute)}
+.reader__close{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:inset 0 0 0 1px var(--line);transition:background-color .2s,transform .3s var(--ease)}
+.reader__close:hover{background:var(--grey);transform:rotate(90deg)}
+.reader__progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--blue);transform:scaleX(0);transform-origin:left}
+.reader__scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+.reader__inner{padding:24px 16px 56px}
+@media (min-width:900px){.reader__inner{padding:48px 32px 72px}.reader .art{--aside-top:24px}}
+.reader .art__head{padding-top:0}
+body.is-reading-m{overflow:hidden}
+</style>

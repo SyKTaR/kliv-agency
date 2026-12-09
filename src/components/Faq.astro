@@ -1,0 +1,48 @@
+---
+import { FAQ } from '../data/site';
+const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+---
+<section class="section faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq__wrap">
+    <div class="faq__intro">
+      <h2 id="faq-title" class="display h-sec" data-split>Vos questions</h2>
+      <p class="lead" data-reveal>Une autre question ? On vous répond sous 48 h.</p>
+      <a class="link" href="#contact" data-contact-mode="msg" data-reveal>Nous écrire <span class="arr">→</span></a>
+    </div>
+    <div class="faq__list" data-faq>
+      {FAQ.map(([q, a], i) => (
+        <details class="qa" open={i === 0} data-reveal>
+          <summary><span class="qa__q">{q}</span><span class="qa__ic" aria-hidden="true"><i></i><i></i></span></summary>
+          <div class="qa__a"><p>{a}</p></div>
+        </details>
+      ))}
+    </div>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+</section>
+
+<style is:global>
+.faq__wrap{display:flex;flex-direction:column;gap:32px}
+@media (min-width:900px){.faq__wrap{flex-direction:row;gap:80px}}
+.faq__intro{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+@media (min-width:900px){.faq__intro{width:360px;flex:none;gap:18px}.faq__intro .lead{max-width:320px;font-size:16px;line-height:25px}}
+.faq__list{flex:1}
+.qa{border-bottom:1px solid var(--line)}
+.qa summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0;cursor:pointer}
+@media (min-width:900px){.qa summary{padding:24px 0}}
+.qa summary::-webkit-details-marker{display:none}
+.qa__q{font-weight:600;font-size:17px;line-height:24px}
+@media (min-width:900px){.qa__q{font-weight:500;font-size:18px}}
+.qa__ic{position:relative;width:28px;height:28px;border-radius:50%;flex:none;background:#fff;box-shadow:inset 0 0 0 1px var(--line);transition:background-color .3s var(--ease),box-shadow .3s}
+@media (min-width:900px){.qa__ic{background:var(--grey);box-shadow:none}}
+.qa__ic i{position:absolute;left:50%;top:50%;width:10px;height:1.6px;margin:-.8px 0 0 -5px;border-radius:2px;background:var(--ink);transition:transform .35s var(--ease),background-color .3s}
+.qa__ic i:last-child{transform:rotate(90deg)}
+.qa[open] .qa__ic{background:var(--ink);box-shadow:none}
+.qa[open] .qa__ic i{background:#fff}
+.qa[open] .qa__ic i:last-child{transform:rotate(0)}
+.qa summary:hover .qa__ic{box-shadow:inset 0 0 0 1px #c9c9c4}
+.qa__a{overflow:hidden}
+.qa[open] summary{padding-bottom:10px}
+.qa__a p{padding:0 44px 18px 0;font-size:15px;line-height:23px;color:var(--mute)}
+@media (min-width:900px){.qa[open] summary{padding-bottom:12px}.qa__a p{padding:0 40px 24px 0;line-height:24px}}
+</style>

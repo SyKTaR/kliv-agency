@@ -1,0 +1,58 @@
+---
+import '../styles/global.css';
+import '../styles/article.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogType?: 'website' | 'article';
+  jsonLd?: Record<string, unknown>[];
+  home?: boolean;
+}
+const { title, description = SITE.description, ogType = 'website', jsonLd = [], home = false } = Astro.props;
+const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} — Design d’interfaces, sites web, SEO et IA`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const org = {
+  '@context': 'https://schema.org', '@type': 'ProfessionalService', name: SITE.name, url: SITE.url,
+  email: SITE.email, description: SITE.description, areaServed: 'Île-de-France',
+  address: { '@type': 'PostalAddress', addressRegion: 'Seine-et-Marne', addressCountry: 'FR' },
+  founder: { '@type': 'Person', name: 'Lucas', jobTitle: 'Fondateur et designer' },
+};
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify([org, ...jsonLd])} />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+  </head>
+  <body data-home={home ? '' : undefined}>
+    <a class="skip" href="#contenu">Aller au contenu</a>
+    <Navbar home={home} />
+    <main id="contenu">
+      <slot />
+    </main>
+    <Footer home={home} />
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>

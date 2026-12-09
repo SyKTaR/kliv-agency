@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import MiniCover from '../../components/MiniCover.astro';
+import { ARTICLES } from '../../data/articles';
+---
+<Base title="Le journal" description="Des conseils simples sur le web, le design et l’IA, par Lucas, fondateur de Kliv Agency.">
+  <section class="section journal-page">
+    <div class="wrap">
+      <header class="sec-head">
+        <h1 class="display h-sec" data-split>Le journal</h1>
+        <p class="lead">Des conseils simples sur le web, le design et l’IA, publiés en même temps que nos posts LinkedIn.</p>
+      </header>
+      <div class="jlist">
+        {ARTICLES.map((a) => (
+          <a class="jcard" href={`/journal/${a.slug}/`} data-reveal>
+            <span class="jcard__cover"><MiniCover kind={a.mini} /></span>
+            <span class="jcard__body">
+              <span class="jcard__meta"><span class="pill pill--grey">{a.cat}</span><span>{a.dateLabel} · {a.read} de lecture</span></span>
+              <strong class="jcard__title">{a.title}</strong>
+              <span class="jcard__desc">{a.excerpt}</span>
+              <span class="link">Lire l’article <span class="arr">→</span></span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+.journal-page{padding-top:calc(var(--nav-h) + 48px);background:var(--grey);min-height:80vh}
+@media (min-width:1200px){.journal-page{padding-top:200px}}
+.jlist{display:grid;gap:16px}
+@media (min-width:700px){.jlist{grid-template-columns:1fr 1fr;gap:24px}}
+@media (min-width:1024px){.jlist{grid-template-columns:repeat(3,1fr)}}
+.jlist .jcard{flex:none}
+</style>

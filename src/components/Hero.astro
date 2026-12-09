@@ -1,0 +1,63 @@
+---
+---
+<section class="hero" id="top" aria-labelledby="hero-title" data-hero>
+  <div class="hero__bg" aria-hidden="true">
+    <span class="hero__halo" data-halo></span>
+    <span class="hero__light hero__light--l"></span>
+    <span class="hero__light hero__light--r"></span>
+    <span class="hero__grain"></span>
+  </div>
+
+  <div class="hero__content wrap">
+    <h1 id="hero-title" class="display hero__title" data-split>Des interfaces claires qui font avancer vos projets</h1>
+    <p class="hero__sub" data-reveal>Kliv dessine les interfaces de vos apps, outils et logiciels, puis vos sites, votre référencement et vos automatisations. Un designer dirige votre projet, des agents IA l’épaulent au quotidien.</p>
+    <div class="hero__cta" data-reveal>
+      <a class="btn btn--hero" href="#contact" data-contact-mode="msg">Démarrer un projet</a>
+      <a class="link" href="#services">Voir nos services <span class="arr">→</span></a>
+    </div>
+  </div>
+
+  <div class="hero__visual wrap" data-reveal>
+    <div class="scene scene--hero" data-scene="hero" data-scene-m="hero-m" role="img"
+      aria-label="Animation : Lucas et deux agents IA conçoivent ensemble l’interface d’un CRM dans Figma."></div>
+  </div>
+</section>
+
+<style is:global>
+.hero{position:relative;padding-top:calc(var(--nav-h) + 26px);isolation:isolate}
+@media (min-width:1200px){.hero{padding-top:192px}}
+/* fond : de l’en-tête jusqu’au milieu du visuel (comme la maquette) */
+.hero{--vis-w:min(1120px, 100vw - 2*var(--gutter));--vis-h:calc(var(--vis-w)*680/1120);--hv-pb:40px}
+@media (min-width:768px){.hero{--hv-pb:64px}}@media (min-width:1200px){.hero{--hv-pb:120px}}
+@media (max-width:767px){.hero{--vis-h:calc(var(--vis-w)*460/358)}}
+.hero__bg{position:absolute;z-index:-1;left:8px;right:8px;top:8px;bottom:calc(var(--hv-pb) + var(--vis-h)/2);border-radius:28px;overflow:hidden;background:linear-gradient(180deg,#ecedef 0%,#f4f4f2 100%);box-shadow:inset 0 0 0 1px var(--line)}
+@media (min-width:1200px){.hero__bg{left:12px;right:12px;top:12px;border-radius:32px}}
+.hero__halo{position:absolute;left:50%;top:0;width:min(920px,110vw);aspect-ratio:920/560;margin-left:calc(min(920px,110vw)/-2);margin-top:-260px;border-radius:50%;background:rgba(1,126,255,.16);filter:blur(90px);will-change:transform}
+@media (max-width:767px){.hero__halo{width:300px;margin-left:-150px;margin-top:-170px;aspect-ratio:1;background:rgba(1,126,255,.18);filter:blur(45px)}}
+.hero__light{position:absolute;width:560px;height:420px;border-radius:50%;background:#fff;opacity:.55;filter:blur(80px)}
+.hero__light--l{left:-4%;top:120px}.hero__light--r{right:-4%;top:180px}
+@media (max-width:767px){.hero__light{width:260px;height:220px;filter:blur(40px)}.hero__light--l{left:-120px;top:120px}.hero__light--r{right:-110px;top:200px}}
+.hero__grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero__content{display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px}
+@media (min-width:1200px){.hero__content{gap:28px}}
+.hero__title{font-size:40px;line-height:44px;max-width:342px}
+@media (min-width:480px){.hero__title{max-width:560px;font-size:52px;line-height:56px}}
+@media (min-width:1024px){.hero__title{max-width:900px;font-size:76px;line-height:80px}}
+.hero__title .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em}
+.hero__title .w>span{display:inline-block}
+.hero__sub{color:var(--mute);font-size:16px;line-height:25px;max-width:342px}
+@media (min-width:480px){.hero__sub{max-width:560px}}
+@media (min-width:1024px){.hero__sub{max-width:640px;font-size:19px;line-height:30px}}
+.hero__cta{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%;padding:4px 0 8px}
+.hero__cta .btn{width:100%;max-width:420px;padding-block:15px}
+@media (min-width:640px){.hero__cta{flex-direction:row;justify-content:center;gap:28px;width:auto;padding:0}.hero__cta .btn{width:auto;padding-block:11px}}
+.hero__visual{margin-top:18px;padding-bottom:var(--hv-pb)}
+@media (min-width:1200px){.hero__visual{margin-top:80px}}
+.scene{position:relative;width:100%;overflow:hidden;background:var(--grey2)}
+.scene--hero{aspect-ratio:358/460}@media (min-width:768px){.scene--hero{aspect-ratio:1120/680}}
+.scene--svc{aspect-ratio:358/260}@media (min-width:768px){.scene--svc{aspect-ratio:552/400}}
+.scene--hero{border-radius:22px;background:#eaf2ff;box-shadow:0 40px 80px -50px rgba(1,60,140,.35)}
+@media (min-width:768px){.scene--hero{border-radius:28px}}
+@media (max-width:767px){.scene--hero{background:#ebebe8;box-shadow:none}}
+.scene .scene__stage{will-change:transform}
+</style>

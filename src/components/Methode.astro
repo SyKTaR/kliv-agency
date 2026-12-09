@@ -1,0 +1,48 @@
+---
+import { STEPS } from '../data/site';
+---
+<section class="section methode" id="methode" aria-labelledby="methode-title">
+  <div class="wrap">
+    <header class="sec-head">
+      <h2 id="methode-title" class="display h-sec" data-split>Comment on travaille</h2>
+      <p class="lead" data-reveal>Une méthode simple et la même pour chaque projet. Vous validez chaque étape importante.</p>
+    </header>
+    <ol class="steps" data-steps>
+      {STEPS.map(([n, t, x], i) => (
+        <li class="step" data-reveal>
+          <span class="step__mark"><span class="step__num">{n}</span></span>
+          <div class="step__txt">
+            <span class="step__n">{n}</span>
+            <h3 class="step__t">{t}</h3>
+            <p class="step__x">{x}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style is:global>
+.steps{display:flex;flex-direction:column}
+.step{display:flex;gap:16px;position:relative}
+.step__mark{display:flex;flex-direction:column;align-items:center;flex:none}
+.step__num{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:12px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);transition:background-color .4s,color .4s,box-shadow .4s}
+.step:first-child .step__num,.step.is-on .step__num{background:var(--ink);color:#fff;box-shadow:none}
+.step:not(:last-child) .step__mark::after{content:"";flex:1;width:1px;background:var(--line);margin-top:6px}
+.step__txt{display:flex;flex-direction:column;gap:6px;padding:6px 0 28px}
+.step:last-child .step__txt{padding-bottom:0}
+.step__n{display:none}
+.step__t{font-weight:600;font-size:20px;line-height:1.3}
+.step__x{font-size:15px;line-height:23px;color:var(--mute)}
+@media (min-width:900px){
+ .steps{flex-direction:row;gap:24px}
+ .step{flex:1;display:block;padding-top:28px;border-top:1px solid var(--line)}
+ .step::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform 1s var(--ease)}
+ .step:first-child::before,.step.is-on::before{transform:scaleX(1)}
+ .step__mark{display:none}
+ .step__txt{gap:14px;padding:0}
+ .step__n{display:block;font-weight:500;font-size:13px;color:var(--mute)}
+ .step__t{font-size:22px;letter-spacing:-.4px}
+ .step__x{line-height:24px}
+}
+</style>

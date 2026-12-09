@@ -1,0 +1,347 @@
+[
+ {
+  "cat": "Branding",
+  "read": "5 min",
+  "title": "Votre logo n’est pas votre marque",
+  "lead": "Beaucoup d’entreprises pensent avoir une marque parce qu’elles ont un logo. C’est un peu comme croire qu’on a une maison parce qu’on a une porte d’entrée. Voici ce qui fait vraiment une marque, et comment la rendre cohérente sans y passer des mois.",
+  "cover": "cover1m",
+  "toc": [
+   "Le logo signe, il ne parle pas",
+   "Ce qui compose une marque",
+   "Le piège du logo refait",
+   "Par où commencer",
+   "À retenir"
+  ],
+  "blocks": [
+   {
+    "t": "h2",
+    "x": "Le logo signe, il ne parle pas"
+   },
+   {
+    "t": "p",
+    "x": "Un logo sert à une chose : qu’on vous reconnaisse. Il signe vos supports, il rassure, il aide à vous retrouver. Mais il ne dit presque rien de ce que vous faites, de votre façon de travailler ou de la raison pour laquelle on devrait vous choisir."
+   },
+   {
+    "t": "p",
+    "x": "Ce que vos clients retiennent, c’est l’ensemble : le ton de vos messages, la clarté de votre site, la façon dont vous répondez, la qualité d’un devis. Le logo n’en est que la partie visible."
+   },
+   {
+    "t": "fig",
+    "f": "figIcebergM",
+    "h": 300,
+    "cap": "Le logo dépasse de la surface. Tout ce qui le porte se trouve en dessous."
+   },
+   {
+    "t": "h2",
+    "x": "Ce qui compose vraiment une marque"
+   },
+   {
+    "t": "p",
+    "x": "Une marque solide repose sur quelques éléments simples, définis une fois et appliqués partout."
+   },
+   {
+    "t": "cards",
+    "items": [
+     {
+      "n": "01",
+      "h": "Un positionnement clair",
+      "x": "Pour qui vous travaillez, et ce que vous faites mieux que les autres."
+     },
+     {
+      "n": "02",
+      "h": "Un ton de voix",
+      "x": "Tutoiement ou vouvoiement, phrases courtes ou longues, humour ou sobriété."
+     },
+     {
+      "n": "03",
+      "h": "Des couleurs et des typographies",
+      "x": "Deux ou trois de chaque, pas plus, utilisées toujours de la même façon."
+     },
+     {
+      "n": "04",
+      "h": "Des supports cohérents",
+      "x": "Site, devis, signature mail, réseaux, factures : tout doit se ressembler."
+     }
+    ]
+   },
+   {
+    "t": "quote",
+    "x": "Une marque, ce n’est pas ce que vous dites de vous. C’est ce que les autres en retiennent."
+   },
+   {
+    "t": "h2",
+    "x": "Le piège du logo refait tous les trois ans"
+   },
+   {
+    "t": "p",
+    "x": "Quand quelque chose ne fonctionne pas, le réflexe est souvent de refaire le logo. On change de couleur, on modernise la forme, et six mois plus tard le problème est toujours là. Parce que le problème n’était pas le logo : c’était un site confus, un discours flou ou des supports qui ne se ressemblent pas."
+   },
+   {
+    "t": "p",
+    "x": "Avant de toucher au logo, posez vos supports côte à côte. S’ils semblent venir de trois entreprises différentes, c’est là qu’il faut agir."
+   },
+   {
+    "t": "fig",
+    "f": "figTouchM",
+    "h": 320,
+    "cap": "Site, devis, signature, réseaux : une seule marque, reconnaissable partout."
+   },
+   {
+    "t": "h2",
+    "x": "Par où commencer"
+   },
+   {
+    "t": "p",
+    "x": "Pas besoin d’un livre de marque de 80 pages. Pour une petite entreprise, une seule page suffit souvent :"
+   },
+   {
+    "t": "check",
+    "items": [
+     "Une phrase| qui dit ce que vous faites, et pour qui.",
+     "Vos couleurs,| avec leurs codes.",
+     "Vos deux typographies| et où les utiliser.",
+     "Trois mots| qui décrivent votre ton.",
+     "Les versions de votre logo| et leurs usages."
+    ]
+   },
+   {
+    "t": "p",
+    "x": "Avec ça, n’importe qui peut produire un support qui vous ressemble : vous, un salarié, un prestataire ou une IA."
+   },
+   {
+    "t": "callout",
+    "h": "À retenir",
+    "x": "Votre logo vous signe. Votre marque, c’est tout le reste : ce que vous dites, comment vous le dites, et ce que vivent vos clients. Soignez l’ensemble avant de retoucher le symbole."
+   }
+  ],
+  "cta": {
+   "title": "Votre marque est-elle cohérente partout ?",
+   "text": "On regarde vos supports ensemble et on vous dit, en 30 minutes, ce qui mérite d’être harmonisé en priorité."
+  },
+  "others": [
+   {
+    "title": "6 détails qui font fuir vos visiteurs",
+    "cat": "Web design",
+    "read": null
+   },
+   {
+    "title": "Votre signature mail est une vitrine",
+    "cat": "Conseil",
+    "read": null
+   }
+  ]
+ },
+ {
+  "cat": "Web design",
+  "read": "6 min",
+  "title": "6 détails qui font fuir vos visiteurs",
+  "lead": "Un visiteur quitte rarement un site pour une seule grosse raison. Il part à cause d’une accumulation de petites frictions, souvent invisibles pour ceux qui l’ont conçu. En voici six, et comment les corriger.",
+  "cover": "cover2m",
+  "toc": [
+   "Une page trop lente",
+   "Un message flou",
+   "Des boutons qui ne disent rien",
+   "Un mobile négligé",
+   "Des pop-ups trop pressés",
+   "Un contact introuvable",
+   "La checklist"
+  ],
+  "blocks": [
+   {
+    "t": "p",
+    "x": "Vous connaissez votre site par cœur. C’est justement le problème : vous ne le voyez plus comme quelqu’un qui le découvre. Voici ce qu’un nouveau visiteur remarque dans ses premières secondes, et qui suffit à le faire partir."
+   },
+   {
+    "t": "h2",
+    "n": 1,
+    "x": "Une page qui met trop de temps à s’afficher"
+   },
+   {
+    "t": "p",
+    "x": "Selon Google, quand le temps de chargement passe d’une à trois secondes, la probabilité qu’un visiteur reparte augmente de 32 %. À cinq secondes, elle augmente de 90 %. Images trop lourdes, scripts inutiles, hébergement au rabais : chaque détail se paie."
+   },
+   {
+    "t": "fig",
+    "f": "figSpeedM",
+    "h": 220,
+    "cap": "Source : Google, étude sur le comportement des visiteurs mobiles."
+   },
+   {
+    "t": "h2",
+    "n": 2,
+    "x": "Un message flou en haut de page"
+   },
+   {
+    "t": "p",
+    "x": "En arrivant, le visiteur se pose trois questions : qu’est-ce que c’est, est-ce pour moi, et que dois-je faire ? Si votre titre dit « Bienvenue sur notre site » ou « Des solutions innovantes », il n’a aucune réponse. Dites ce que vous faites, et pour qui, en une phrase."
+   },
+   {
+    "t": "h2",
+    "n": 3,
+    "x": "Des boutons qui ne disent pas où ils mènent"
+   },
+   {
+    "t": "p",
+    "x": "« En savoir plus », « Découvrir », « Cliquez ici » : ces boutons obligent à deviner. Un bon bouton annonce ce qui va se passer : « Réserver un appel de 30 min », « Voir les tarifs », « Recevoir le guide »."
+   },
+   {
+    "t": "fig",
+    "f": "figButtonsM",
+    "h": 260,
+    "cap": "Même emplacement, même couleur. Seul le texte change, et avec lui le nombre de clics."
+   },
+   {
+    "t": "h2",
+    "n": 4,
+    "x": "Un site pensé pour l’ordinateur, subi sur mobile"
+   },
+   {
+    "t": "p",
+    "x": "La majorité des visites se fait aujourd’hui sur téléphone. Textes minuscules, boutons collés les uns aux autres, menus qui débordent : sur un petit écran, chaque défaut est amplifié. Le meilleur test reste le plus simple : parcourez votre site avec votre téléphone, d’une seule main."
+   },
+   {
+    "t": "fig",
+    "f": "figMobileM",
+    "h": 340,
+    "cap": "La même page, avant et après une vraie conception mobile."
+   },
+   {
+    "t": "h2",
+    "n": 5,
+    "x": "Des pop-ups qui arrivent trop tôt"
+   },
+   {
+    "t": "p",
+    "x": "Une fenêtre qui réclame votre email avant même qu’on ait lu une ligne, une bannière de cookies qui cache la moitié de l’écran, un chat qui s’ouvre tout seul. Laissez le visiteur respirer : proposez au bon moment, pas dès la première seconde."
+   },
+   {
+    "t": "h2",
+    "n": 6,
+    "x": "Aucun moyen simple de vous contacter"
+   },
+   {
+    "t": "p",
+    "x": "Un formulaire de douze champs, un numéro introuvable, une page contact cachée dans le pied de page. Si quelqu’un a envie de vous écrire, ne le faites pas chercher : un bouton visible, un formulaire court, et si possible la réservation d’un créneau en direct."
+   },
+   {
+    "t": "quote",
+    "x": "Vos visiteurs ne vous diront jamais pourquoi ils sont partis. Ils partent, c’est tout."
+   },
+   {
+    "t": "callout",
+    "h": "La checklist en 2 minutes",
+    "x": "Ouvrez votre site sur votre téléphone et vérifiez qu’il s’affiche en moins de trois secondes, qu’on comprend ce que vous faites sans faire défiler, que chaque bouton dit où il mène, qu’aucun pop-up ne coupe la lecture, et qu’on peut vous contacter en un clic."
+   }
+  ],
+  "cta": {
+   "title": "Votre site fait-il fuir vos visiteurs ?",
+   "text": "On le parcourt avec vous en 30 minutes et on vous liste les corrections qui comptent vraiment, par ordre de priorité."
+  },
+  "others": [
+   {
+    "title": "Votre logo n’est pas votre marque",
+    "cat": "Branding",
+    "read": null
+   },
+   {
+    "title": "Votre signature mail est une vitrine",
+    "cat": "Conseil",
+    "read": null
+   }
+  ]
+ },
+ {
+  "cat": "Conseil",
+  "read": "4 min",
+  "title": "Votre signature mail est une vitrine",
+  "lead": "Vous envoyez sans doute des dizaines d’emails par semaine. Chacun se termine par le même bloc, lu par vos clients, vos prospects et vos partenaires. C’est probablement le support de marque que vous diffusez le plus, et souvent celui qu’on soigne le moins.",
+  "cover": "cover3m",
+  "toc": [
+   "Le support qu’on oublie",
+   "Ce qu’elle doit contenir",
+   "Les erreurs courantes",
+   "Une signature pour toute l’équipe",
+   "À retenir"
+  ],
+  "blocks": [
+   {
+    "t": "h2",
+    "x": "Le support qu’on oublie"
+   },
+   {
+    "t": "p",
+    "x": "On passe des semaines sur un site, des heures sur une plaquette, et la signature mail est bricolée en cinq minutes dans les réglages d’Outlook. Résultat : une police différente selon le logiciel, une image qui ne s’affiche pas, une citation inspirante qui n’a rien à faire là."
+   },
+   {
+    "t": "p",
+    "x": "Pourtant, c’est souvent le premier contact concret avec vous. Un prospect qui reçoit votre devis lit aussi votre signature, et il s’en fait une idée."
+   },
+   {
+    "t": "fig",
+    "f": "figBeforeAfterM",
+    "h": 454,
+    "cap": "En haut, ce qu’on reçoit souvent. En bas, la même information, lisible en un coup d’œil."
+   },
+   {
+    "t": "h2",
+    "x": "Ce qu’une bonne signature contient"
+   },
+   {
+    "t": "p",
+    "x": "L’essentiel tient en quatre éléments. Le reste est facultatif : un lien de prise de rendez-vous peut être très utile, six icônes de réseaux sociaux beaucoup moins."
+   },
+   {
+    "t": "fig",
+    "f": "figAnatomyM",
+    "h": 260,
+    "cap": "Quatre éléments suffisent, alignés et dans vos couleurs."
+   },
+   {
+    "t": "h2",
+    "x": "Les erreurs les plus courantes"
+   },
+   {
+    "t": "list",
+    "items": [
+     "Une signature en image :| elle ne s’affiche pas toujours, et personne ne peut copier votre numéro.",
+     "Trop d’informations :| adresse, deux téléphones, fax, cinq réseaux et des mentions légales.",
+     "Des couleurs et des polices| qui ne sont pas celles de votre marque.",
+     "Une signature différente| pour chaque personne de l’équipe."
+    ]
+   },
+   {
+    "t": "quote",
+    "x": "Une signature réussie ne se remarque pas. Elle rassure, puis elle s’efface."
+   },
+   {
+    "t": "h2",
+    "x": "Une signature pour toute l’équipe"
+   },
+   {
+    "t": "p",
+    "x": "Si vous êtes plusieurs, la cohérence compte autant que le design. Une même structure, les mêmes couleurs, et un modèle que chacun installe en deux clics. C’est le genre de détail qui fait passer une petite structure pour une entreprise organisée."
+   },
+   {
+    "t": "callout",
+    "h": "À retenir",
+    "x": "Quatre éléments, vos couleurs, du texte plutôt qu’une image, et le même modèle pour toute l’équipe. Votre signature fera le reste, des centaines de fois par semaine."
+   }
+  ],
+  "cta": {
+   "title": "Envie d’une signature à votre image ?",
+   "text": "On la dessine avec votre marque, on la teste sur Gmail, Outlook et mobile, et on vous livre un modèle prêt à installer pour toute l’équipe."
+  },
+  "others": [
+   {
+    "title": "Votre logo n’est pas votre marque",
+    "cat": "Branding",
+    "read": null
+   },
+   {
+    "title": "6 détails qui font fuir vos visiteurs",
+    "cat": "Web design",
+    "read": null
+   }
+  ]
+ }
+]

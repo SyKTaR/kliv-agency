@@ -1,0 +1,239 @@
+---
+import { SITE } from '../data/site';
+const projets = ['Design d’interface', 'Site sur mesure', 'SEO & GEO', 'Automatisations & IA', 'Autre'];
+const tick = '<svg viewBox="0 0 20 14" width="20" height="14" aria-hidden="true"><path d="M1 7l6 6L19 1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+---
+<section class="section section--grey contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <header class="sec-head">
+      <h2 id="contact-title" class="display h-sec" data-split>Parlons de votre projet</h2>
+      <p class="lead" data-reveal>Un message ou un appel de 30 min, c’est vous qui choisissez. Réponse sous 48 h, et les créneaux affichés sont ceux de l’agenda de Lucas.</p>
+    </header>
+
+    <div class="cbox" data-contact data-mode="msg" data-reveal>
+      <div class="cbox__bar">
+        <div class="seg" role="tablist" aria-label="Type de prise de contact">
+          <span class="seg__thumb" aria-hidden="true"></span>
+          <button class="seg__b" role="tab" type="button" id="tab-msg" aria-controls="panel-msg" aria-selected="true" data-tab="msg">Écrire un message</button>
+          <button class="seg__b" role="tab" type="button" id="tab-rdv" aria-controls="panel-rdv" aria-selected="false" data-tab="rdv" tabindex="-1">Réserver un appel</button>
+        </div>
+        <p class="cbox__note"><span class="dot dot--blue"></span><span data-note-msg>Réponse sous 48 h</span><span data-note-rdv hidden>Appel de 30 min, en visio</span></p>
+      </div>
+
+      <div class="cbox__panels">
+        <!-- 1. Formulaire -->
+        <div class="panel" id="panel-msg" role="tabpanel" aria-labelledby="tab-msg" data-panel="form">
+          <form class="cform" action="/api/contact/" method="post" data-contact-form novalidate>
+            <div class="cform__row">
+              <label class="field"><span>Nom complet</span><input name="nom" autocomplete="name" placeholder="Votre nom" required /></label>
+              <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" placeholder="vous@entreprise.fr" required /></label>
+            </div>
+            <div class="cform__row">
+              <label class="field"><span>Entreprise</span><input name="entreprise" autocomplete="organization" placeholder="Nom de votre structure" /></label>
+              <label class="field field--select"><span>Budget estimé</span>
+                <select name="budget">
+                  <option>Moins de 3 000 €</option>
+                  <option selected>Entre 3 000 et 8 000 €</option>
+                  <option>Entre 8 000 et 15 000 €</option>
+                  <option>Plus de 15 000 €</option>
+                  <option>Je ne sais pas encore</option>
+                </select>
+                <svg class="field__chev" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </label>
+            </div>
+            <fieldset class="chips">
+              <legend>Votre projet</legend>
+              <div class="chips__list">
+                {projets.map((p, i) => <label class="chip"><input type="radio" name="projet" value={p} checked={i === 0} /><span>{p}</span></label>)}
+              </div>
+            </fieldset>
+            <label class="field field--area"><span>Votre message</span><textarea name="message" rows="4" placeholder="Parlez-nous de votre projet, de vos délais et de ce qui vous bloque aujourd’hui…" required></textarea></label>
+            <input class="hp" type="text" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <div class="cform__foot">
+              <p>Vos informations servent uniquement à vous répondre.</p>
+              <button class="btn btn--lg" type="submit" data-submit>Envoyer le message</button>
+            </div>
+            <p class="cform__err" role="alert" data-form-err hidden></p>
+          </form>
+        </div>
+
+        <!-- 2. Message envoyé -->
+        <div class="panel panel--done" data-panel="sent" hidden>
+          <span class="done__ic" set:html={tick} />
+          <h3>Message bien reçu</h3>
+          <p>Merci ! Lucas vous répond sous 48 h, souvent le jour même. Si c’est urgent, réservez directement un appel.</p>
+          <div class="done__links">
+            <button class="link" type="button" data-go="rdv">Réserver un appel <span class="arr">→</span></button>
+            <button class="link link--mute" type="button" data-go="form">Envoyer un autre message</button>
+          </div>
+        </div>
+
+        <!-- 3. Prise de rendez-vous -->
+        <div class="panel panel--rdv" id="panel-rdv" role="tabpanel" aria-labelledby="tab-rdv" data-panel="rdv" hidden>
+          <div class="rdv__info">
+            <div class="rdv__who"><span class="author__av" aria-hidden="true">L</span><span><strong>Lucas</strong><span>Fondateur, Kliv Agency</span></span></div>
+            <h3 class="rdv__title">Appel découverte</h3>
+            <ul class="rdv__meta">
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.5V8l2.5 1.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>30 minutes</li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="3.5" width="10" height="9" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M11 7l4-2v6l-4-2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Visio Google Meet</li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.4"/><ellipse cx="8" cy="8" rx="2.8" ry="6.3" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M1.7 8h12.6" stroke="currentColor" stroke-width="1.2"/></svg>Heure de Paris</li>
+            </ul>
+            <p class="rdv__txt">On fait le point sur votre projet, vos délais et votre budget, sans engagement.</p>
+            <p class="pill pill--grey rdv__sync"><span class="dot dot--blue"></span>Synchronisé avec l’agenda de Lucas</p>
+          </div>
+          <div class="rdv__cal">
+            <div class="cal__head">
+              <p class="cal__month" data-cal-month aria-live="polite"></p>
+              <div class="cal__nav">
+                <button type="button" aria-label="Mois précédent" data-cal-prev><svg width="6" height="10" viewBox="0 0 6 10" aria-hidden="true"><path d="M5 1L1 5l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <button type="button" aria-label="Mois suivant" data-cal-next><svg width="6" height="10" viewBox="0 0 6 10" aria-hidden="true"><path d="M1 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              </div>
+            </div>
+            <div class="cal__week" aria-hidden="true"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+            <div class="cal__grid" role="grid" aria-label="Choisir un jour" data-cal-grid></div>
+            <noscript><p class="muted">Le calendrier nécessite JavaScript. Écrivez à <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p></noscript>
+          </div>
+          <div class="rdv__slots">
+            <p class="slots__day" data-slots-day>Choisissez un jour</p>
+            <p class="slots__sub">Créneaux libres de 30 min</p>
+            <div class="slots__list" role="listbox" aria-label="Créneaux disponibles" data-slots></div>
+            <div class="slots__val">
+              <p class="slots__recap" data-recap aria-live="polite">Choisissez un créneau</p>
+              <button type="button" class="btn btn--block btn--off" data-confirm disabled>Confirmer le créneau</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Rendez-vous confirmé -->
+        <div class="panel panel--done" data-panel="confirmed" hidden>
+          <span class="done__ic" set:html={tick} />
+          <h3>Rendez-vous confirmé</h3>
+          <p data-confirm-text>Votre créneau est réservé. L’invitation vient de partir dans votre boîte mail et le créneau est bloqué dans l’agenda de Lucas.</p>
+          <div class="done__links">
+            <a class="link" href="#" target="_blank" rel="noopener" data-gcal>Ajouter à Google Agenda <span class="arr">→</span></a>
+            <a class="link" href="#" download="rendez-vous-kliv.ics" data-ics>Ajouter à Outlook <span class="arr">→</span></a>
+            <button class="link link--mute" type="button" data-go="rdv">Modifier le créneau</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+.cbox{background:#fff;border-radius:24px;box-shadow:inset 0 0 0 1px var(--line);padding:16px 16px 20px;display:flex;flex-direction:column;gap:20px}
+@media (min-width:900px){.cbox{padding:28px 32px 32px;gap:28px}}
+.cbox__bar{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.seg{position:relative;display:flex;gap:4px;padding:4px;background:var(--grey);border-radius:999px;flex:1}
+@media (min-width:900px){.seg{flex:none}}
+.seg__thumb{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 6px);border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);transition:transform .45s var(--ease),width .45s var(--ease)}
+.seg__b{position:relative;z-index:1;flex:1;padding:10px 8px;border-radius:999px;font-weight:500;font-size:14px;color:var(--mute);transition:color .3s;white-space:nowrap}
+@media (min-width:900px){.seg__b{padding:10px 18px}}
+.seg__b[aria-selected="true"]{color:var(--ink)}
+.cbox__note{display:none;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+@media (min-width:900px){.cbox__note{display:flex}}
+.cbox__panels{position:relative}
+@media (min-width:900px){.cbox__panels{min-height:470px;display:grid}.cbox__panels>.panel{grid-area:1/1}}
+.panel[hidden]{display:none!important}
+
+/* formulaire */
+.cform{display:flex;flex-direction:column;gap:16px}
+@media (min-width:900px){.cform{gap:18px}}
+.cform__row{display:grid;gap:16px}
+@media (min-width:640px){.cform__row{grid-template-columns:1fr 1fr}}
+.field{position:relative;display:flex;flex-direction:column;gap:8px}
+.field>span,.chips legend{font-weight:500;font-size:13px}
+.field input,.field select,.field textarea{width:100%;height:48px;border:0;border-radius:12px;background:var(--grey);padding:0 14px;font-size:15px;outline:none;box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .2s,background-color .2s;appearance:none;-webkit-appearance:none}
+@media (min-width:900px){.field input,.field select,.field textarea{padding:0 16px}}
+.field textarea{height:112px;padding-top:14px;padding-bottom:14px;resize:vertical;line-height:22px}
+@media (min-width:900px){.field textarea{height:120px}}
+.field ::placeholder{color:var(--soft);opacity:1}
+.field input:hover,.field select:hover,.field textarea:hover{background:#efefec}
+.field input:focus,.field select:focus,.field textarea:focus{background:#fff;box-shadow:inset 0 0 0 1.5px var(--blue)}
+.field.is-invalid input,.field.is-invalid textarea{box-shadow:inset 0 0 0 1.5px #e5484d;background:#fff}
+.field__chev{position:absolute;right:16px;bottom:21px;color:var(--mute);pointer-events:none}
+.field select{color:var(--soft);cursor:pointer}
+.field select.is-set{color:var(--ink)}
+.chips{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+.chips legend{padding:0;margin-bottom:8px}
+.chips__list{display:flex;flex-wrap:wrap;gap:8px}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-flex;padding:8px 12px;border-radius:999px;font-weight:500;font-size:13px;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;transition:background-color .2s,color .2s,box-shadow .2s}
+@media (min-width:900px){.chip span{padding:9px 14px;font-size:14px}}
+.chip span:hover{box-shadow:inset 0 0 0 1px #c9c9c4}
+.chip input:checked+span{background:rgba(1,126,255,.08);color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.chip input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+.cform__foot{display:flex;flex-direction:column-reverse;gap:12px;align-items:stretch;text-align:center}
+.cform__foot p{font-size:12px;color:var(--mute)}
+@media (min-width:640px){.cform__foot{flex-direction:row;justify-content:space-between;align-items:center;text-align:left}.cform__foot p{font-size:13px}}
+.cform__foot .btn{padding-block:15px}
+@media (min-width:640px){.cform__foot .btn{padding-block:14px}}
+.cform__err{color:#d93036;font-size:13px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.btn.is-loading{pointer-events:none;opacity:.7}
+
+/* confirmations */
+.panel--done{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:28px 0 20px}
+@media (min-width:900px){.panel--done{gap:16px;padding:56px 0}}
+.done__ic{width:56px;height:56px;border-radius:50%;background:rgba(1,126,255,.1);color:var(--blue);display:grid;place-items:center}
+@media (min-width:900px){.done__ic{width:64px;height:64px}}
+.panel--done h3{font-weight:600;font-size:21px}
+@media (min-width:900px){.panel--done h3{font-size:24px;line-height:30px}}
+.panel--done p{font-size:15px;line-height:23px;color:var(--mute);max-width:540px}
+@media (min-width:900px){.panel--done p{line-height:24px}}
+.done__links{display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:6px}
+@media (min-width:640px){.done__links{flex-direction:row;gap:24px;padding-top:8px}}
+.link--mute{color:var(--mute);font-size:14px}
+
+/* rendez-vous */
+.panel--rdv{display:flex;flex-direction:column;gap:20px}
+@media (min-width:900px){.panel--rdv{flex-direction:row;gap:0;align-items:stretch}}
+.rdv__info{display:flex;flex-direction:column;gap:16px}
+@media (min-width:900px){.rdv__info{width:260px;flex:none;padding:4px 28px 4px 0;border-right:1px solid var(--line)}}
+.rdv__who{display:flex;align-items:center;gap:10px}
+.rdv__who strong{display:block;font-weight:600;font-size:14px}
+.rdv__who span span{font-size:13px;color:var(--mute)}
+.rdv__who .author__av{width:40px;height:40px;font-size:16px}
+.rdv__title{font-weight:600;font-size:22px;line-height:28px}
+.rdv__meta{display:flex;flex-direction:column;gap:10px;font-size:14px}
+.rdv__meta li{display:flex;align-items:center;gap:10px}
+.rdv__meta svg{color:var(--mute);flex:none}
+.rdv__txt{font-size:14px;line-height:22px;color:var(--mute)}
+.rdv__sync{align-self:flex-start;gap:8px;padding:7px 11px 7px 10px;font-weight:400;color:var(--mute);white-space:nowrap;letter-spacing:-.1px}
+@media (max-width:899px){.rdv__info{padding-bottom:20px;border-bottom:1px solid var(--line)}.rdv__title,.rdv__meta,.rdv__txt{display:none}.rdv__who strong::after{content:" — appel découverte"}.rdv__who span span::after{content:" · 30 min, visio"}}
+.rdv__cal{display:flex;flex-direction:column;gap:12px}
+@media (min-width:900px){.rdv__cal{padding:4px 28px;border-right:1px solid var(--line);gap:14px}}
+.cal__head{display:flex;justify-content:space-between;align-items:center}
+.cal__month{font-weight:600;font-size:15px;text-transform:capitalize}
+@media (min-width:900px){.cal__month{font-size:16px}}
+.cal__nav{display:flex;gap:6px}
+.cal__nav button{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line);transition:background-color .2s}
+@media (min-width:900px){.cal__nav button{width:32px;height:32px}}
+.cal__nav button:hover:not(:disabled){background:var(--grey)}
+.cal__nav button:disabled{opacity:.35;cursor:default}
+.cal__week,.cal__grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+@media (min-width:900px){.cal__week,.cal__grid{grid-template-columns:repeat(7,44px)}}
+.cal__week span{text-align:center;font-weight:500;font-size:12px;color:var(--mute)}
+.day{aspect-ratio:1;max-width:44px;width:100%;justify-self:center;border-radius:50%;display:grid;place-items:center;font-size:14px;color:#b8bac0;transition:background-color .2s,color .2s,transform .2s var(--ease)}
+.day--free{background:var(--grey);color:var(--ink);font-weight:500;cursor:pointer}
+.day--free:hover{background:var(--grey2)}
+.day--today{color:var(--ink);font-weight:600;box-shadow:inset 0 0 0 1px var(--line)}
+.day--today.day--free{box-shadow:inset 0 0 0 1px #d6d6d2}
+.day.is-sel{background:var(--blue);color:#fff;font-weight:600;transform:scale(1.04)}
+.rdv__slots{display:flex;flex-direction:column;gap:8px}
+@media (max-width:899px){.rdv__slots{padding-top:20px;border-top:1px solid var(--line)}}
+@media (min-width:900px){.rdv__slots{flex:1;padding:4px 0 4px 28px;min-width:0}}
+.slots__day{font-weight:600;font-size:15px}
+@media (min-width:900px){.slots__day{font-size:16px}}
+.slots__sub{font-size:13px;color:var(--mute)}
+.slots__list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:6px}
+@media (min-width:900px){.slots__list{grid-template-columns:1fr}}
+.slot{height:44px;border-radius:12px;display:grid;place-items:center;font-weight:500;font-size:14px;box-shadow:inset 0 0 0 1px var(--line);transition:background-color .2s,color .2s,box-shadow .2s}
+@media (min-width:900px){.slot{height:42px}}
+.slot:hover{box-shadow:inset 0 0 0 1px var(--blue);color:var(--blue)}
+.slot[aria-selected="true"]{background:var(--blue);color:#fff;font-weight:600;box-shadow:none}
+.slots__empty{grid-column:1/-1;font-size:14px;color:var(--mute);padding:12px 0}
+.slots__val{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:auto;padding-top:12px}
+.slots__recap{font-size:13px;color:var(--mute)}
+.slots__recap.is-set{color:var(--ink)}
+</style>

@@ -1,0 +1,65 @@
+---
+import { SERVICES } from '../data/site';
+---
+<section class="section section--grey services" id="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <header class="sec-head">
+      <h2 id="services-title" class="display h-sec" data-split>Ce qu’on met en place</h2>
+      <p class="lead" data-reveal>Le design d’abord, pour tout type de projet. Puis le site, le référencement et l’IA. On peut aussi créer vos contenus.</p>
+    </header>
+
+    <div class="svc-list">
+      {SERVICES.map((s, i) => (
+        <article class={`svc${i % 2 ? ' svc--rev' : ''}`} id={`service-${s.id}`} data-reveal>
+          <div class="scene scene--svc" data-scene={`svc:${s.scene}`} data-scene-m={`svcm:${s.sceneM}`} role="img" aria-label={`Animation illustrant : ${s.title}`}></div>
+          <div class="svc__txt">
+            <span class="svc__num">{s.n}</span>
+            <h3 class="display svc__title">{s.title}</h3>
+            <p class="svc__desc">{'textMobile' in s ? <><span class="d-only">{s.text}</span><span class="m-only">{s.textMobile}</span></> : s.text}</p>
+            <ul class="svc__points">
+              {s.points.map((pt) => (
+                <li><span class="check" aria-hidden="true"><svg viewBox="0 0 10 8" width="10" height="8"><path d="M1 4.2L3.8 7L9 1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>{pt}</li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style is:global>
+.d-only{display:none}.m-only{display:inline}
+@media (min-width:900px){.d-only{display:inline}.m-only{display:none}}
+.svc-list{display:flex;flex-direction:column;gap:16px}
+@media (min-width:900px){.svc-list{gap:24px}}
+.svc{background:#fff;border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.scene--svc{background:var(--grey2)}
+.svc__txt{display:flex;flex-direction:column;gap:12px;padding:20px 20px 24px}
+.svc__num{font-weight:500;font-size:13px;color:var(--soft)}
+.svc__title{font-size:26px;line-height:30px}
+.svc__desc{font-size:15px;line-height:24px;color:var(--mute)}
+.svc__points{display:flex;flex-direction:column;gap:10px;padding-top:4px}
+.svc__points li{display:flex;align-items:center;gap:10px;font-size:14px;line-height:20px}
+.check{width:22px;height:22px;border-radius:50%;background:var(--grey);display:grid;place-items:center;flex:none;color:var(--ink)}
+@media (min-width:768px) and (max-width:899px){
+ .svc{flex-direction:row;align-items:center;gap:28px;padding:16px 28px 16px 16px}
+ .svc--rev{flex-direction:row-reverse;padding:16px 16px 16px 28px}
+ .scene--svc{flex:0 0 50%;border-radius:16px}
+ .svc__txt{padding:0}
+ .svc__title{font-size:28px;line-height:32px}
+ .svc__desc .d-only{display:none}.svc__desc .m-only{display:inline}
+}
+@media (min-width:900px){
+ .svc{flex-direction:row;align-items:center;gap:56px;padding:24px 48px 24px 24px;border-radius:28px;overflow:visible}
+ .svc--rev{flex-direction:row-reverse;padding:24px 24px 24px 48px}
+ .scene--svc{flex:0 0 auto;width:min(552px,50%);border-radius:20px;background:var(--grey)}
+ .svc__txt{flex:1;padding:0;gap:18px;max-width:440px}
+ .svc__num{color:var(--mute)}
+ .svc__title{font-size:36px;line-height:42px}
+ .svc__desc{font-size:16px;line-height:26px}
+ .svc__points{padding:4px 0 6px}
+ .svc__points li{font-size:15px}
+ .check{width:20px;height:20px}
+}
+</style>

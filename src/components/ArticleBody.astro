@@ -1,0 +1,76 @@
+---
+import Fig from './Fig.astro';
+import MiniCover from './MiniCover.astro';
+import { ARTICLES, slugify, type Article } from '../data/articles';
+interface Props { a: Article; inline?: boolean }
+const { a } = Astro.props;
+const others = ARTICLES.filter((o) => o.slug !== a.slug);
+const h2s = a.blocks.filter((b) => b.t === 'h2') as { t: 'h2'; x: string; n?: number }[];
+const bold = (s: string) => { const [b, r] = s.split('|'); return r ? `<strong>${b}</strong>${r}` : b; };
+---
+<article class="art" data-article={a.slug} data-title={a.title} data-cat={a.cat} data-read={a.read}>
+  <header class="art__head">
+    <div class="art__meta"><span class="pill pill--grey">{a.cat}</span><time datetime={a.date}>{a.dateLabel}</time><span aria-hidden="true">·</span><span>{a.read} de lecture</span></div>
+    <h1 class="art__title">{a.title}</h1>
+    <p class="art__lead">{a.lead}</p>
+    <div class="author"><span class="author__av" aria-hidden="true">L</span><span><strong>Lucas</strong><span>Fondateur et designer, Kliv Agency</span></span></div>
+  </header>
+
+  <Fig d={a.cover.d} m={a.cover.m} class="art__cover" label={`Illustration de l’article « ${a.title} »`} />
+
+  <div class="art__body">
+    <aside class="art__aside">
+      <nav class="toc" aria-label="Sommaire">
+        <p class="toc__t">Sommaire</p>
+        <ol>
+          {a.toc.map((t, i) => <li><a href={`#${slugify(h2s[i]?.x ?? t)}`} data-toc>{t}</a></li>)}
+        </ol>
+      </nav>
+      <div class="share">
+        <p class="toc__t">Partager</p>
+        <div class="share__btns">
+          <button type="button" class="share__b" data-copy-link aria-label="Copier le lien">Lien</button>
+          <a class="share__b" target="_blank" rel="noopener" aria-label="Partager sur LinkedIn" href={`https://www.linkedin.com/sharing/share-offsite/?url=https://kliv-agency.fr/journal/${a.slug}/`}>in</a>
+          <a class="share__b" aria-label="Partager par email" href={`mailto:?subject=${encodeURIComponent(a.title)}&body=https://kliv-agency.fr/journal/${a.slug}/`}>@</a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="art__content">
+      {a.blocks.map((b) => {
+        if (b.t === 'p') return <p class="b-p">{b.x}</p>;
+        if (b.t === 'h2') return b.n
+          ? <h2 class="b-h2 b-h2--n" id={slugify(b.x)}><span class="b-h2__n">{b.n}</span>{b.x}</h2>
+          : <h2 class="b-h2" id={slugify(b.x)}>{b.x}</h2>;
+        if (b.t === 'fig') return <figure class="b-fig"><Fig d={b.d} m={b.m} label={b.cap} /><figcaption>{b.cap}</figcaption></figure>;
+        if (b.t === 'quote') return <blockquote class="b-quote"><p>{b.x}</p></blockquote>;
+        if (b.t === 'callout') return <aside class="b-callout"><p class="b-callout__t"><span class="dot dot--blue"></span>{b.h}</p><p>{b.x}</p></aside>;
+        if (b.t === 'cards') return <ul class="b-cards">{b.items.map((c) => <li><span>{c.n}</span><strong>{c.h}</strong><p>{c.x}</p></li>)}</ul>;
+        if (b.t === 'check') return <ul class="b-list b-list--check">{b.items.map((it) => <li><span class="b-list__ic" aria-hidden="true"><svg viewBox="0 0 12 10" width="11" height="9"><path d="M1 4.6L4.5 8.1L11 1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span set:html={bold(it)} /></li>)}</ul>;
+        if (b.t === 'list') return <ul class="b-list">{b.items.map((it) => <li><span class="b-list__dot" aria-hidden="true"></span><span set:html={bold(it)} /></li>)}</ul>;
+        return null;
+      })}
+      <div class="art__sign"><div class="author"><span class="author__av" aria-hidden="true">L</span><span><strong>Lucas</strong><span>Fondateur et designer, Kliv Agency</span></span></div></div>
+    </div>
+  </div>
+
+  <section class="art__cta" aria-label="Prendre contact">
+    <div class="art__cta-txt"><h2>{a.cta.title}</h2><p>{a.cta.text}</p></div>
+    <div class="art__cta-act">
+      <a class="btn btn--lg" href="/#contact" data-contact-mode="rdv">Réserver un appel</a>
+      <a class="link" href="/#contact" data-contact-mode="msg">Écrire un message <span class="arr">→</span></a>
+    </div>
+  </section>
+
+  <section class="art__more" aria-label="À lire aussi">
+    <h2>À lire aussi</h2>
+    <div class="art__more-list">
+      {others.map((o) => (
+        <a class="more-card" href={`/journal/${o.slug}/`} data-article-link={o.slug}>
+          <span class="more-card__th"><MiniCover kind={o.mini} /></span>
+          <span class="more-card__tx"><span class="more-card__cat">{o.cat} · {o.read} de lecture</span><strong>{o.title}</strong><span class="link">Lire l’article <span class="arr">→</span></span></span>
+        </a>
+      ))}
+    </div>
+  </section>
+</article>

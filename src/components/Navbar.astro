@@ -1,0 +1,152 @@
+---
+import KlivMark from './KlivMark.astro';
+import { SERVICES, SITE } from '../data/site';
+interface Props { home?: boolean }
+const { home = false } = Astro.props;
+const p = home ? '' : '/';
+const icons: Record<string, string> = {
+  design: '<span class="ic-screen"></span><span class="ic-bar"></span>',
+  site: '<span class="ic-win"></span><span class="ic-winbar"></span>',
+  seo: '<span class="ic-loupe"></span><span class="ic-manche"></span>',
+  ia: '<span class="ic-node"></span><span class="ic-link"></span><span class="ic-node ic-node--ai"></span>',
+};
+---
+<header class="nav" data-nav>
+  <div class="nav__bar">
+    <a class="nav__logo" href={home ? '#top' : '/'} aria-label="Kliv Agency, accueil"><KlivMark size={22} /><span>Kliv Agency</span></a>
+
+    <nav class="nav__links" aria-label="Navigation principale">
+      <div class="nav__item nav__item--mega" data-mega>
+        <a class="nav__link" href={`${p}#services`} aria-haspopup="true" aria-expanded="false" data-mega-trigger>Services
+          <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3.5L5 7.5L9 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <a class="nav__link" href={`${p}#methode`}>Méthode</a>
+      <a class="nav__link" href={`${p}#journal`}>Journal</a>
+      <a class="nav__link" href={`${p}#faq`}>FAQ</a>
+    </nav>
+
+    <a class="btn nav__cta" href={`${p}#contact`} data-contact-mode="rdv">Réserver un appel</a>
+    <button class="nav__burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-mobile" data-burger>
+      <span></span><span></span>
+    </button>
+  </div>
+
+  <!-- Méga-menu desktop -->
+  <div class="mega" data-mega-panel role="region" aria-label="Nos services">
+    <div class="mega__services">
+      <p class="mega__title">Ce qu’on met en place</p>
+      <div class="mega__grid">
+        {SERVICES.map((s) => (
+          <a class="mega__svc" href={`${p}#service-${s.id}`}>
+            <span class="mega__icon" set:html={icons[s.id]} />
+            <span class="mega__txt"><strong>{s.menu}</strong><span>{s.menuDesc}</span></span>
+            <span class="mega__arr" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+      <a class="link mega__all" href={`${p}#services`}>Voir tous les services <span class="arr">→</span></a>
+    </div>
+    <div class="mega__card">
+      <div>
+        <p class="mega__card-t">Un projet en tête ?</p>
+        <p class="mega__card-x">On en parle 30 min en visio avec Lucas. Réponse sous 48 h.</p>
+      </div>
+      <a class="link" href={`${p}#contact`} data-contact-mode="rdv">Réserver un appel <span class="arr">→</span></a>
+    </div>
+  </div>
+
+  <!-- Menu mobile plein écran -->
+  <div class="mnav" id="menu-mobile" data-mnav hidden>
+    <div class="mnav__body">
+      <div class="mnav__services">
+        <p class="mnav__label">Services</p>
+        {SERVICES.map((s) => (
+          <a class="mnav__svc" href={`${p}#service-${s.id}`} data-mnav-link><span><em>{s.n}</em>{s.menu}</span><span aria-hidden="true">→</span></a>
+        ))}
+      </div>
+      <div class="mnav__links">
+        <a href={`${p}#methode`} data-mnav-link>Méthode</a>
+        <a href={`${p}#journal`} data-mnav-link>Journal</a>
+        <a href={`${p}#faq`} data-mnav-link>FAQ</a>
+      </div>
+    </div>
+    <div class="mnav__foot">
+      <a class="btn btn--block" href={`${p}#contact`} data-mnav-link data-contact-mode="rdv">Réserver un appel</a>
+      <a class="mnav__mail" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+    </div>
+  </div>
+</header>
+
+<style is:global>
+.nav{position:fixed;inset:0 0 auto;z-index:50;padding:12px var(--gutter);pointer-events:none}
+@media (min-width:1200px){.nav{padding:24px 0 0}}
+.nav__bar{pointer-events:auto;position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;max-width:1120px;margin:0 auto;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);box-shadow:inset 0 0 0 1px var(--line),0 10px 30px -18px rgba(0,0,0,.18);border-radius:999px;padding:6px 6px 6px 16px;transition:box-shadow .3s var(--ease)}
+@media (min-width:1024px){.nav__bar{background:#fff;padding:10px 10px 10px 22px}}
+.nav__logo{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;letter-spacing:-.2px;color:var(--ink)}
+@media (min-width:1024px){.nav__logo{gap:10px;font-size:16px}}
+.nav__links{display:none}
+@media (min-width:1024px){.nav__links{display:flex;gap:4px;position:absolute;left:50%;transform:translateX(-50%)}}
+.nav__link{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;font-weight:500;font-size:14px;color:rgba(22,22,22,.8);transition:background-color .2s,color .2s}
+.nav__link:hover,.nav__item--mega.is-open .nav__link{background:var(--grey);color:var(--ink)}
+.nav__link svg{transition:transform .3s var(--ease)}
+.nav__item--mega.is-open .nav__link svg{transform:rotate(180deg)}
+.nav__cta{display:none;font-size:14px;padding:11px 22px}
+@media (min-width:1024px){.nav__cta{display:inline-flex}}
+.nav__burger{width:40px;height:40px;border-radius:50%;background:var(--ink);display:grid;place-content:center;gap:4px;flex:none}
+.nav__burger span{display:block;width:14px;height:1.8px;border-radius:2px;background:#fff;transition:transform .35s var(--ease)}
+.nav.is-menu .nav__burger span:first-child{transform:translateY(2.9px) rotate(45deg)}
+.nav.is-menu .nav__burger span:last-child{transform:translateY(-2.9px) rotate(-45deg)}
+@media (min-width:1024px){.nav__burger{display:none}}
+
+/* méga-menu */
+.mega{display:none}
+@media (min-width:1024px){
+ .mega{pointer-events:none;position:absolute;left:50%;top:calc(24px + 64px);transform:translate(-50%,-8px);width:1120px;max-width:calc(100vw - 2*var(--gutter));display:flex;gap:12px;padding:12px;background:#fff;border-radius:24px;box-shadow:inset 0 0 0 1px var(--line),0 30px 60px -30px rgba(0,0,0,.25);opacity:0;visibility:hidden;transition:opacity .25s var(--ease),transform .35s var(--ease),visibility 0s .35s}
+ .nav.is-mega .mega{pointer-events:auto;opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .25s var(--ease),transform .35s var(--ease)}
+}
+.mega__services{flex:1;display:flex;flex-direction:column;gap:4px;padding:6px}
+.mega__title{padding:8px 14px 6px;font-weight:500;font-size:12px;letter-spacing:.2px;color:var(--mute)}
+.mega__grid{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.mega__svc{display:flex;align-items:center;gap:14px;padding:14px 16px 14px 14px;border-radius:16px;transition:background-color .2s}
+.mega__svc:hover{background:var(--grey)}
+.mega__svc:hover .mega__icon{background:#fff}
+.mega__icon{position:relative;width:40px;height:40px;border-radius:12px;background:var(--grey);flex:none;transition:background-color .2s}
+.mega__icon span{position:absolute;display:block}
+.ic-screen{left:10px;top:12px;width:20px;height:16px;border:1.5px solid var(--ink);border-radius:3px;background:#fff}
+.ic-bar{left:10px;top:12px;width:5px;height:16px;background:var(--ink);border-radius:3px 0 0 3px}
+.ic-win{left:9px;top:12px;width:22px;height:16px;border:1.5px solid var(--ink);border-radius:3px;background:#fff}
+.ic-winbar{left:9px;top:12px;width:22px;height:4px;background:var(--ink);border-radius:2px 2px 0 0}
+.ic-loupe{left:11px;top:10px;width:14px;height:14px;border:1.5px solid var(--ink);border-radius:50%;background:#fff}
+.ic-manche{left:23px;top:24px;width:7px;height:2px;background:var(--ink);border-radius:1px;transform:rotate(45deg);transform-origin:0 50%}
+.ic-node{left:9px;top:16px;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.ic-node--ai{left:23px;background:var(--blue)}
+.ic-link{left:16px;top:19.25px;width:8px;height:1.5px;background:var(--ink)}
+.mega__txt{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.mega__txt strong{font-weight:600;font-size:14.5px}
+.mega__txt span{font-size:12.5px;color:var(--mute)}
+.mega__arr{color:var(--blue);font-weight:500;opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .3s var(--ease-out)}
+.mega__svc:hover .mega__arr{opacity:1;transform:none}
+.mega__all{padding:8px 14px 4px;font-size:13.5px}
+.mega__card{width:300px;flex:none;background:var(--grey);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.mega__card-t{font-weight:600;font-size:18px;letter-spacing:-.3px;margin-bottom:8px}
+.mega__card-x{font-size:13.5px;line-height:20px;color:var(--mute)}
+.mega__card .link{font-size:14px}
+
+/* menu mobile */
+.mnav{pointer-events:auto;position:fixed;inset:0;z-index:2;background:#fff;padding:calc(12px + 52px + 36px) 20px 32px;display:flex;flex-direction:column;justify-content:space-between;overflow-y:auto;opacity:0;transform:translateY(-12px);transition:opacity .35s var(--ease),transform .45s var(--ease)}
+.mnav[hidden]{display:flex!important;visibility:hidden}
+.nav.is-menu .mnav{opacity:1;transform:none;visibility:visible}
+.mnav__label{font-weight:500;font-size:12px;color:var(--soft)}
+.mnav__svc{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);font-weight:600;font-size:19px}
+.mnav__svc em{font-style:normal;font-weight:500;font-size:13px;color:var(--soft);margin-right:14px}
+.mnav__svc>span:last-child{color:var(--mute);font-weight:500;font-size:17px}
+.mnav__body{display:flex;flex-direction:column;gap:32px}
+.mnav__links{display:flex;flex-direction:column;gap:14px}
+.mnav__links a{font-weight:600;font-size:30px;line-height:36px;letter-spacing:-.8px}
+.mnav__foot{display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:32px}
+.mnav__mail{font-size:14px;color:var(--mute)}
+.nav.is-menu .mnav__body>*,.nav.is-menu .mnav__foot{animation:mnavIn .5s var(--ease-out) both}
+.nav.is-menu .mnav__links{animation-delay:.06s}.nav.is-menu .mnav__foot{animation-delay:.12s}
+@keyframes mnavIn{from{opacity:0;transform:translateY(16px)}}
+@media (min-width:1024px){.mnav{display:none!important}}
+</style>

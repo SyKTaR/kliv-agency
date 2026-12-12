@@ -9,9 +9,11 @@ import { gsap } from 'gsap';
 type Tx = { c: string; f?: string; st?: string; wt?: number; s: number; lh?: number; ls?: number; col?: string; al?: string; up?: number; nw?: number };
 type Bd = { c: string; w: number | { t: number; r: number; b: number; l: number }; al: string };
 type SNode = { n: string; t: 'F' | 'T' | 'E' | 'V'; x?: number; y?: number; w: number; h: number; op?: number; bg?: string; bd?: Bd; r?: number | string | number[]; fx?: { sh?: string; blur?: number; bblur?: number }; rot?: number; svg?: string; tx?: Tx; clip?: number; k?: SNode[] };
-type State = { re: { to: number; dur: number }[]; tree?: SNode; ch?: Record<string, any>; add?: { p: string; parent: number | string; node: SNode }[]; rem?: (number | string)[] };
-export type Scene = { name?: string; states: State[] };
+type State = { re: { to: number; dur: number; ease?: string }[]; tree?: SNode; ch?: Record<string, any>; add?: { p: string; parent: number | string; node: SNode }[]; rem?: (number | string)[] };
+export type Scene = { name?: string; states: State[]; choreo?: boolean; still?: number };
 
+// courbes Figma → GSAP
+const EASE: Record<string, string> = { EASE_IN_AND_OUT: 'power2.inOut', EASE_OUT: 'power2.out', EASE_IN: 'power2.in', LINEAR: 'none', GENTLE: 'power3.out', QUICK: 'power3.out', BOUNCY: 'back.out(1.6)', SLOW: 'power3.inOut', EASE_IN_AND_OUT_BACK: 'back.inOut(1.4)', EASE_OUT_BACK: 'back.out(1.6)', EASE_IN_BACK: 'back.in(1.4)' };
 const WEIGHT: Record<string, number> = { Regular: 400, Medium: 500, SemiBold: 600, Bold: 700 };
 const CURSOR = (c: string) => `<svg viewBox="0 0 16 22" fill="none"><path d="M0.75 0.75V18.75L5.55 14.15L8.75 21.25L11.55 20.05L8.45 13.15H14.75L0.75 0.75Z" fill="${c}" stroke-width="1.5" stroke-linejoin="round" stroke="white"/></svg>`;
 const CHECK = `<svg viewBox="0 0 12 10" fill="none"><path d="M0.9 4.9L4.4 8.4L10.9 0.9" stroke-width="1.8" stroke-linecap="round" stroke="white"/></svg>`;
@@ -91,7 +93,7 @@ function setSvg(el: HTMLElement, svg?: string) {
 
 export class SceneRunner {
   el: HTMLElement; stage: HTMLElement; tl?: gsap.core.Timeline; scene: Scene; W: number; H: number;
-  els = new Map<string, HTMLElement>(); states: Map<string, Props>[] = []; ro?: ResizeObserver; io?: IntersectionObserver;
+  els = new Map<string, HTMLElement>(); parents = new Map<string, string | null>(); states: Map<string, Props>[] = []; ro?: ResizeObserver; io?: IntersectionObserver;
 
   constructor(host: HTMLElement, scene: Scene, opts: { animate?: boolean } = {}) {
     this.el = host; this.scene = scene;
@@ -107,7 +109,7 @@ export class SceneRunner {
     this.ro = new ResizeObserver(() => this.fit()); this.ro.observe(host);
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (opts.animate === false || reduce || scene.states.length < 2) {
-      this.apply(reduce ? this.states.length - 1 : 0);
+      this.apply(reduce ? (this.scene.still ?? this.states.length - 1) : 0);
     } else {
       this.timeline();
       this.io = new IntersectionObserver(([e]) => { e.isIntersecting ? this.tl?.play() : this.tl?.pause(); }, { rootMargin: '80px' });
@@ -161,6 +163,7 @@ export class SceneRunner {
       if (withSvg) this.states.forEach(s => { const q = s.get(p)!; if (!q.svg || q.svg === 'ERR') { q.svg = withSvg.svg; } });
     }
 
+    this.parents = uParents;
     // DOM
     for (const p of uOrder) {
       const nd = union.get(p)!;
@@ -184,21 +187,45 @@ export class SceneRunner {
     for (let i = 0; i < n; i++) {
       const hold = S[i].re[0]?.to ?? 1; const dur = S[i].re[0]?.dur ?? 0.6;
       t += hold;
-      this.transition(tl, this.states[i], this.states[(i + 1) % n], t, dur);
+      this.transition(tl, this.states[i], this.states[(i + 1) % n], t, dur, EASE[S[i].re[0]?.ease ?? ''] ?? 'power1.inOut');
       t += dur;
     }
     this.tl = tl;
   }
 
-  transition(tl: gsap.core.Timeline, A: Map<string, Props>, B: Map<string, Props>, at: number, dur: number) {
-    const ease = 'power1.inOut';
+  /** ordonnée absolue d’un calque dans un état (pour échelonner les apparitions de haut en bas) */
+  absTop(st: Map<string, Props>, p: string) { let y = 0; let q: string | null | undefined = p; while (q && q !== 'root') { y += st.get(q)?.y ?? 0; q = this.parents.get(q); } return y; }
+
+  transition(tl: gsap.core.Timeline, A: Map<string, Props>, B: Map<string, Props>, at: number, dur: number, ease = 'power1.inOut') {
+    const choreo = !!this.scene.choreo && dur > 0.2;
+    const opOf = (q: Props) => q.hidden ? 0 : (q.op ?? 1);
+    // chorégraphie : ce qui disparaît part d’abord, ce qui apparaît arrive ensuite, de haut en bas
+    const timing = new Map<string, { at: number; dur: number; ease: string }>();
+    if (choreo) {
+      const ins: string[] = [], outs: string[] = [];
+      let layoutMove = false;
+      for (const p of this.els.keys()) {
+        if (p === 'root') continue;
+        const a = A.get(p)!, b = B.get(p)!;
+        const moved = Math.hypot((b.x ?? 0) - (a.x ?? 0), (b.y ?? 0) - (a.y ?? 0));
+        if (opOf(a) === 0 && opOf(b) > 0 && moved < 40) ins.push(p);
+        else if (opOf(a) > 0 && opOf(b) === 0 && moved < 40) outs.push(p);
+        else if (opOf(a) > 0 && opOf(b) > 0 && moved > 2 && !p.includes('Curseur')) layoutMove = true;
+      }
+      // un élément s’insère pendant que d’autres se décalent : il attend que la place soit libre
+      const start = layoutMove ? dur * 0.6 : 0;
+      outs.forEach((p) => timing.set(p, { at, dur: dur * (layoutMove ? 0.5 : 0.7), ease: 'power1.out' }));
+      ins.sort((p, q) => this.absTop(B, p) - this.absTop(B, q) || (B.get(p)!.x ?? 0) - (B.get(q)!.x ?? 0));
+      ins.forEach((p, i) => timing.set(p, { at: at + start + Math.min(i, 6) * 0.06, dur: Math.max(0.35, dur * 0.75), ease: 'power3.out' }));
+    }
     for (const [p, el] of this.els) {
       const a = A.get(p)!, b = B.get(p)!; const root = p === 'root';
+      const tm = timing.get(p) ?? { at, dur, ease };
       const to: gsap.TweenVars = {}; const set: Record<string, any> = {};
       const num = (k: string, va: any, vb: any, unit = 'px') => { if (va !== vb && vb !== undefined) (to as any)[k] = vb + unit; };
       if (!root) { num('left', a.x ?? 0, b.x ?? 0); num('top', a.y ?? 0, b.y ?? 0); }
       num('width', a.w, b.w); if (b.t !== 'T') num('height', a.h, b.h);
-      const oa = a.hidden ? 0 : (a.op ?? 1), ob = b.hidden ? 0 : (b.op ?? 1); if (oa !== ob) to.opacity = ob;
+      const oa = opOf(a), ob = opOf(b);
       if (b.t === 'F' || b.t === 'E') {
         if (a.bg !== b.bg) { if (isGrad(a.bg) || isGrad(b.bg)) set.background = b.bg || 'transparent'; else to.backgroundColor = b.bg || 'rgba(255,255,255,0)'; }
         if (JSON.stringify(a.r) !== JSON.stringify(b.r)) to.borderRadius = radius(b.r);
@@ -211,7 +238,14 @@ export class SceneRunner {
       }
       if (b.t === 'V' && a.svg !== b.svg) tl.call(() => setSvg(el, b.svg), [], at + dur / 2);
       if (Object.keys(set).length) tl.set(el, set, at);
-      if (Object.keys(to).length) tl.to(el, { ...to, duration: dur, ease }, at);
+      if (oa !== ob && timing.has(p) && ob === 0) {
+        // disparition rapide, le déplacement éventuel garde la durée complète
+        tl.to(el, { opacity: 0, duration: tm.dur, ease: tm.ease }, tm.at);
+        if (Object.keys(to).length) tl.to(el, { ...to, duration: dur, ease }, at);
+        continue;
+      }
+      if (oa !== ob) to.opacity = ob;
+      if (Object.keys(to).length) tl.to(el, { ...to, duration: tm.dur, ease: tm.ease }, tm.at);
     }
   }
 

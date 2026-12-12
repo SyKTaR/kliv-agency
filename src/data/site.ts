@@ -4,8 +4,8 @@ export const SITE = {
   email: 'lucas@kliv-agency.fr',
   description: 'Kliv dessine les interfaces de vos apps, outils et logiciels, puis vos sites, votre référencement et vos automatisations. Un designer dirige votre projet, des agents IA l’épaulent au quotidien.',
   area: 'Seine-et-Marne, Île-de-France',
-  linkedin: 'https://www.linkedin.com/',
-  instagram: 'https://www.instagram.com/',
+  linkedin: 'https://www.linkedin.com/company/136166063/',
+  instagram: 'https://www.instagram.com/kliv_agency/',
 };
 
 export const SERVICES = [

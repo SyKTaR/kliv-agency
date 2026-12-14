@@ -48,7 +48,6 @@
 .share{padding-top:20px}
 .share__btns{display:flex;gap:8px}
 .share__b{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line);font-weight:600;font-size:13px;transition:background-color .2s}
-.share__b:first-child{font-size:10px}
 .share__b:hover{background:var(--grey)}
 .share__b.is-done{background:var(--ink);color:#fff}
 .art__content{width:100%;max-width:var(--col);display:flex;flex-direction:column;gap:20px;min-width:0}

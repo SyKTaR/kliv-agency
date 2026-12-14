@@ -8,13 +8,17 @@ const isDesktop = () => matchMedia('(min-width: 1024px)').matches;
 
 /* ---------- ajuste les figures (rendues à la taille Figma) à leur conteneur ---------- */
 export function fitFigures(root: ParentNode = document) {
+  const observers: ResizeObserver[] = [];
   root.querySelectorAll<HTMLElement>('[data-fit]').forEach((st) => {
     const w = Number(st.dataset.fit);
     const box = st.parentElement!;
     const set = () => { if (box.clientWidth) st.style.transform = `scale(${box.clientWidth / w})`; };
     set();
-    new ResizeObserver(set).observe(box);
+    const observer = new ResizeObserver(set);
+    observer.observe(box);
+    observers.push(observer);
   });
+  return () => observers.forEach((observer) => observer.disconnect());
 }
 
 /* ---------- navigation ---------- */

@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import MiniCover from '../../components/MiniCover.astro';
 import { ARTICLES } from '../../data/articles';
+import '../../styles/journal-card.css';
 ---
 <Base title="Le journal" description="Des conseils simples sur le web, le design et l’IA, par Lucas, fondateur de Kliv Agency.">
   <section class="section journal-page">
@@ -15,7 +16,7 @@ import { ARTICLES } from '../../data/articles';
           <a class="jcard" href={`/journal/${a.slug}/`} data-reveal>
             <span class="jcard__cover"><MiniCover kind={a.mini} /></span>
             <span class="jcard__body">
-              <span class="jcard__meta"><span class="pill pill--grey">{a.cat}</span><span>{a.dateLabel} · {a.read} de lecture</span></span>
+              <span class="jcard__meta"><span class="pill pill--grey">{a.cat}</span><span>{a.dateLabel}<span class="jcard__read"> · {a.read} de lecture</span></span></span>
               <strong class="jcard__title">{a.title}</strong>
               <span class="jcard__desc">{a.excerpt}</span>
               <span class="link">Lire l’article <span class="arr">→</span></span>

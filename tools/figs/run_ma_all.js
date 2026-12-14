@@ -39,25 +39,25 @@ function cx(p,n,y){p.appendChild(n);n.x=Math.round((p.width-n.width)/2);n.y=y;re
 function mk(p,x,y,n,d=22){const m=fr(p,x,y,d,d,C.blue,999,{name:"Repère "+n,clip:false});const t=T(String(n),{w:"SemiBold",s:11,c:C.white});m.appendChild(t);t.x=Math.round((d-t.width)/2);t.y=Math.round((d-t.height)/2);return m;}
 function lines(p,x,y,ws,h=6,gap=11,col=C.grey2){ws.forEach((w,i)=>rr(p,x,y+i*gap,w,h,col,999,"Ligne"));}
 function logoMark(p,x,y,s){const m=fr(p,x,y,s,s,C.ink,s*0.28,{name:"Symbole"});el(m,s*0.3,s*0.3,s*0.4,C.white);return m;}
-function sigBlock(p,x,y,w,o={}){const s=fr(p,x,y,w,74,C.white,12,{name:"Signature",stroke:o.stroke,sw:o.sw||1,clip:false});
+function sigBlock(p,x,y,w,o={}){const s=fr(p,x,y,w,o.h||74,C.white,12,{name:"Signature",stroke:o.stroke,sw:o.sw||1,clip:false});
  el(s,14,18,36,C.ink,{name:"Avatar"}); const L=T("L",{w:"SemiBold",s:14,c:C.white}); at(s,L,14+Math.round((36-L.width)/2),18+Math.round((36-L.height)/2));
  tt(s,62,12,"Lucas",{w:"SemiBold",s:13}); tt(s,62,30,"Fondateur, Kliv Agency",{s:11,c:C.mute}); tt(s,62,48,"kliv-agency.fr · Réserver un appel",{w:"Medium",s:11,c:C.blue}); return s;}
 // --- couvertures 358×220
 function cover1m(f){const lc=fr(f,124,30,110,128,C.white,22,{name:"Logo"}); logoMark(lc,31,22,48); const wm=T("Maison Lumen",{w:"SemiBold",s:12}); at(lc,wm,Math.round((110-wm.width)/2),84); const ws=T("Rénovation",{s:10,c:C.mute}); at(lc,ws,Math.round((110-ws.width)/2),102);
- const pa=fr(f,16,24,96,84,C.white,16,{name:"Couleurs"}); tt(pa,10,10,"Couleurs",{w:"Medium",s:10,c:C.mute}); ["#1F3A5F","#C65D3B","#E8D9C4","#161616"].forEach((c,i)=>rr(pa,10+(i%2)*40,30+Math.floor(i/2)*24,34,20,c,6,c));
- const ty=fr(f,16,118,96,84,C.white,16,{name:"Typographies"}); tt(ty,10,10,"Typo",{w:"Medium",s:10,c:C.mute}); tt(ty,10,26,"Aa",{w:"SemiBold",s:34});
- const to=fr(f,246,24,96,84,C.white,16,{name:"Ton de voix"}); tt(to,10,10,"Ton",{w:"Medium",s:10,c:C.mute}); const p1=AL("HORIZONTAL",{name:"Mot",fill:C.grey,r:999,pad:[3,8,3,8]}); add(p1,T("Direct",{w:"Medium",s:10})); at(to,p1,10,30); const p2=AL("HORIZONTAL",{name:"Mot",fill:C.grey,r:999,pad:[3,8,3,8]}); add(p2,T("Précis",{w:"Medium",s:10})); at(to,p2,10,54);
- const su=fr(f,246,118,96,84,C.white,16,{name:"Supports"}); tt(su,10,10,"Supports",{w:"Medium",s:10,c:C.mute}); [["Site",30],["Devis",54]].forEach(([l,y])=>{const r=fr(su,10,y,76,20,C.grey,8,{name:l}); rr(r,6,5,10,10,"#1F3A5F",3); tt(r,22,4,l,{w:"Medium",s:10});});
- const pl=AL("HORIZONTAL",{name:"Étiquette",fill:C.ink,r:999,pad:[6,12,6,12]}); add(pl,T("Le logo n’est qu’une pièce",{w:"Medium",s:11,c:C.white})); cx(f,pl,176);}
+ const pa=fr(f,16,20,96,84,C.white,16,{name:"Couleurs"}); tt(pa,10,10,"Couleurs",{w:"Medium",s:10,c:C.mute}); ["#1F3A5F","#C65D3B","#E8D9C4","#161616"].forEach((c,i)=>rr(pa,10+(i%2)*40,30+Math.floor(i/2)*24,34,20,c,6,c));
+ const ty=fr(f,16,112,96,70,C.white,16,{name:"Typographies"}); tt(ty,10,10,"Typo",{w:"Medium",s:10,c:C.mute}); tt(ty,10,25,"Aa",{w:"SemiBold",s:32});
+ const to=fr(f,246,20,96,84,C.white,16,{name:"Ton de voix"}); tt(to,10,10,"Ton",{w:"Medium",s:10,c:C.mute}); const p1=AL("HORIZONTAL",{name:"Mot",fill:C.grey,r:999,pad:[3,8,3,8]}); add(p1,T("Direct",{w:"Medium",s:10})); at(to,p1,10,30); const p2=AL("HORIZONTAL",{name:"Mot",fill:C.grey,r:999,pad:[3,8,3,8]}); add(p2,T("Précis",{w:"Medium",s:10})); at(to,p2,10,54);
+ const su=fr(f,246,112,96,70,C.white,16,{name:"Supports"}); tt(su,10,8,"Supports",{w:"Medium",s:10,c:C.mute}); [["Site",25],["Devis",46]].forEach(([l,y])=>{const r=fr(su,10,y,76,18,C.grey,8,{name:l}); rr(r,6,4,10,10,"#1F3A5F",3); tt(r,22,3,l,{w:"Medium",s:10});});
+ const pl=AL("HORIZONTAL",{name:"Étiquette",fill:C.ink,r:999,pad:[6,12,6,12]}); add(pl,T("Le logo n’est qu’une pièce",{w:"Medium",s:11,c:C.white})); cx(f,pl,188);}
 function cover2m(f){const b=fr(f,16,16,326,236,C.white,16,{name:"Fenêtre",stroke:C.line}); [0,1,2].forEach(i=>el(b,12+i*12,12,8,C.line)); const u=AL("HORIZONTAL",{name:"Adresse",fill:C.grey,r:999,pad:[3,10,3,10]}); add(u,T("votre-site.fr",{s:10,c:C.mute})); at(b,u,Math.round((326-u.width)/2),7); rr(b,0,32,326,1,C.line,0,"Filet");
  tt(b,16,50,"Bienvenue sur notre site",{w:"SemiBold",s:17}); lines(b,16,80,[170,140]); const bt=AL("HORIZONTAL",{name:"Bouton flou",fill:C.grey2,r:999,pad:[6,12,6,12]}); add(bt,T("En savoir plus",{w:"Medium",s:11})); at(b,bt,16,110);
  lines(b,16,150,[150,130,140],3,7,"#D6D6D2"); tt(b,16,176,"Mentions · Contact",{s:7,c:C.soft});
- const pp=fr(b,188,64,124,96,C.white,12,{name:"Pop-up",stroke:C.line}); tt(pp,10,10,"Inscrivez-vous !",{w:"SemiBold",s:11}); rr(pp,10,34,104,20,C.grey,6); rr(pp,10,62,60,20,C.ink,999);
- mk(f,302,22,1); mk(f,232,60,2); mk(f,126,122,3); mk(f,312,150,5); mk(f,120,186,6); mk(f,24,196,4);}
+ const pp=fr(b,188,76,124,96,C.white,12,{name:"Pop-up",stroke:C.line}); tt(pp,10,10,"Inscrivez-vous !",{w:"SemiBold",s:11}); rr(pp,10,34,104,20,C.grey,6); rr(pp,10,62,60,20,C.ink,999);
+ mk(f,302,22,1); mk(f,236,66,2); mk(f,126,122,3); mk(f,312,150,5); mk(f,120,186,6); mk(f,166,194,4);}
 function cover3m(f){const w=fr(f,16,16,326,236,C.white,16,{name:"Nouveau message",stroke:C.line}); [0,1,2].forEach(i=>el(w,12+i*12,12,8,C.line)); tt(w,120,8,"Nouveau message",{w:"Medium",s:11,c:C.mute}); rr(w,0,30,326,1,C.line,0,"Filet");
  tt(w,14,40,"À",{s:11,c:C.soft}); tt(w,50,40,"claire@atelier-nord.fr",{s:11}); rr(w,14,58,298,1,C.line); tt(w,14,64,"Objet",{s:11,c:C.soft}); tt(w,50,64,"Votre devis",{s:11}); rr(w,14,82,298,1,C.line);
- lines(w,14,94,[280,240,200]); sigBlock(w,14,128,240,{stroke:C.blue,sw:2});
- const lab=AL("HORIZONTAL",{name:"Étiquette",fill:C.ink,r:999,pad:[5,10,5,10]}); add(lab,T("Lue des centaines de fois",{w:"Medium",s:10,c:C.white})); at(f,lab,186,196);}
+ lines(w,14,86,[280,240],5,10); sigBlock(w,14,104,240,{stroke:C.blue,sw:2,h:66});
+ const lab=AL("HORIZONTAL",{name:"Étiquette",fill:C.ink,r:999,pad:[5,10,5,10]}); add(lab,T("Lue des centaines de fois par semaine",{w:"Medium",s:10,c:C.white})); cx(f,lab,191);}
 // --- figures 358 de large
 function figIcebergM(f){rr(f,0,0,358,100,C.grey,0,"Au-dessus"); rr(f,0,100,358,220,C.grey2,0,"Sous la surface"); rr(f,0,100,358,1,"#CFCFCA",0,"Ligne");
  tt(f,16,14,"Ce que l’on voit",{w:"Medium",s:11,c:C.mute}); tt(f,16,114,"Ce qui fait vraiment la marque",{w:"Medium",s:11,c:C.mute});

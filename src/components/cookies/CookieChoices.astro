@@ -1,0 +1,33 @@
+---
+/* Les deux préférences et les trois actions : fenêtre et page Cookies. */
+interface Props { uid: 'page' | 'dialog' }
+const { uid } = Astro.props;
+---
+<div class="ck-choices" data-ck-choices>
+  <div class="ck-pref">
+    <div class="ck-pref__txt">
+      <p class="ck-pref__name" id={`ck-nec-${uid}`}>Nécessaires</p>
+      <p class="ck-pref__desc" id={`ck-nec-d-${uid}`}>Mémorisent vos choix de cookies et assurent le bon fonctionnement du site. Ils ne peuvent pas être désactivés.</p>
+    </div>
+    <div class="ck-pref__ctl">
+      <button type="button" class="ck-switch" role="switch" aria-checked="true" aria-disabled="true" aria-labelledby={`ck-nec-${uid}`} aria-describedby={`ck-nec-d-${uid}`}></button>
+      <span class="ck-pref__lock">Toujours actifs</span>
+    </div>
+  </div>
+  <div class="ck-pref">
+    <div class="ck-pref__txt">
+      <p class="ck-pref__name" id={`ck-aud-${uid}`}>Mesure d’audience</p>
+      <p class="ck-pref__desc" id={`ck-aud-d-${uid}`}>Microsoft Clarity et Google Analytics nous montrent de façon anonyme comment le site est utilisé (pages vues, clics, défilement) pour l’améliorer.</p>
+    </div>
+    <div class="ck-pref__ctl">
+      <button type="button" class="ck-switch" role="switch" aria-checked="false" aria-labelledby={`ck-aud-${uid}`} aria-describedby={`ck-aud-d-${uid}`} data-ck-audience></button>
+    </div>
+  </div>
+  <div class="ck-actions">
+    <div class="ck-actions__pair">
+      <button type="button" class="btn ck-btn--grey" data-ck="refuse">Tout refuser</button>
+      <button type="button" class="btn ck-btn--grey" data-ck="accept">Tout accepter</button>
+    </div>
+    <button type="button" class="btn ck-actions__save" data-ck="save">Enregistrer mes choix</button>
+  </div>
+</div>

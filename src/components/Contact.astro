@@ -7,7 +7,7 @@ const tick = '<svg viewBox="0 0 20 14" width="20" height="14" aria-hidden="true"
   <div class="wrap">
     <header class="sec-head">
       <h2 id="contact-title" class="display h-sec" data-split>Parlons de votre projet</h2>
-      <p class="lead" data-reveal>Un message ou un appel de 30 min, c’est vous qui choisissez. Réponse sous 48 h, et les créneaux affichés sont ceux de l’agenda de Lucas.</p>
+      <p class="lead" data-reveal>Un message ou un appel de 30 min, c’est vous qui choisissez. Réponse sous 48 h.</p>
     </header>
 
     <div class="cbox" data-contact data-mode="msg" data-reveal>
@@ -23,13 +23,16 @@ const tick = '<svg viewBox="0 0 20 14" width="20" height="14" aria-hidden="true"
       <div class="cbox__panels">
         <!-- 1. Formulaire -->
         <div class="panel" id="panel-msg" role="tabpanel" aria-labelledby="tab-msg" data-panel="form">
-          <form class="cform" action="/api/contact/" method="post" data-contact-form novalidate>
+          <form class="cform" action="/api/contact" method="post" data-contact-form novalidate>
             <div class="cform__row">
               <label class="field"><span>Nom complet</span><input name="nom" autocomplete="name" placeholder="Votre nom" required /></label>
               <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" placeholder="vous@entreprise.fr" required /></label>
             </div>
             <div class="cform__row">
+              <label class="field"><span>Téléphone <small class="field__opt">(facultatif)</small></span><input name="telephone" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78" /></label>
               <label class="field"><span>Entreprise</span><input name="entreprise" autocomplete="organization" placeholder="Nom de votre structure" /></label>
+            </div>
+            <div class="cform__row cform__row--one">
               <label class="field field--select"><span>Budget estimé</span>
                 <select name="budget">
                   <option>Moins de 3 000 €</option>
@@ -60,7 +63,7 @@ const tick = '<svg viewBox="0 0 20 14" width="20" height="14" aria-hidden="true"
         <!-- 2. Message envoyé -->
         <div class="panel panel--done" data-panel="sent" hidden>
           <span class="done__ic" set:html={tick} />
-          <h3>Message bien reçu</h3>
+          <h3 tabindex="-1">Message bien reçu</h3>
           <p>Merci ! Lucas vous répond sous 48 h, souvent le jour même. Si c’est urgent, réservez directement un appel.</p>
           <div class="done__links">
             <button class="link" type="button" data-go="rdv">Réserver un appel <span class="arr">→</span></button>
@@ -79,7 +82,7 @@ const tick = '<svg viewBox="0 0 20 14" width="20" height="14" aria-hidden="true"
               <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.4"/><ellipse cx="8" cy="8" rx="2.8" ry="6.3" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M1.7 8h12.6" stroke="currentColor" stroke-width="1.2"/></svg>Heure de Paris</li>
             </ul>
             <p class="rdv__txt">On fait le point sur votre projet, vos délais et votre budget, sans engagement.</p>
-            <p class="pill pill--grey rdv__sync"><span class="dot dot--blue"></span>Synchronisé avec l’agenda de Lucas</p>
+            <p class="pill pill--grey rdv__sync"><span class="dot dot--blue"></span>Lucas confirme par email</p>
           </div>
           <div class="rdv__cal">
             <div class="cal__head">
@@ -99,20 +102,44 @@ const tick = '<svg viewBox="0 0 20 14" width="20" height="14" aria-hidden="true"
             <div class="slots__list" role="listbox" aria-label="Créneaux disponibles" data-slots></div>
             <div class="slots__val">
               <p class="slots__recap" data-recap aria-live="polite">Choisissez un créneau</p>
+              <p class="cform__err" role="alert" data-slot-err hidden></p>
               <button type="button" class="btn btn--block btn--off" data-confirm disabled>Confirmer le créneau</button>
             </div>
           </div>
         </div>
 
-        <!-- 4. Rendez-vous confirmé -->
+        <!-- 4. Coordonnées pour le rendez-vous (pas de maquette Figma : reprend le formulaire) -->
+        <div class="panel panel--details" data-panel="details" hidden>
+          <form class="cform rdvform" action="/api/booking" method="post" data-booking-form novalidate>
+            <div class="rdvform__head">
+              <h3>Vos coordonnées</h3>
+              <p data-booking-recap></p>
+            </div>
+            <div class="cform__row">
+              <label class="field"><span>Nom complet</span><input name="nom" autocomplete="name" placeholder="Votre nom" required /></label>
+              <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" placeholder="vous@entreprise.fr" required /></label>
+            </div>
+            <div class="cform__row cform__row--one">
+              <label class="field"><span>Téléphone <small class="field__opt">(facultatif)</small></span><input name="telephone" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78" /></label>
+            </div>
+            <input class="hp" type="text" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <div class="cform__foot">
+              <button class="link link--mute" type="button" data-go="rdv">Changer de créneau</button>
+              <button class="btn btn--lg" type="submit" data-submit>Confirmer le rendez-vous</button>
+            </div>
+            <p class="cform__err" role="alert" data-form-err hidden></p>
+          </form>
+        </div>
+
+        <!-- 5. Rendez-vous confirmé -->
         <div class="panel panel--done" data-panel="confirmed" hidden>
           <span class="done__ic" set:html={tick} />
-          <h3>Rendez-vous confirmé</h3>
-          <p data-confirm-text>Votre créneau est réservé. L’invitation vient de partir dans votre boîte mail et le créneau est bloqué dans l’agenda de Lucas.</p>
+          <h3 tabindex="-1">Rendez-vous confirmé</h3>
+          <p data-confirm-text>Votre créneau est réservé. Lucas vous confirme le rendez-vous par email.</p>
           <div class="done__links">
             <a class="link" href="#" target="_blank" rel="noopener" data-gcal>Ajouter à Google Agenda <span class="arr">→</span></a>
             <a class="link" href="#" download="rendez-vous-kliv.ics" data-ics>Ajouter à Outlook <span class="arr">→</span></a>
-            <button class="link link--mute" type="button" data-go="rdv">Modifier le créneau</button>
+            <a class="link link--mute" href={`mailto:${SITE.email}?subject=${encodeURIComponent('Modifier mon rendez-vous')}`}>Modifier le créneau par email</a>
           </div>
         </div>
       </div>
@@ -140,7 +167,8 @@ const tick = '<svg viewBox="0 0 20 14" width="20" height="14" aria-hidden="true"
 .cform{display:flex;flex-direction:column;gap:16px}
 @media (min-width:900px){.cform{gap:18px}}
 .cform__row{display:grid;gap:16px}
-@media (min-width:640px){.cform__row{grid-template-columns:1fr 1fr}}
+@media (min-width:640px){.cform__row{grid-template-columns:1fr 1fr}.cform__row--one{grid-template-columns:1fr}}
+.field__opt{font-size:inherit;font-weight:400;color:var(--soft)}
 .field{position:relative;display:flex;flex-direction:column;gap:8px}
 .field>span,.chips legend{font-weight:500;font-size:13px}
 .field input,.field select,.field textarea{width:100%;height:48px;border:0;border-radius:12px;background:var(--grey);padding:0 14px;font-size:15px;outline:none;box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .2s,background-color .2s;appearance:none;-webkit-appearance:none}
@@ -169,6 +197,8 @@ const tick = '<svg viewBox="0 0 20 14" width="20" height="14" aria-hidden="true"
 .cform__foot .btn{padding-block:15px}
 @media (min-width:640px){.cform__foot .btn{padding-block:14px}}
 .cform__err{color:#d93036;font-size:13px}
+.cform__err a{color:inherit;text-decoration:underline;overflow-wrap:anywhere}
+.cbox{scroll-margin-top:calc(var(--nav-h) + 12px)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .btn.is-loading{pointer-events:none;opacity:.7}
 
@@ -184,6 +214,13 @@ const tick = '<svg viewBox="0 0 20 14" width="20" height="14" aria-hidden="true"
 .done__links{display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:6px}
 @media (min-width:640px){.done__links{flex-direction:row;gap:24px;padding-top:8px}}
 .link--mute{color:var(--mute);font-size:14px}
+
+/* coordonnées du rendez-vous */
+.panel--details{display:flex;align-items:center;justify-content:center;padding:8px 0}
+.rdvform{width:100%;max-width:640px}
+.rdvform__head{display:flex;flex-direction:column;gap:6px}
+.rdvform__head h3{font-weight:600;font-size:22px;line-height:28px}
+.rdvform__head p{font-size:14px;line-height:22px;color:var(--mute)}
 
 /* rendez-vous */
 .panel--rdv{display:flex;flex-direction:column;gap:20px}
@@ -233,6 +270,10 @@ const tick = '<svg viewBox="0 0 20 14" width="20" height="14" aria-hidden="true"
 .slot:hover{box-shadow:inset 0 0 0 1px var(--blue);color:var(--blue)}
 .slot[aria-selected="true"]{background:var(--blue);color:#fff;font-weight:600;box-shadow:none}
 .slots__empty{grid-column:1/-1;font-size:14px;color:var(--mute);padding:12px 0}
+.slots__empty .link{display:block;margin-top:8px}
+.cform__mail{color:var(--blue);text-decoration:underline;overflow-wrap:anywhere}
+.panel--done h3:focus{outline:none}
+.slots__val .cform__err{text-align:center}
 .slots__val{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:auto;padding-top:12px}
 .slots__recap{font-size:13px;color:var(--mute)}
 .slots__recap.is-set{color:var(--ink)}

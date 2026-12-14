@@ -1,0 +1,100 @@
+---
+/* Layout commun des pages légales : en-tête, onglets, sommaire, texte, bloc de contact. */
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../data/site';
+import '../../styles/legal.css';
+
+interface Props {
+  current: 'mentions-legales' | 'confidentialite' | 'cookies';
+  title: string;
+  lede: string;
+  /** méta description si le chapeau dépasse ~160 caractères */
+  description?: string;
+  sections: [id: string, label: string][];
+  cta?: 'projet' | 'donnees';
+}
+const { current, title, lede, description = lede, sections, cta = 'donnees' } = Astro.props;
+const tabs = [
+  ['mentions-legales', 'Mentions légales'],
+  ['confidentialite', 'Confidentialité'],
+  ['cookies', 'Cookies'],
+] as const;
+const num = (i: number) => String(i + 1).padStart(2, '0');
+---
+<Base title={title} description={description}>
+  <header class="lg-head">
+    <div class="lg-head__bg" aria-hidden="true"></div>
+    <p class="pill"><span class="dot dot--blue" aria-hidden="true"></span>Informations légales</p>
+    <h1 class="display lg-head__title">{title}</h1>
+    <p class="lg-head__lede">{lede}</p>
+    <nav class="lg-tabs" aria-label="Informations légales">
+      {tabs.map(([slug, label]) => (
+        <a href={`/${slug}/`} aria-current={slug === current ? 'page' : undefined}>{label}</a>
+      ))}
+    </nav>
+    <p class="lg-head__date">Mise à jour le <time datetime="2026-12-10">10 décembre 2026</time></p>
+  </header>
+
+  <div class="lg-body">
+    <nav class="lg-toc" aria-labelledby="lg-toc-t" data-toc>
+      <p class="lg-toc__t" id="lg-toc-t">Sommaire</p>
+      <ol>
+        {sections.map(([id, label], i) => (
+          <li><a href={`#${id}`} aria-current={i === 0 ? 'true' : undefined}><span class="lg-toc__n" aria-hidden="true">{num(i)}</span>{label}</a></li>
+        ))}
+      </ol>
+    </nav>
+    <div class="lg-text">
+      <slot />
+    </div>
+  </div>
+
+  <div class="lg-cta">
+    <div class="lg-cta__box">
+      <div class="lg-cta__txt">
+        <h2>{cta === 'projet' ? 'Un projet en tête ?' : 'Une question sur vos données ?'}</h2>
+        <p>{cta === 'projet'
+          ? 'Un message ou un appel de 30 min, c’est vous qui choisissez. Réponse sous 48 h.'
+          : 'Écrivez directement à Lucas : réponse sous 48 h, et toujours en clair.'}</p>
+      </div>
+      <div class="lg-cta__act">
+        {cta === 'projet' ? (
+          <>
+            <a class="btn btn--lg" href="/#contact" data-contact-mode="rdv">Réserver un appel</a>
+            <a class="link" href="/#contact" data-contact-mode="msg">Écrire un message <span class="arr" aria-hidden="true">→</span></a>
+          </>
+        ) : (
+          <>
+            <a class="btn btn--lg" href="/#contact" data-contact-mode="msg">Nous écrire</a>
+            <a class="link" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          </>
+        )}
+      </div>
+    </div>
+  </div>
+</Base>
+
+<script>
+  // Sommaire : repère la section en cours de lecture.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc] a')];
+  const blocks = links.map((a) => document.getElementById(a.hash.slice(1))!);
+  let queued = false;
+  const spy = () => {
+    queued = false;
+    const line = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 40;
+    let current = 0;
+    blocks.forEach((b, i) => { if (b.getBoundingClientRect().top <= line) current = i; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) current = blocks.length - 1;
+    // une ancre cliquée reste repérée tant qu’elle est visible (blocs courts en bas de page)
+    const hashed = blocks.findIndex((b) => `#${b.id}` === location.hash);
+    if (hashed > current) {
+      const top = blocks[hashed].getBoundingClientRect().top;
+      if (top >= 0 && top < innerHeight / 2) current = hashed;
+    }
+    links.forEach((a, i) => (i === current ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+  };
+  const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(spy); } };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('hashchange', onScroll);
+  spy();
+</script>

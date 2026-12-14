@@ -1,0 +1,119 @@
+/* Pages légales — maquettes « 05 — Pages légales » (1440 / 390) */
+
+/* en-tête */
+.lg-head{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;gap:18px;padding:104px 16px 44px;text-align:center}
+.lg-head__bg{position:absolute;inset:8px 8px 0;z-index:-1;border-radius:28px;background:url('/legal/fond-mobile.svg') center/100% 100% no-repeat}
+.lg-head__title{font-size:40px;line-height:44px;max-width:900px;text-wrap:balance}
+.lg-head__lede{max-width:680px;font-size:16px;line-height:25px;color:var(--mute)}
+.lg-tabs{display:flex;gap:2px;padding:4px;background:#fff;border:1px solid var(--line);border-radius:999px}
+.lg-tabs a{padding:8px 12px;border-radius:999px;font-weight:500;font-size:13px;line-height:17px;color:var(--mute);white-space:nowrap;transition:color .2s,background-color .2s}
+.lg-tabs a:hover{color:var(--ink);background:var(--grey)}
+.lg-tabs a[aria-current]{background:var(--ink);color:#fff}
+.lg-head__date{font-size:12px;color:var(--mute)}
+@media (max-width:359px){.lg-tabs a{padding-inline:8px;font-size:12px}}
+@media (min-width:768px){
+  .lg-head{gap:24px;padding:192px var(--gutter) 88px}
+  .lg-head__bg{inset:12px 12px 0;border-radius:32px;background-image:url('/legal/fond-desktop.svg')}
+  .lg-head__title{font-size:76px;line-height:80px}
+  .lg-head__lede{font-size:19px;line-height:30px}
+  .lg-tabs{gap:4px}
+  .lg-tabs a{padding:10px 18px;font-size:14px}
+  .lg-head__date{font-size:13px}
+}
+
+/* corps */
+.lg-body{display:flex;flex-direction:column;gap:40px;max-width:752px;margin-inline:auto;padding:40px 16px 0}
+.lg-toc{padding:18px;background:var(--grey);border-radius:18px}
+.lg-toc__t{font-weight:500;font-size:13px;color:var(--mute);margin-bottom:12px}
+.lg-toc ol{display:flex;flex-direction:column;gap:12px}
+.lg-toc a{display:flex;gap:10px;align-items:baseline;font-weight:500;font-size:15px;line-height:18px}
+.lg-toc__n{font-size:13px;color:var(--soft);min-width:15px}
+.lg-text{display:flex;flex-direction:column;gap:40px;min-width:0}
+@media (min-width:768px){.lg-body{padding:72px var(--gutter) 0}}
+@media (min-width:1024px){
+  .lg-body{flex-direction:row;align-items:flex-start;gap:clamp(48px,7vw,100px);max-width:calc(1040px + var(--gutter)*2)}
+  .lg-toc{position:sticky;top:calc(var(--nav-h) + 16px);width:220px;flex:none;padding:6px 0 0;background:none;border-radius:0}
+  .lg-toc__t{margin-bottom:14px}
+  .lg-toc ol{gap:14px}
+  .lg-toc a{gap:0;align-items:stretch;font-weight:400;font-size:14px;line-height:20px;color:var(--mute);transition:color .2s}
+  .lg-toc a::before{content:'';width:2px;min-height:20px;margin-right:12px;flex:none;border-radius:1px;background:var(--line);transition:background-color .2s}
+  .lg-toc a:hover{color:var(--ink)}
+  .lg-toc a[aria-current]{color:var(--ink);font-weight:500}
+  .lg-toc a[aria-current]::before{background:var(--ink)}
+  .lg-toc__n{display:none}
+  .lg-text{gap:56px;flex:1;max-width:720px}
+}
+
+/* blocs */
+.lg-block{display:flex;flex-direction:column;gap:14px;font-size:16px;line-height:26px;color:var(--body)}
+.lg-block__n{font-weight:500;font-size:13px;line-height:17px;color:var(--soft)}
+.lg-block h2{font-weight:600;font-size:22px;line-height:28px;letter-spacing:-.2px;color:var(--ink)}
+.lg-block .link{align-self:flex-start;white-space:normal}
+@media (min-width:768px){
+  .lg-block{gap:16px;font-size:18px;line-height:31px}
+  .lg-block__n{color:var(--mute)}
+  .lg-block h2{font-size:28px;line-height:36px;letter-spacing:-.4px}
+  .lg-block .link{font-size:16px}
+}
+
+/* fiche clé / valeur */
+.lg-fiche{margin:0;padding:4px 18px;background:var(--grey);border-radius:18px}
+.lg-fiche>div{display:flex;flex-direction:column;gap:4px;padding:14px 0}
+.lg-fiche>div+div{border-top:1px solid var(--line)}
+.lg-fiche dt{font-weight:500;font-size:12px;line-height:16px;color:var(--mute)}
+.lg-fiche dd{margin:0;font-size:15px;line-height:22px;color:var(--ink);overflow-wrap:anywhere}
+@media (min-width:768px){
+  .lg-fiche{padding:6px 28px;border-radius:20px}
+  .lg-fiche>div{flex-direction:row;gap:24px;padding:18px 0}
+  .lg-fiche dt{width:200px;flex:none;font-size:14px;line-height:22px}
+  .lg-fiche dd{flex:1;font-size:16px;line-height:24px}
+}
+
+/* liste « L’essentiel » */
+.lg-checks{display:flex;flex-direction:column;gap:14px}
+.lg-checks li{display:flex;gap:14px;align-items:flex-start}
+.lg-checks li::before{content:'';width:24px;height:24px;flex:none;margin-top:1px;background:url('/legal/coche.svg') center/100% no-repeat}
+.lg-checks strong{font-weight:600;color:var(--ink)}
+@media (min-width:768px){.lg-checks li::before{width:26px;height:26px;margin-top:2px}}
+
+/* tableau des cookies : fiches sur mobile, tableau à partir de 768 px */
+.lg-table{display:block;width:100%;border-collapse:collapse;font-size:14px;line-height:21px;text-align:left}
+.lg-table caption,.lg-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.lg-table tbody{display:flex;flex-direction:column;gap:10px}
+.lg-table tr{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:16px 18px;background:var(--grey);border-radius:16px}
+.lg-table th,.lg-table td{padding:0}
+.lg-table th{font-weight:600;font-size:15px;color:var(--ink);text-align:left}
+.lg-table td:nth-child(2){grid-column:1/-1;grid-row:2}
+.lg-table td:nth-child(3){grid-column:2;grid-row:1;background:#fff;border-radius:999px;padding:4px 10px;font-weight:500;font-size:12px;line-height:15px;color:var(--ink)}
+.lg-table td:nth-child(4){grid-column:1/-1;font-weight:500;font-size:12px;color:var(--mute)}
+@media (min-width:768px){
+  .lg-table-wrap{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .lg-table{display:table}
+  .lg-table thead{position:static;width:auto;height:auto;clip:auto;display:table-header-group;background:var(--grey)}
+  .lg-table tbody{display:table-row-group}
+  .lg-table tr{display:table-row;background:none;border-radius:0}
+  .lg-table thead th{padding:12px 10px;font-weight:500;font-size:13px;color:var(--mute)}
+  .lg-table tbody th,.lg-table tbody td{padding:16px 10px;border-top:1px solid var(--line);font-size:14px;vertical-align:middle}
+  .lg-table tr>*:first-child{padding-left:20px;width:23%}
+  .lg-table tr>*:last-child{padding-right:20px}
+  .lg-table tbody td:nth-child(3){background:none;border-radius:0;font-weight:400;font-size:14px;line-height:21px;color:var(--body);width:13%;padding:16px 10px}
+  .lg-table tbody td:nth-child(4){font-weight:400;font-size:14px;color:var(--body);width:23%}
+}
+
+/* bloc de contact */
+.lg-cta{padding:48px 16px 72px}
+.lg-cta__box{display:flex;flex-direction:column;align-items:center;gap:14px;padding:28px 24px;background:var(--grey);border-radius:24px;text-align:center;max-width:1120px;margin-inline:auto}
+.lg-cta h2{font-weight:600;font-size:22px;line-height:28px}
+.lg-cta__txt{display:flex;flex-direction:column;gap:14px;max-width:560px}
+.lg-cta__txt p{font-size:15px;line-height:23px;color:var(--mute)}
+.lg-cta__act{display:flex;flex-direction:column;align-items:center;gap:14px;align-self:stretch}
+.lg-cta__act .btn{width:100%;padding-block:15px}
+@media (min-width:900px){
+  .lg-cta{padding:96px var(--gutter) 120px}
+  .lg-cta__box{flex-direction:row;justify-content:space-between;gap:32px;padding:48px;border-radius:28px;text-align:left}
+  .lg-cta h2{font-size:32px;line-height:40px;letter-spacing:-.6px}
+  .lg-cta__txt{gap:12px}
+  .lg-cta__txt p{font-size:17px;line-height:27px}
+  .lg-cta__act{flex-direction:row;gap:24px;align-self:auto}
+  .lg-cta__act .btn{width:auto;padding-block:14px}
+}

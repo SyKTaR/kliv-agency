@@ -1,0 +1,57 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="374" height="385" viewBox="0 0 374 385" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Fond en-t&#195;&#170;te" filter="url(#filter0_n_910_3060)">
+<g clip-path="url(#clip0_910_3060)">
+<rect width="374" height="385" rx="28" fill="url(#paint0_linear_910_3060)"/>
+<g id="Halo bleu" filter="url(#filter1_f_910_3060)">
+<circle cx="190" cy="-20" r="150" fill="#017EFF" fill-opacity="0.18"/>
+</g>
+<g id="Lumi&#195;&#168;re gauche" filter="url(#filter2_f_910_3060)">
+<ellipse cx="10" cy="230" rx="130" ry="110" fill="white" fill-opacity="0.7"/>
+</g>
+<g id="Lumi&#195;&#168;re droite" filter="url(#filter3_f_910_3060)">
+<ellipse cx="360" cy="310" rx="120" ry="110" fill="white" fill-opacity="0.6"/>
+</g>
+</g>
+<rect x="0.5" y="0.5" width="373" height="384" rx="27.5" stroke="#E4E4E0"/>
+</g>
+<defs>
+<filter id="filter0_n_910_3060" x="0" y="0" width="374" height="385" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="1 1" stitchTiles="stitch" numOctaves="3" result="noise" seed="0" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(22, 22, 22, 0.07)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect1_noise_910_3060">
+<feMergeNode in="shape" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+<filter id="filter1_f_910_3060" x="-50" y="-260" width="480" height="480" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="45" result="effect1_foregroundBlur_910_3060"/>
+</filter>
+<filter id="filter2_f_910_3060" x="-200" y="40" width="420" height="380" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="40" result="effect1_foregroundBlur_910_3060"/>
+</filter>
+<filter id="filter3_f_910_3060" x="160" y="120" width="400" height="380" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="40" result="effect1_foregroundBlur_910_3060"/>
+</filter>
+<linearGradient id="paint0_linear_910_3060" x1="187" y1="0" x2="187" y2="385" gradientUnits="userSpaceOnUse">
+<stop stop-color="#ECEDEF"/>
+<stop offset="1" stop-color="#F4F4F2"/>
+</linearGradient>
+<clipPath id="clip0_910_3060">
+<rect width="374" height="385" rx="28" fill="white"/>
+</clipPath>
+</defs>
+</svg>

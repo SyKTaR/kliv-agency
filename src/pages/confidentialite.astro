@@ -1,12 +1,77 @@
 ---
-import Base from '../layouts/Base.astro';
+import LegalPage from '../components/legal/LegalPage.astro';
+import Block from '../components/legal/LegalBlock.astro';
+import Fiche from '../components/legal/Fiche.astro';
+
+const sections: [string, string][] = [
+  ['essentiel', 'L’essentiel'],
+  ['responsable', 'Responsable du traitement'],
+  ['donnees', 'Données collectées'],
+  ['bases', 'Pourquoi et sur quelle base'],
+  ['durees', 'Durées de conservation'],
+  ['destinataires', 'Destinataires et prestataires'],
+  ['droits', 'Vos droits'],
+  ['securite', 'Sécurité'],
+  ['modifications', 'Modifications'],
+];
 ---
-<Base title="Politique de confidentialité" description="Comment Kliv Agency traite vos données personnelles.">
-  <section class="section legal"><div class="wrap legal__in">
-    <h1 class="display h-sec">Confidentialité</h1>
-    <p>Les informations envoyées via le formulaire de contact ou la prise de rendez-vous (nom, email, entreprise, message, créneau) servent uniquement à vous répondre et à organiser l’appel. Elles ne sont ni revendues ni utilisées à des fins publicitaires.</p>
-    <p>Elles sont conservées au maximum 3 ans après notre dernier échange. Vous pouvez demander leur consultation, leur correction ou leur suppression à tout moment en écrivant à <a href="mailto:lucas@kliv-agency.fr">lucas@kliv-agency.fr</a>.</p>
-    <p>Ce site n’utilise pas de cookies publicitaires. [Préciser ici l’outil de mesure d’audience éventuel.]</p>
-  </div></section>
-</Base>
-<style>.legal{padding-top:calc(var(--nav-h) + 56px)}.legal__in{max-width:760px;display:flex;flex-direction:column;gap:18px;font-size:16px;line-height:26px;color:var(--body)}.legal a{color:var(--blue)}</style>
+<LegalPage current="confidentialite" title="Politique de confidentialité" sections={sections}
+  lede="Quelles données on collecte, pourquoi, combien de temps on les garde et comment exercer vos droits. En clair, sans jargon.">
+  <Block n="01" id="essentiel" title="L’essentiel">
+    <ul class="lg-checks">
+      <li><p><strong>On collecte</strong> le strict nécessaire pour vous répondre.</p></li>
+      <li><p><strong>Vos données ne sont</strong> jamais vendues ni cédées à des fins commerciales.</p></li>
+      <li><p><strong>Vous pouvez</strong> les consulter, les corriger ou les supprimer à tout moment.</p></li>
+    </ul>
+  </Block>
+  <Block n="02" id="responsable" title="Responsable du traitement">
+    <Fiche rows={[
+      ['Responsable', 'Lucas Dos Santos, Kliv Agency (EI)'],
+      ['Adresse', 'Roissy-en-Brie (77680), France'],
+      ['Contact', 'lucas@kliv-agency.fr'],
+    ]} />
+  </Block>
+  <Block n="03" id="donnees" title="Données collectées">
+    <Fiche rows={[
+      ['Formulaire de contact', 'Nom, email, entreprise, téléphone (facultatif), budget estimé, type de projet, message et origine de la visite (page, site référent, campagne)'],
+      ['Prise de rendez-vous', 'Nom, email, téléphone (facultatif), date et heure du créneau'],
+      ['Mesure d’audience', 'Pages vues, clics, défilement, type d’appareil : données pseudonymisées, uniquement avec votre accord'],
+    ]} />
+  </Block>
+  <Block n="04" id="bases" title="Pourquoi et sur quelle base">
+    <Fiche rows={[
+      ['Répondre à votre demande', 'Mesures précontractuelles prises à votre demande'],
+      ['Organiser l’appel découverte', 'Mesures précontractuelles prises à votre demande'],
+      ['Suivre la relation commerciale', 'Intérêt légitime de Kliv Agency'],
+      ['Mesurer l’audience du site', 'Votre consentement, retirable à tout moment'],
+    ]} />
+  </Block>
+  <Block n="05" id="durees" title="Durées de conservation">
+    <Fiche rows={[
+      ['Demandes et prospects', '3 ans après le dernier échange'],
+      ['Clients', 'Durée de la relation, puis 10 ans pour les pièces comptables'],
+      ['Mesure d’audience', '13 mois maximum'],
+      ['Choix sur les cookies', '6 mois'],
+    ]} />
+  </Block>
+  <Block n="06" id="destinataires" title="Destinataires et prestataires">
+    <p>Vos données ne sont accessibles qu’à Lucas. Elles transitent par quelques prestataires, uniquement pour faire fonctionner le service :</p>
+    <Fiche rows={[
+      ['Vercel Inc.', 'Hébergement du site — États-Unis'],
+      ['Notion Labs, Inc.', 'Gestion des demandes et des rendez-vous — États-Unis'],
+      ['Microsoft (Clarity)', 'Mesure d’audience, avec votre accord — États-Unis'],
+      ['Google (Analytics)', 'Mesure d’audience, avec votre accord — Irlande et États-Unis'],
+    ]} />
+    <p>Ces transferts hors de l’Union européenne sont encadrés par le Data Privacy Framework UE–États-Unis ou par les clauses contractuelles types de la Commission européenne.</p>
+  </Block>
+  <Block n="07" id="droits" title="Vos droits">
+    <p>Vous disposez d’un droit d’accès, de rectification, d’effacement, d’opposition, de limitation et de portabilité de vos données, ainsi que du droit de retirer votre consentement à tout moment.</p>
+    <p>Pour les exercer, écrivez à lucas@kliv-agency.fr. Une réponse vous est apportée sous un mois. Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL (cnil.fr).</p>
+  </Block>
+  <Block n="08" id="securite" title="Sécurité">
+    <p>Le site est servi en HTTPS et l’accès aux outils qui contiennent vos données est protégé et réservé à Lucas.</p>
+  </Block>
+  <Block n="09" id="modifications" title="Modifications">
+    <p>Cette politique peut évoluer, par exemple si un nouvel outil est utilisé. La date de mise à jour figure en haut de cette page.</p>
+  </Block>
+</LegalPage>

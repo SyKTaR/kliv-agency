@@ -47,17 +47,11 @@ tools/                   scripts de génération (figures d’articles, export d
   comme le Smart Animate de Figma. Sur mobile, ce sont les versions mobiles dessinées spécialement qui s’affichent.
 * Les animations ne tournent que lorsqu’elles sont visibles, et respectent « réduire les animations » du système.
 
-## Ajouter un backend (prévu)
+## Formulaire et rendez-vous
 
-Le site est statique aujourd’hui ; tout est prêt pour brancher un serveur :
-
-1. Ajouter un adaptateur : `npx astro add cloudflare` (ou `vercel`, `node`).
-2. **Formulaire** : créer `src/pages/api/contact.ts` (méthode `POST`) qui reçoit les champs `nom`, `email`,
-   `entreprise`, `budget`, `projet`, `message` et envoie l’email (Resend, Brevo…). Le front l’appelle déjà.
-3. **Rendez-vous** : créer `src/pages/api/booking/slots.ts` (renvoie `{ slots: ["09:30", …] }` pour `?date=AAAA-MM-JJ`)
-   et `src/pages/api/booking.ts` (`POST { date, time }`) reliés à l’agenda de Lucas (Google Calendar API ou Cal.com).
-   Tant que ces routes n’existent pas, l’interface fonctionne en mode démonstration.
-4. Plus tard : base de données (Cloudflare D1, Supabase…), espace client, CMS pour le journal.
+Les routes `/api/contact`, `/api/booking` et `/api/booking/slots` sont des fonctions Vercel (dossier `api/`)
+qui écrivent dans Notion. `npm run dev` les sert aussi en local ; `npm test` vérifie leur contrat sans réseau.
+Voir `api/README.md`.
 
 ## Journal
 

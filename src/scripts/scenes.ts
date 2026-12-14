@@ -6,6 +6,7 @@ const loaders: Record<string, () => Promise<any>> = {
   'hero-m': () => import('../scenes/hero-mobile.json'),
   svc: () => import('../scenes/services-desktop.json'),
   svcm: () => import('../scenes/services-mobile.json'),
+  ag: () => import('../scenes/agence.json'),
 };
 const cache = new Map<string, Promise<any>>();
 async function getScene(key: string): Promise<Scene> {
@@ -35,7 +36,7 @@ export function initScenes() {
   }, { rootMargin: '400px 0px' });
   hosts.forEach((h) => {
     // réserve la place avant le chargement (pas de saut de mise en page)
-    const sync = () => { h.style.aspectRatio = mq.matches && h.dataset.sceneM ? (h.dataset.sceneM.startsWith('hero') ? '358/460' : '358/260') : (h.dataset.scene!.startsWith('hero') ? '1120/680' : '552/400'); };
+    const sync = () => { h.style.aspectRatio = h.dataset.scene!.startsWith('ag:') ? '333/240' : mq.matches && h.dataset.sceneM ? (h.dataset.sceneM.startsWith('hero') ? '358/460' : '358/260') : (h.dataset.scene!.startsWith('hero') ? '1120/680' : '552/400'); };
     sync(); mq.addEventListener('change', sync);
     io.observe(h);
   });

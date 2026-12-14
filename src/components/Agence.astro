@@ -1,0 +1,119 @@
+---
+/* « L’agence » : qui est Kliv, comment on travaille, ce qu’on propose.
+   Les schémas sont en HTML (texte réel, net à toutes les tailles) et reprennent la maquette Figma. */
+const ARROW = 'M0.6 1.28V16.28L4.6 12.28L7.6 18.28L10.1 17.28L7.1 11.28H12.6L0.6 1.28Z';
+const OFFRE = ['Design d’interfaces', 'Site sur mesure', 'SEO & GEO', 'Automatisations & IA'];
+---
+<section class="agence" id="agence" aria-labelledby="agence-title">
+  <div class="wrap">
+    <header class="sec-head">
+      <h2 id="agence-title" class="display h-sec agence__title" data-split>Un studio de design, web et IA en Seine-et-Marne</h2>
+      <p class="lead" data-reveal>Kliv Agency, c’est Lucas Dos Santos&nbsp;: un jeune designer passionné qui conçoit vos interfaces, vos sites et vos outils, épaulé au quotidien par des agents&nbsp;IA.</p>
+    </header>
+
+    <div class="ag-cards">
+      <article class="ag-card" data-reveal>
+        <div class="ag-sch" aria-hidden="true"><div class="scene scene--ag" data-scene="ag:fondateur"></div><div class="ag-st">
+          <span class="ag-pill" style="left:16px;top:16px"><i class="ag-dot ag-dot--blue"></i>Le fondateur</span>
+          <div class="ag-id" style="left:40px;top:54px">
+            <div class="ag-id__head"><span class="ag-av ag-av--lg">LD</span><span><b>Lucas Dos Santos</b><small>Fondateur et designer</small></span></div>
+            <p class="ag-id__loc"><i class="ag-dot ag-dot--blue"></i>Roissy-en-Brie, Seine-et-Marne</p>
+            <p class="ag-id__chips"><span>UX/UI</span><span>Sites web</span><span>SEO</span><span>IA</span></p>
+          </div>
+          <span class="ag-cur ag-cur--float" style="left:246px;top:188px"><svg viewBox="0 0 14 20" width="14" height="20"><path d={ARROW} fill="#017eff" stroke="#fff" stroke-width="1.2"/></svg><span>Lucas</span></span>
+        </div></div>
+        <div class="ag-txt">
+          <h3>Lucas Dos Santos, le fondateur</h3>
+          <p>Jeune designer passionné, je dirige chaque projet de A à Z. Vous avez un seul interlocuteur, du premier appel à la mise en ligne.</p>
+        </div>
+      </article>
+
+      <article class="ag-card" data-reveal>
+        <div class="ag-sch" aria-hidden="true"><div class="scene scene--ag" data-scene="ag:equipe"></div><div class="ag-st">
+          <span class="ag-pill" style="left:16px;top:16px"><i class="ag-dot"></i>Un designer + des agents IA</span>
+          <i class="ag-ln" style="left:86px;top:130px;width:8px;height:1.5px"></i>
+          <i class="ag-ln" style="left:180px;top:130px;width:40px;height:1.5px"></i>
+          <i class="ag-ln" style="left:220px;top:81px;width:1.5px;height:97.5px"></i>
+          <i class="ag-ln" style="left:220px;top:81px;width:10px;height:1.5px"></i>
+          <i class="ag-ln" style="left:220px;top:177px;width:10px;height:1.5px"></i>
+          <span class="ag-node" style="left:14px;top:113px;height:38px"><span class="ag-av ag-av--soft">V</span><b>Vous</b></span>
+          <span class="ag-node ag-node--blue" style="left:94px;top:108px;width:86px;height:43px;padding-left:10px"><span class="ag-av ag-av--blue">LD</span><b>Lucas</b></span>
+          <span class="ag-node" style="left:230px;top:63px;width:92px;height:38px"><span class="ag-sq">IA</span><b>Agent IA</b></span>
+          <span class="ag-node" style="left:230px;top:158px;width:92px;height:38px"><span class="ag-sq">IA</span><b>Agent IA</b></span>
+        </div></div>
+        <div class="ag-txt">
+          <h3>Un designer, épaulé par l’IA</h3>
+          <p>Des agents IA préparent, trient et vérifient. Je garde la main sur chaque décision&nbsp;: vous gagnez du temps, sans perdre en qualité.</p>
+        </div>
+      </article>
+
+      <article class="ag-card" data-reveal>
+        <div class="ag-sch" aria-hidden="true"><div class="scene scene--ag" data-scene="ag:offre"></div><div class="ag-st">
+          <span class="ag-pill" style="left:16px;top:16px"><i class="ag-dot"></i>Tout au même endroit</span>
+          <i class="ag-ln" style="left:47px;top:70px;width:1.5px;height:132px"></i>
+          {OFFRE.map((t, i) => (
+            <span class:list={['ag-step', { 'ag-step--first': i === 0 }]} style={`left:26px;top:${52 + i * 44}px`}>
+              <span class="ag-step__n">{i + 1}</span><b>{t}</b>{i === 0 && <em>On commence ici</em>}
+            </span>
+          ))}
+        </div></div>
+        <div class="ag-txt">
+          <h3>Tout votre projet, au même endroit</h3>
+          <p>Le design d’abord, pour tout type de projet. Puis le site, le référencement et l’automatisation, sans multiplier les prestataires.</p>
+        </div>
+      </article>
+    </div>
+
+  </div>
+</section>
+
+<style is:global>
+.agence{padding-bottom:var(--sec)}
+@media (min-width:900px){.agence__title{max-width:500px}}
+.ag-cards{display:grid;gap:16px}
+@media (min-width:700px){.ag-cards{grid-template-columns:1fr 1fr;gap:20px}.ag-card:last-child{grid-column:1/-1}}
+@media (min-width:1200px){.ag-cards{grid-template-columns:repeat(3,1fr);gap:24px}.ag-card:last-child{grid-column:auto}}
+.ag-card{background:#fff;border-radius:24px;box-shadow:inset 0 0 0 1px var(--line);padding:12px;display:flex;flex-direction:column}
+.ag-sch{position:relative;height:240px;border-radius:16px;background:var(--grey);overflow:hidden}
+.ag-st{position:absolute;left:50%;top:0;width:333px;height:240px;margin-left:-166.5px}
+.ag-st>*{position:absolute}
+.ag-sch .scene--ag{position:absolute;left:50%;top:0;width:333px;height:240px;margin-left:-166.5px;z-index:1;background:var(--grey);border-radius:16px}
+.ag-sch .scene--ag.is-ready+.ag-st{visibility:hidden}
+.ag-txt{padding:18px 8px 8px;display:flex;flex-direction:column;gap:8px}
+@media (min-width:1200px){.ag-txt{padding-top:20px}}
+.ag-txt h3{font-weight:600;font-size:17px;line-height:24px;letter-spacing:-.3px}
+@media (min-width:768px){.ag-txt h3{font-size:18px}}
+.ag-txt p{font-size:14.5px;line-height:22px;color:var(--mute)}
+@media (min-width:768px){.ag-txt p{font-size:15px;line-height:23px}}
+
+/* éléments des schémas */
+.ag-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px 5px 8px;border-radius:999px;background:#fff;font-weight:500;font-size:11px;line-height:14px;white-space:nowrap}
+.ag-pill--c{left:50%!important;transform:translateX(-50%);font-size:10.5px}
+.ag-dot{width:6px;height:6px;border-radius:50%;background:var(--ink);flex:none}
+.ag-dot--blue{background:var(--blue)}
+.ag-av{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-weight:600;font-size:8.5px}
+.ag-av--lg{width:44px;height:44px;font-size:14px}
+.ag-av--soft{background:var(--grey2);color:var(--ink);font-size:9.5px}
+.ag-av--blue{width:24px;height:24px;background:var(--blue)}
+.ag-id{width:253px;background:#fff;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 28px -10px rgba(0,0,0,.14)}
+.ag-id__head{display:flex;align-items:center;gap:12px}
+.ag-id__head b,.ag-node b,.ag-step b{display:block;font-weight:600;font-size:14px;line-height:18px;white-space:nowrap}
+.ag-id__head small{display:block;font-size:11.5px;line-height:15px;color:var(--mute);margin-top:2px}
+.ag-id__loc{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--body);padding-bottom:12px;border-bottom:1px solid var(--line)}
+.ag-id__chips{display:flex;gap:6px}
+.ag-id__chips span{background:var(--grey);border-radius:999px;padding:4px 9px;font-weight:500;font-size:10.5px;line-height:14px}
+.ag-cur{display:flex;flex-direction:column;align-items:flex-start;pointer-events:none}
+.ag-cur span{margin:-3px 0 0 12px;background:var(--blue);color:#fff;border-radius:6px;padding:3px 7px;font-weight:500;font-size:10px;line-height:13px}
+.ag-node{display:flex;align-items:center;gap:8px;padding:0 10px 0 8px;border-radius:12px;background:#fff;box-shadow:0 6px 16px -6px rgba(0,0,0,.10)}
+.ag-node b{font-size:11.5px;line-height:14px}
+.ag-node small{display:block;font-size:10px;line-height:13px;color:var(--mute);white-space:nowrap}
+.ag-node--blue{box-shadow:inset 0 0 0 1.5px var(--blue),0 6px 16px -6px rgba(1,126,255,.25)}
+.ag-sq{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:7px;background:var(--ink);color:#fff;font-weight:600;font-size:8.5px}
+.ag-ln{background:#c9c9c4}
+.ag-step{width:281px;height:36px;display:flex;align-items:center;gap:10px;padding:0 10px 0 12px;border-radius:12px;background:#fff;box-shadow:0 6px 16px -6px rgba(0,0,0,.10)}
+.ag-step b{font-size:11.5px}
+.ag-step__n{display:grid;place-items:center;flex:none;width:20px;height:20px;border-radius:6px;background:var(--ink);color:#fff;font-weight:600;font-size:9.5px}
+.ag-step--first{box-shadow:inset 0 0 0 1.5px var(--blue),0 6px 16px -6px rgba(1,126,255,.25)}
+.ag-step--first .ag-step__n{background:var(--blue)}
+.ag-step em{margin-left:auto;font-style:normal;font-weight:500;font-size:9.5px;line-height:12px;color:var(--blue);background:rgba(1,126,255,.1);border-radius:999px;padding:3px 8px;white-space:nowrap}
+</style>

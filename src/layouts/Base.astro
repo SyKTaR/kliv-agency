@@ -17,9 +17,11 @@ const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} — Design d
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const org = {
   '@context': 'https://schema.org', '@type': 'ProfessionalService', name: SITE.name, url: SITE.url,
-  email: SITE.email, description: SITE.description, areaServed: 'Île-de-France',
-  address: { '@type': 'PostalAddress', addressRegion: 'Seine-et-Marne', addressCountry: 'FR' },
-  founder: { '@type': 'Person', name: 'Lucas', jobTitle: 'Fondateur et designer' },
+  email: SITE.email, description: SITE.description, areaServed: [{ '@type': 'AdministrativeArea', name: 'Seine-et-Marne' }, { '@type': 'AdministrativeArea', name: 'Île-de-France' }, { '@type': 'Country', name: 'France' }],
+  address: { '@type': 'PostalAddress', addressLocality: 'Roissy-en-Brie', postalCode: '77680', addressRegion: 'Seine-et-Marne', addressCountry: 'FR' },
+  sameAs: [SITE.linkedin, SITE.instagram],
+  knowsAbout: ['Design UX/UI', 'Création de sites web', 'Référencement naturel (SEO)', 'GEO', 'Automatisations', 'Agents IA'],
+  founder: { '@type': 'Person', name: 'Lucas Dos Santos', jobTitle: 'Fondateur et designer', worksFor: { '@type': 'Organization', name: SITE.name } },
 };
 ---
 <!doctype html>

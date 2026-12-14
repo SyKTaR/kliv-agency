@@ -66,7 +66,7 @@ function cover3(f){
  [["À","claire@atelier-nord.fr"],["Objet","Votre devis pour le nouveau site"]].forEach(([l,v],i)=>{tx(w,32,62+i*40,l,{s:14,c:C.soft}); tx(w,92,62+i*40,v,{s:14}); rc(w,32,92+i*40,736,1,C.line);});
  tx(w,32,150,"Bonjour Claire,",{s:15}); lines(w,32,184,[700,660,690,420],8,20); tx(w,32,276,"Belle journée,",{s:15});
  sigBlock(w,24,306,{w:400,h:104,stroke:C.blue,sw:2});
- const lab=AL("HORIZONTAL",{name:"Étiquette",fill:C.ink,r:999,pad:[9,16,9,14],gap:8,cross:"CENTER"}); add(lab,T("←",{w:"Medium",s:14,c:C.white}),T("Lu des centaines de fois par semaine",{w:"Medium",s:13,c:C.white})); at(w,lab,448,344);
+ const lab=AL("HORIZONTAL",{name:"Étiquette",fill:C.ink,r:999,pad:[9,16,9,14],gap:8,cross:"CENTER"}); add(lab,T("←",{w:"Medium",s:14,c:C.white}),T("Lue des centaines de fois par semaine",{w:"Medium",s:13,c:C.white})); at(w,lab,448,344);
 }
 function figBeforeAfter(f){
  const a=box(f,24,24,324,300,C.white,18,{name:"Avant"}); tx(a,22,18,"Avant",{w:"Medium",s:12,c:C.mute});

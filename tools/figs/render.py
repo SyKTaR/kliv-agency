@@ -69,7 +69,7 @@ async ([lib, mode]) => {
 """
 
 with sync_playwright() as p:
-    b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--allow-file-access-from-files'])
+    b = p.chromium.launch(channel='chrome', args=['--allow-file-access-from-files'])
     pg = b.new_page()
     errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))

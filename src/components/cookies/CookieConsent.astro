@@ -1,0 +1,40 @@
+---
+/* Bandeau (premier passage) et fenêtre de préférences. */
+import CookieChoices from './CookieChoices.astro';
+import '../../styles/cookies.css';
+---
+<section class="ck-banner" aria-labelledby="ck-banner-t" data-ck-banner hidden>
+  <p class="pill pill--grey"><span class="dot dot--blue" aria-hidden="true"></span>Cookies</p>
+  <div class="ck-banner__txt">
+    <p class="ck-title" id="ck-banner-t">Vos données, votre choix</p>
+    <p>On utilise Microsoft Clarity et Google Analytics pour voir comment le site est utilisé et l’améliorer, seulement si vous l’acceptez. Aucune publicité, aucune revente.</p>
+  </div>
+  <div class="ck-banner__btns">
+    <button type="button" class="btn ck-btn--grey" data-ck="refuse">Tout refuser</button>
+    <button type="button" class="btn" data-ck="accept">Tout accepter</button>
+  </div>
+  <p class="ck-banner__links">
+    <button type="button" data-cookie-open>Personnaliser mes choix</button>
+    <a href="/cookies/">En savoir plus</a>
+  </p>
+</section>
+
+<dialog class="ck-dialog" role="dialog" aria-modal="true" aria-labelledby="ck-dialog-t" aria-describedby="ck-dialog-d" data-ck-dialog>
+  <div class="ck-dialog__in">
+    <span class="ck-dialog__grip" aria-hidden="true"></span>
+    <div class="ck-dialog__head">
+      <p class="ck-title" id="ck-dialog-t">Préférences cookies</p>
+      <button type="button" class="ck-dialog__close" aria-label="Fermer" data-ck-close autofocus>
+        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <p class="ck-dialog__intro" id="ck-dialog-d">Choisissez ce que vous acceptez. Vous pouvez changer d’avis à tout moment depuis la page Gestion des cookies.</p>
+    <CookieChoices uid="dialog" />
+  </div>
+</dialog>
+
+<p class="ck-toast" role="status" data-ck-status></p>
+
+<script>
+  import '../../scripts/consent';
+</script>

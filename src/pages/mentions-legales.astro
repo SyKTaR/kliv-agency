@@ -1,13 +1,57 @@
 ---
-import Base from '../layouts/Base.astro';
+import LegalPage from '../components/legal/LegalPage.astro';
+import Block from '../components/legal/LegalBlock.astro';
+import Fiche from '../components/legal/Fiche.astro';
+
+const sections: [string, string][] = [
+  ['editeur', 'Éditeur du site'],
+  ['hebergement', 'Hébergement'],
+  ['propriete', 'Propriété intellectuelle'],
+  ['donnees', 'Données personnelles'],
+  ['cookies', 'Cookies'],
+  ['liens', 'Liens hypertextes'],
+  ['droit', 'Droit applicable'],
+];
 ---
-<Base title="Mentions légales" description="Mentions légales du site Kliv Agency.">
-  <section class="section legal"><div class="wrap legal__in">
-    <h1 class="display h-sec">Mentions légales</h1>
-    <p><strong>Éditeur du site :</strong> Kliv Agency — Lucas [NOM], entrepreneur individuel. SIRET : [à compléter]. Adresse : [à compléter], Seine-et-Marne. Contact : <a href="mailto:lucas@kliv-agency.fr">lucas@kliv-agency.fr</a>.</p>
-    <p><strong>Directeur de la publication :</strong> Lucas [NOM].</p>
-    <p><strong>Hébergement :</strong> [hébergeur à compléter : Cloudflare, Inc. ou Vercel Inc.].</p>
-    <p><strong>Propriété intellectuelle :</strong> l’ensemble des contenus de ce site (textes, visuels, logo) est la propriété de Kliv Agency, sauf mention contraire.</p>
-  </div></section>
-</Base>
-<style>.legal{padding-top:calc(var(--nav-h) + 56px)}.legal__in{max-width:760px;display:flex;flex-direction:column;gap:18px;font-size:16px;line-height:26px;color:var(--body)}.legal a{color:var(--blue)}</style>
+<LegalPage current="mentions-legales" title="Mentions légales" cta="projet" sections={sections}
+  lede="Qui édite et héberge le site kliv-agency.fr, et les règles qui s’appliquent à son contenu.">
+  <Block n="01" id="editeur" title="Éditeur du site">
+    <p>Le site kliv-agency.fr est édité par Lucas Dos Santos, entrepreneur individuel exerçant sous le nom commercial Kliv Agency.</p>
+    <Fiche rows={[
+      ['Éditeur', 'Lucas Dos Santos, entrepreneur individuel (EI)'],
+      ['Nom commercial', 'Kliv Agency'],
+      ['Siège', 'Roissy-en-Brie (77680), France'],
+      ['SIRET', '105 669 691 00013'],
+      ['SIREN', '105 669 691'],
+      ['Email', 'lucas@kliv-agency.fr'],
+      ['Directeur de la publication', 'Lucas Dos Santos'],
+    ]} />
+  </Block>
+  <Block n="02" id="hebergement" title="Hébergement">
+    <p>Le site est hébergé par Vercel, qui assure son stockage et sa mise à disposition.</p>
+    <Fiche rows={[
+      ['Hébergeur', 'Vercel Inc.'],
+      ['Adresse', '440 N Barranca Ave #4133, Covina, CA 91723, États-Unis'],
+      ['Site web', 'vercel.com'],
+    ]} />
+  </Block>
+  <Block n="03" id="propriete" title="Propriété intellectuelle">
+    <p>L’ensemble des contenus de ce site (textes, visuels, identité graphique et code) est la propriété de Kliv Agency, sauf mention contraire.</p>
+    <p>Toute reproduction, représentation ou adaptation, totale ou partielle, sans autorisation écrite préalable est interdite.</p>
+  </Block>
+  <Block n="04" id="donnees" title="Données personnelles">
+    <p>Les informations envoyées via le formulaire de contact ou la prise de rendez-vous servent uniquement à traiter votre demande et à vous recontacter. Elles ne sont ni vendues ni cédées à des tiers à des fins commerciales.</p>
+    <p>Les données, les outils utilisés et vos droits sont détaillés dans la politique de confidentialité.</p>
+    <a class="link" href="/confidentialite/">Lire la politique de confidentialité <span class="arr" aria-hidden="true">→</span></a>
+  </Block>
+  <Block n="05" id="cookies" title="Cookies">
+    <p>Le site utilise Microsoft Clarity et Google Analytics pour mesurer son audience, uniquement si vous l’acceptez. Vous pouvez modifier votre choix à tout moment.</p>
+    <a class="link" href="/cookies/" data-cookie-open>Gérer mes cookies <span class="arr" aria-hidden="true">→</span></a>
+  </Block>
+  <Block n="06" id="liens" title="Liens hypertextes">
+    <p>Le site peut contenir des liens vers d’autres sites. Kliv Agency n’est pas responsable de leur contenu ni de leur politique de confidentialité.</p>
+  </Block>
+  <Block n="07" id="droit" title="Droit applicable">
+    <p>Les présentes mentions légales sont soumises au droit français. En cas de litige, et à défaut d’accord amiable, les tribunaux français sont seuls compétents.</p>
+  </Block>
+</LegalPage>

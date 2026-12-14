@@ -1,0 +1,7 @@
+---
+interface Props { rows: [key: string, value: string][] }
+const { rows } = Astro.props;
+---
+<dl class="lg-fiche">
+  {rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+</dl>

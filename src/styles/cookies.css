@@ -1,0 +1,91 @@
+/* Bandeau, fenêtre de préférences et interrupteur */
+.btn.ck-btn--grey{background:var(--grey2);color:var(--ink)}
+.btn.ck-btn--grey:hover{background:var(--line);box-shadow:none}
+
+/* bandeau */
+.ck-banner{position:fixed;z-index:60;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));max-height:calc(100dvh - 32px);overflow-y:auto;display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:20px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 60px -12px rgba(0,0,0,.22);animation:ckIn .45s var(--ease-out) both}
+.ck-banner[hidden]{display:none}
+.ck-banner__txt{display:flex;flex-direction:column;gap:8px}
+.ck-banner .ck-title{font-weight:600;font-size:17px;letter-spacing:-.3px}
+.ck-banner__txt p{font-size:14px;line-height:21px;color:var(--mute)}
+.ck-banner__btns{display:flex;gap:8px;align-self:stretch}
+.ck-banner__btns .btn{flex:1;padding:12px 16px}
+.ck-banner__links{display:flex;gap:16px;justify-content:center;align-self:stretch;font-weight:500;font-size:14px}
+.ck-banner__links button{color:var(--blue);font-weight:500}
+.ck-banner__links a{color:var(--mute)}
+@media (min-width:768px){
+  .ck-banner{left:24px;right:auto;bottom:24px;width:400px;padding:24px;border-radius:20px}
+  .ck-banner .ck-title{font-size:18px}
+}
+
+/* préférences */
+.ck-choices{display:flex;flex-direction:column;text-align:left}
+.ck-pref{display:flex;gap:16px;align-items:flex-start;padding:18px 0}
+.ck-pref+.ck-pref{border-top:1px solid var(--line)}
+.ck-pref__txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.ck-pref__name{font-weight:600;font-size:16px;line-height:20px;color:var(--ink)}
+.ck-pref__desc{font-size:14px;line-height:21px;color:var(--mute)}
+.ck-pref__ctl{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
+.ck-pref__lock{font-weight:500;font-size:12px;line-height:15px;color:var(--mute)}
+.ck-actions{display:flex;flex-direction:column;gap:8px;padding-top:18px;border-top:1px solid var(--line)}
+.ck-actions .btn{padding:12px 18px}
+.ck-actions__pair{display:flex;gap:8px}
+.ck-actions__pair .btn{flex:1}
+
+/* interrupteur */
+.ck-switch{position:relative;width:44px;height:26px;flex:none;border-radius:13px;background:#d6d6d2;transition:background-color .2s var(--ease)}
+.ck-switch::after{content:'';position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18);transition:transform .2s var(--ease)}
+.ck-switch[aria-checked="true"]{background:var(--blue)}
+.ck-switch[aria-checked="true"]::after{transform:translateX(18px)}
+.ck-switch[aria-disabled="true"]{background:rgba(1,126,255,.45);cursor:default}
+.ck-switch:focus-visible{border-radius:13px}
+
+/* carte de la page Cookies */
+.ck-card{padding:4px 18px 18px;background:#fff;border:1px solid var(--line);border-radius:20px}
+@media (max-width:767px){.ck-card .ck-pref__lock{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}}
+@media (min-width:768px){
+  .ck-card{padding:8px 28px 28px;border-radius:24px}
+  .ck-card .ck-pref__name{font-size:17px}
+  .ck-card .ck-pref__desc{font-size:15px;line-height:23px}
+  .ck-card .ck-actions{flex-direction:row;justify-content:space-between;padding-top:20px}
+  .ck-card .ck-actions__pair .btn{flex:none}
+  .ck-card .ck-actions__save{padding-inline:20px}
+}
+
+/* fenêtre : feuille en bas sur mobile, centrée ensuite */
+.ck-dialog{position:fixed;inset:auto 0 0;margin:0;width:100%;max-width:100%;max-height:92dvh;padding:0;border:0;border-radius:24px 24px 0 0;background:#fff;color:var(--ink);box-shadow:0 30px 80px -10px rgba(0,0,0,.3);overflow-y:auto;overscroll-behavior:contain}
+.ck-dialog::backdrop{background:rgba(22,22,22,.4)}
+.ck-dialog[open]{animation:ckIn .35s var(--ease-out) both}
+.ck-dialog__in{display:flex;flex-direction:column;gap:16px;padding:12px 20px calc(28px + env(safe-area-inset-bottom))}
+.ck-dialog__grip{width:40px;height:4px;flex:none;align-self:center;border-radius:2px;background:#d6d6d2}
+.ck-dialog__head{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.ck-dialog .ck-title{font-weight:600;font-size:20px;letter-spacing:-.4px}
+.ck-dialog__close{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line)}
+.ck-dialog__close:hover{background:var(--grey)}
+.ck-dialog__close:focus-visible{border-radius:50%}
+.ck-dialog__intro{font-size:15px;line-height:23px;color:var(--mute)}
+@media (min-width:768px){
+  .ck-dialog{inset:0;margin:auto;width:560px;max-width:calc(100% - 32px);height:fit-content;max-height:calc(100dvh - 32px);border-radius:24px}
+  .ck-dialog__in{gap:20px;padding:32px}
+  .ck-dialog__grip{display:none}
+  .ck-dialog .ck-title{font-size:22px}
+  .ck-dialog .ck-pref{gap:20px}
+  .ck-dialog .ck-actions{flex-direction:row;justify-content:space-between;padding-top:20px}
+  .ck-dialog .ck-actions .btn{padding-inline:16px}
+  .ck-dialog .ck-actions__pair .btn{flex:none}
+  .ck-dialog .ck-actions .ck-actions__save{padding-inline:18px}
+}
+
+/* le bandeau s'efface tant que le menu mobile est ouvert */
+html:has([data-burger][aria-expanded="true"]) .ck-banner{display:none}
+
+/* confirmation après enregistrement */
+.ck-toast{position:fixed;z-index:70;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,8px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-weight:500;font-size:14px;white-space:nowrap;transition:opacity .25s var(--ease-out),transform .25s var(--ease-out)}
+.ck-toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+@keyframes ckIn{from{opacity:0;transform:translateY(16px)}}
+@media (prefers-reduced-motion:reduce){
+  .ck-banner,.ck-dialog[open]{animation:none}
+  .ck-toast{transition:none;transform:translate(-50%,0)}
+  .ck-switch,.ck-switch::after{transition:none}
+}

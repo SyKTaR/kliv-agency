@@ -1,0 +1,54 @@
+---
+import LegalPage from '../components/legal/LegalPage.astro';
+import Block from '../components/legal/LegalBlock.astro';
+import CookieChoices from '../components/cookies/CookieChoices.astro';
+
+const sections: [string, string][] = [
+  ['preferences', 'Vos préférences'],
+  ['liste', 'Les cookies utilisés'],
+  ['modifier', 'Modifier vos choix'],
+  ['navigateur', 'Paramétrer votre navigateur'],
+  ['savoir-plus', 'En savoir plus'],
+];
+const cookies = [
+  ['kliv_consent', 'Mémorise vos choix sur les cookies (stockage local du navigateur)', '6 mois', 'Kliv Agency'],
+  ['_clck', 'Reconnaît un visiteur de façon anonyme', '1 an', 'Microsoft Clarity'],
+  ['_clsk', 'Relie les pages d’une même visite', '1 jour', 'Microsoft Clarity'],
+  ['CLID', 'Identifie la première visite', '1 an', 'Microsoft Clarity'],
+  ['_ga', 'Distingue les visiteurs de façon anonyme', '12 mois', 'Google Analytics'],
+  ['_ga_CX7VRVVPJ8', 'Conserve l’état de la visite en cours', '12 mois', 'Google Analytics'],
+];
+---
+<LegalPage current="cookies" title="Gestion des cookies" sections={sections}
+  description="Les cookies du site Kliv Agency : ce qu’ils font, combien de temps ils durent et comment modifier vos choix à tout moment."
+  lede="Un cookie est un petit fichier déposé sur votre appareil. Ici, il n’y en a que deux sortes : ceux qui font fonctionner le site, et la mesure d’audience, seulement si vous l’acceptez.">
+  <Block n="01" id="preferences" title="Vos préférences">
+    <div class="ck-card"><CookieChoices uid="page" /></div>
+  </Block>
+  <Block n="02" id="liste" title="Les cookies utilisés">
+    <div class="lg-table-wrap">
+      <table class="lg-table" role="table">
+        <caption>Les cookies utilisés</caption>
+        <thead role="rowgroup">
+          <tr role="row">{['Nom', 'Finalité', 'Durée', 'Émetteur'].map((h) => <th role="columnheader" scope="col">{h}</th>)}</tr>
+        </thead>
+        <tbody role="rowgroup">
+          {cookies.map(([name, use, time, by]) => (
+            <tr role="row"><th role="rowheader" scope="row">{name}</th><td role="cell">{use}</td><td role="cell">{time}</td><td role="cell">{by}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p>Les cookies de Microsoft Clarity et de Google Analytics ne sont déposés qu’après votre accord. Sans accord, aucune donnée de mesure n’est collectée.</p>
+  </Block>
+  <Block n="03" id="modifier" title="Modifier vos choix">
+    <p>Vous pouvez changer d’avis à tout moment depuis cette page ou avec le lien « Cookies » en bas de chaque page. Votre choix est conservé 6 mois, puis il vous est redemandé.</p>
+  </Block>
+  <Block n="04" id="navigateur" title="Paramétrer votre navigateur">
+    <p>Vous pouvez aussi bloquer ou supprimer les cookies depuis les réglages de votre navigateur (Chrome, Safari, Firefox, Edge). Le blocage des cookies nécessaires peut empêcher le site de mémoriser vos choix.</p>
+  </Block>
+  <Block n="05" id="savoir-plus" title="En savoir plus">
+    <p>La CNIL explique le fonctionnement des cookies et vos droits sur cnil.fr.</p>
+    <a class="link" href="/confidentialite/">Lire la politique de confidentialité <span class="arr" aria-hidden="true">→</span></a>
+  </Block>
+</LegalPage>

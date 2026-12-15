@@ -1,10 +1,11 @@
 import { gsap } from 'gsap';
+import { SITE } from '../data/site';
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Aperçu hébergé (fichiers relatifs, pas d’historique) : <html data-root>
 const ROOT = document.documentElement.dataset.root || '/';
 const PREVIEW = ROOT !== '/';
-const articleUrl = (slug: string) => PREVIEW ? `${ROOT}journal/${slug}/index.html` : `/journal/${slug}/`;
+const articleUrl = (slug: string) => PREVIEW ? `${ROOT}journal/${slug}/index.html` : `/journal/${slug}`;
 const desktop = () => matchMedia('(min-width: 900px)').matches;
 
 /** Comportements d’un article (sommaire actif, copie du lien) — page ou lecteur. */
@@ -32,7 +33,7 @@ function enhanceArticle(root: HTMLElement, scroller?: HTMLElement, progress?: HT
   root.querySelector<HTMLButtonElement>('[data-copy-link]')?.addEventListener('click', async (e) => {
     const b = e.currentTarget as HTMLButtonElement;
     try {
-      await navigator.clipboard.writeText(`${location.origin}/journal/${root.dataset.article}/`);
+      await navigator.clipboard.writeText(`${SITE.url}/journal/${root.dataset.article}`);
       b.classList.add('is-done'); b.textContent = '✓'; b.setAttribute('aria-label', 'Lien copié');
       setTimeout(() => { b.classList.remove('is-done'); b.textContent = 'Lien'; b.setAttribute('aria-label', 'Copier le lien'); }, 1600);
     } catch { /* */ }
@@ -159,7 +160,7 @@ export function initJournal(fit: (root: ParentNode) => (() => void) | void) {
       open = slug;
       if (push && !PREVIEW) {
         history.scrollRestoration = 'manual';
-        history.pushState({ article: slug }, '', `/journal/${slug}/`);
+        history.pushState({ article: slug }, '', articleUrl(slug));
         pathname = location.pathname;
       }
       document.title = `${art.dataset.title} | Kliv Agency`;

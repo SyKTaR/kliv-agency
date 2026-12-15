@@ -11,6 +11,17 @@ type Choice = { v: number; date: string; audience: boolean };
 let memory: Choice | null = null; // repli si le stockage est bloqué
 let analyticsLoaded = false;
 
+function canMeasure() {
+  const { hostname } = location;
+  return (hostname === 'www.kliv-agency.fr' || hostname === 'kliv-agency.fr') && read()?.audience === true;
+}
+
+export function trackLead(leadType: 'formulaire' | 'rendez-vous') {
+  if (!canMeasure()) return;
+  const w = window as Window & { dataLayer?: unknown[] };
+  (w.dataLayer ??= []).push({ event: 'generate_lead', lead_type: leadType });
+}
+
 function read(): Choice | null {
   try {
     const c = JSON.parse(localStorage.getItem(KEY) ?? 'null') as Choice | null;
@@ -32,7 +43,7 @@ function addScript(src: string) {
 
 /** Seul point d’entrée de la mesure d’audience : Microsoft Clarity et Google Analytics (via GTM). */
 function loadAnalytics() {
-  if (analyticsLoaded) return;
+  if (analyticsLoaded || !canMeasure()) return;
   analyticsLoaded = true;
   const w = window as any;
   // Clarity : file d’attente posée avant le script, comme dans le code officiel

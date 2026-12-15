@@ -15,11 +15,12 @@ const p = home ? '' : '/';
       <div class="foot__cols">
         <div>
           <p class="foot__h">Navigation</p>
-          <a href={`${p}#services`}>Services</a><a href={`${p}#methode`}>Méthode</a><a href="/journal/">Articles</a><a href={`${p}#faq`}>FAQ</a>
+          <a href={`${p}#services`}>Services</a><a href={`${p}#methode`}>Méthode</a><a href="/journal">Articles</a><a href={`${p}#faq`}>FAQ</a>
         </div>
         <div>
           <p class="foot__h">Contact</p>
-          <a href={`mailto:${SITE.email}`}>{SITE.email}</a><a href={`${p}#contact`} data-contact-mode="rdv">Réserver un appel</a>
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          <a href={`tel:${SITE.phoneE164}`}>{SITE.phone}</a><a href={`${p}#contact`} data-contact-mode="rdv">Réserver un appel</a>
         </div>
         <div>
           <p class="foot__h">Suivez-nous</p>
@@ -29,7 +30,7 @@ const p = home ? '' : '/';
     </div>
     <div class="foot__bottom">
       <p>© 2026 Kliv Agency. Tous droits réservés.</p>
-      <p><a href="/mentions-legales/">Mentions légales</a><span aria-hidden="true">   ·   </span><a href="/confidentialite/">Confidentialité</a><span aria-hidden="true">   ·   </span><a href="/cookies/" data-cookie-open>Cookies</a></p>
+      <p><a href="/mentions-legales">Mentions légales</a><span aria-hidden="true">   ·   </span><a href="/confidentialite">Confidentialité</a><span aria-hidden="true">   ·   </span><a href="/cookies" data-cookie-open>Cookies</a></p>
     </div>
   </div>
 </footer>

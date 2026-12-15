@@ -1,11 +1,19 @@
 export const SITE = {
   name: 'Kliv Agency',
-  url: 'https://kliv-agency.fr',
+  url: 'https://www.kliv-agency.fr',
   email: 'lucas@kliv-agency.fr',
-  description: 'Kliv dessine les interfaces de vos apps, outils et logiciels, puis vos sites, votre référencement et vos automatisations. Un designer dirige votre projet, des agents IA l’épaulent au quotidien.',
+  phone: '06 29 47 06 21',
+  phoneE164: '+33629470621',
+  description: 'Studio en Seine-et-Marne, Kliv Agency conçoit des interfaces, crée des sites web sur mesure et vous accompagne en référencement et en automatisation.',
   area: 'Seine-et-Marne, Île-de-France',
   linkedin: 'https://www.linkedin.com/company/136166063/',
   instagram: 'https://www.instagram.com/kliv_agency/',
+};
+
+export const ENTITY_IDS = {
+  organisation: `${SITE.url}/#organisation`,
+  site: `${SITE.url}/#site`,
+  lucas: `${SITE.url}/#lucas`,
 };
 
 export const SERVICES = [

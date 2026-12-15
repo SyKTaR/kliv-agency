@@ -1,5 +1,6 @@
 import { gsap } from 'gsap';
 import { SITE } from '../data/site';
+import { trackLead } from './consent';
 import { isHoliday } from '../../api/_lib/holidays.js';
 
 /**
@@ -129,6 +130,7 @@ export function initContact() {
       showError(err, r.status === 400 ? `${r.data?.error ?? 'Données invalides'}.` : 'Votre message n’a pas pu être envoyé. Réessayez dans un instant.');
       return;
     }
+    trackLead('formulaire');
     form.reset(); sel.classList.remove('is-set');
     show('sent', true);
   });
@@ -230,6 +232,7 @@ export function initContact() {
       showError(bookingErr, r.status === 400 ? `${r.data?.error ?? 'Données invalides'}.` : 'La réservation n’a pas abouti. Réessayez dans un instant.');
       return;
     }
+    trackLead('rendez-vous');
     box.querySelector('[data-confirm-text]')!.textContent = `${label} (heure de Paris), 30 min en visio. Lucas vous confirme le rendez-vous par email.`;
     // liens agenda
     // Les instants viennent du serveur (heure de Paris), quel que soit le fuseau du visiteur.

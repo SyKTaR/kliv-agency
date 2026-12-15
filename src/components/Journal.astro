@@ -15,7 +15,7 @@ import '../styles/journal-card.css';
       <div class="reader" data-reader hidden>
         <div class="reader__bar">
           <div class="reader__left">
-            <a class="reader__back" href="/journal/" data-reader-close>←  <span class="reader__back-l">Tous les articles</span><span class="reader__back-s">Journal</span></a>
+            <a class="reader__back" href="/journal" data-reader-close>←  <span class="reader__back-l">Tous les articles</span><span class="reader__back-s">Journal</span></a>
             <span class="reader__sep" aria-hidden="true">/</span>
             <span class="pill pill--grey reader__cat" data-reader-cat></span>
           </div>
@@ -33,7 +33,7 @@ import '../styles/journal-card.css';
       </div>
 
       {ARTICLES.map((a) => (
-        <a class="jcard" href={`/journal/${a.slug}/`} data-article-link={a.slug} data-reveal>
+        <a class="jcard" href={`/journal/${a.slug}`} data-article-link={a.slug} data-reveal>
           <span class="jcard__cover"><MiniCover kind={a.mini} /></span>
           <span class="jcard__body">
             <span class="jcard__meta"><span class="pill pill--grey">{a.cat}</span><span>{a.dateLabel}</span></span>
@@ -45,7 +45,7 @@ import '../styles/journal-card.css';
       ))}
     </div>
 
-    <a class="link journal__all" href="/journal/">Voir tous les articles <span class="arr">→</span></a>
+    <a class="link journal__all" href="/journal">Voir tous les articles <span class="arr">→</span></a>
   </div>
 </section>
 

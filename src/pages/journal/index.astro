@@ -4,7 +4,7 @@ import MiniCover from '../../components/MiniCover.astro';
 import { ARTICLES } from '../../data/articles';
 import '../../styles/journal-card.css';
 ---
-<Base title="Le journal" description="Des conseils simples sur le web, le design et l’IA, par Lucas, fondateur de Kliv Agency.">
+<Base title="Journal du design et du web" description="Les articles de Lucas, fondateur de Kliv Agency, sur le design et le web. Identité de marque, expérience utilisateur et signature mail.">
   <section class="section journal-page">
     <div class="wrap">
       <header class="sec-head">
@@ -13,7 +13,7 @@ import '../../styles/journal-card.css';
       </header>
       <div class="jlist">
         {ARTICLES.map((a) => (
-          <a class="jcard" href={`/journal/${a.slug}/`} data-reveal>
+          <a class="jcard" href={`/journal/${a.slug}`} data-reveal>
             <span class="jcard__cover"><MiniCover kind={a.mini} /></span>
             <span class="jcard__body">
               <span class="jcard__meta"><span class="pill pill--grey">{a.cat}</span><span>{a.dateLabel}<span class="jcard__read"> · {a.read} de lecture</span></span></span>

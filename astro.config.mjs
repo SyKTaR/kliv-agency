@@ -5,6 +5,17 @@ import { loadEnv } from 'vite';
 import contact from './api/contact.js';
 import booking from './api/booking.js';
 import slots from './api/booking/slots.js';
+import articleDates from './src/data/article-dates.json' with { type: 'json' };
+
+// Dates des derniers changements de contenu présents dans Git.
+const lastModified = new Map([
+  ['/', '2026-12-14'],
+  ['/journal', '2026-12-14'],
+  ['/mentions-legales', '2026-12-14'],
+  ['/confidentialite', '2026-12-14'],
+  ['/cookies', '2026-12-14'],
+  ...Object.entries(articleDates).map(([slug, dates]) => [`/journal/${slug}`, dates.dateModified]),
+]);
 
 // En local, `astro dev` répond sur /api/… avec les mêmes fonctions que Vercel.
 const apiRoutes = { '/api/contact': contact, '/api/booking': booking, '/api/booking/slots': slots };
@@ -31,7 +42,7 @@ const devApi = {
         handler({ method: req.method, body, query: Object.fromEntries(url.searchParams) }, response).catch(next);
       });
     };
-    // En tête de pile : sinon la règle `trailingSlash` d’Astro répond 404 à /api/contact.
+    // Priorité aux fonctions API sur le routage des pages Astro.
     return () => { server.middlewares.stack.unshift({ route: '', handle }); };
   },
 };
@@ -39,9 +50,12 @@ const devApi = {
 // Site statique. Le formulaire et la réservation passent par les fonctions Vercel
 // du dossier api/ (voir api/README.md) : aucun adaptateur n’est nécessaire.
 export default defineConfig({
-  site: 'https://kliv-agency.fr',
-  trailingSlash: 'always',
-  integrations: [sitemap()],
+  site: 'https://www.kliv-agency.fr',
+  trailingSlash: 'never',
+  integrations: [sitemap({
+    filter: (url) => !['/404', '/404.html'].includes(new URL(url).pathname),
+    serialize: (item) => ({ ...item, lastmod: lastModified.get(new URL(item.url).pathname) }),
+  })],
   vite: { plugins: [devApi] },
   build: { inlineStylesheets: 'auto' },
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },

@@ -1,9 +1,12 @@
 ---
+import { SITE } from '../data/site';
 import Fig from './Fig.astro';
 import MiniCover from './MiniCover.astro';
 import { ARTICLES, slugify, type Article } from '../data/articles';
 interface Props { a: Article; inline?: boolean }
 const { a } = Astro.props;
+const shareUrl = encodeURIComponent(`${SITE.url}/journal/${a.slug}`);
+const dateFormat = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' });
 const others = ARTICLES.filter((o) => o.slug !== a.slug);
 const h2s = a.blocks.filter((b) => b.t === 'h2') as { t: 'h2'; x: string; n?: number }[];
 const trailingTocId = a.toc.length > h2s.length ? slugify(a.toc[h2s.length]) : undefined;
@@ -11,7 +14,14 @@ const bold = (s: string) => { const [b, r] = s.split('|'); return r ? `<strong>$
 ---
 <article class="art" data-article={a.slug} data-title={a.title} data-cat={a.cat} data-read={a.read}>
   <header class="art__head">
-    <div class="art__meta"><span class="pill pill--grey">{a.cat}</span><time datetime={a.date}>{a.dateLabel}</time><span aria-hidden="true">·</span><span>{a.read} de lecture</span></div>
+    <div class="art__meta">
+      <span class="pill pill--grey">{a.cat}</span>
+      <span>Publié le <time datetime={a.datePublished}>{dateFormat.format(new Date(a.datePublished))}</time></span>
+      {a.dateModified !== a.datePublished && (
+        <span>Mis à jour le <time datetime={a.dateModified}>{dateFormat.format(new Date(a.dateModified))}</time></span>
+      )}
+      <span aria-hidden="true">·</span><span>{a.read} de lecture</span>
+    </div>
     <h1 class="art__title">{a.title}</h1>
     <p class="art__lead">{a.lead}</p>
     <div class="author"><span class="author__av" aria-hidden="true">L</span><span><strong>Lucas</strong><span>Fondateur et designer, Kliv Agency</span></span></div>
@@ -31,8 +41,8 @@ const bold = (s: string) => { const [b, r] = s.split('|'); return r ? `<strong>$
         <p class="toc__t">Partager</p>
         <div class="share__btns">
           <button type="button" class="share__b" data-copy-link aria-label="Copier le lien">Lien</button>
-          <a class="share__b" target="_blank" rel="noopener" aria-label="Partager sur LinkedIn" href={`https://www.linkedin.com/sharing/share-offsite/?url=https://kliv-agency.fr/journal/${a.slug}/`}>in</a>
-          <a class="share__b" aria-label="Partager par email" href={`mailto:?subject=${encodeURIComponent(a.title)}&body=https://kliv-agency.fr/journal/${a.slug}/`}>@</a>
+          <a class="share__b" target="_blank" rel="noopener" aria-label="Partager sur LinkedIn" href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`}>in</a>
+          <a class="share__b" aria-label="Partager par email" href={`mailto:?subject=${encodeURIComponent(a.title)}&body=${shareUrl}`}>@</a>
         </div>
       </div>
     </aside>
@@ -67,7 +77,7 @@ const bold = (s: string) => { const [b, r] = s.split('|'); return r ? `<strong>$
     <h2>À lire aussi</h2>
     <div class="art__more-list">
       {others.map((o) => (
-        <a class="more-card" href={`/journal/${o.slug}/`} data-article-link={o.slug}>
+        <a class="more-card" href={`/journal/${o.slug}`} data-article-link={o.slug}>
           <span class="more-card__th"><MiniCover kind={o.mini} /></span>
           <span class="more-card__tx"><span class="more-card__cat">{o.cat} · {o.read} de lecture</span><strong>{o.title}</strong><span class="link">Lire l’article <span class="arr">→</span></span></span>
         </a>

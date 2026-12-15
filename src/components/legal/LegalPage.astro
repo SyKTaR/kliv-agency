@@ -29,7 +29,7 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
     <p class="lg-head__lede">{lede}</p>
     <nav class="lg-tabs" aria-label="Informations légales">
       {tabs.map(([slug, label]) => (
-        <a href={`/${slug}/`} aria-current={slug === current ? 'page' : undefined}>{label}</a>
+        <a href={`/${slug}`} aria-current={slug === current ? 'page' : undefined}>{label}</a>
       ))}
     </nav>
     <p class="lg-head__date">Mise à jour le <time datetime="2026-12-10">10 décembre 2026</time></p>

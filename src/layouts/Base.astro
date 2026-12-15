@@ -4,7 +4,7 @@ import '../styles/article.css';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import CookieConsent from '../components/cookies/CookieConsent.astro';
-import { SITE } from '../data/site';
+import { ENTITY_IDS, SITE } from '../data/site';
 
 interface Props {
   title?: string;
@@ -12,18 +12,29 @@ interface Props {
   ogType?: 'website' | 'article';
   jsonLd?: Record<string, unknown>[];
   home?: boolean;
+  noindex?: boolean;
 }
-const { title, description = SITE.description, ogType = 'website', jsonLd = [], home = false } = Astro.props;
-const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} — Design d’interfaces, sites web, SEO et IA`;
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const { title, description = SITE.description, ogType = 'website', jsonLd = [], home = false, noindex = false } = Astro.props;
+const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} · Studio design, web et IA en Seine-et-Marne`;
+const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', SITE.url).href;
 const org = {
-  '@context': 'https://schema.org', '@type': 'ProfessionalService', name: SITE.name, url: SITE.url,
-  email: SITE.email, description: SITE.description, areaServed: [{ '@type': 'AdministrativeArea', name: 'Seine-et-Marne' }, { '@type': 'AdministrativeArea', name: 'Île-de-France' }, { '@type': 'Country', name: 'France' }],
+  '@type': 'ProfessionalService', '@id': ENTITY_IDS.organisation, name: SITE.name, url: SITE.url,
+  logo: new URL('/favicon.svg', SITE.url).href, email: SITE.email, telephone: SITE.phoneE164,
+  description: SITE.description, areaServed: [{ '@type': 'AdministrativeArea', name: 'Seine-et-Marne' }, { '@type': 'AdministrativeArea', name: 'Île-de-France' }, { '@type': 'Country', name: 'France' }],
   address: { '@type': 'PostalAddress', addressLocality: 'Roissy-en-Brie', postalCode: '77680', addressRegion: 'Seine-et-Marne', addressCountry: 'FR' },
-  sameAs: [SITE.linkedin, SITE.instagram],
+  sameAs: ['https://www.linkedin.com/company/kliv-agency/', SITE.linkedin, SITE.instagram],
   knowsAbout: ['Design UX/UI', 'Création de sites web', 'Référencement naturel (SEO)', 'GEO', 'Automatisations', 'Agents IA'],
-  founder: { '@type': 'Person', name: 'Lucas Dos Santos', jobTitle: 'Fondateur et designer', worksFor: { '@type': 'Organization', name: SITE.name } },
+  founder: { '@id': ENTITY_IDS.lucas },
 };
+const website = {
+  '@type': 'WebSite', '@id': ENTITY_IDS.site, name: SITE.name, url: SITE.url,
+  publisher: { '@id': ENTITY_IDS.organisation }, inLanguage: 'fr-FR',
+};
+const lucas = {
+  '@type': 'Person', '@id': ENTITY_IDS.lucas, name: 'Lucas Dos Santos',
+  jobTitle: 'Fondateur et designer', worksFor: { '@id': ENTITY_IDS.organisation },
+};
+const graph = { '@context': 'https://schema.org', '@graph': [org, website, lucas, ...jsonLd] };
 ---
 <!doctype html>
 <html lang="fr">
@@ -32,7 +43,7 @@ const org = {
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
@@ -42,9 +53,9 @@ const org = {
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {!noindex && <meta property="og:url" content={canonical} />}
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json" set:html={JSON.stringify([org, ...jsonLd])} />
+    <script type="application/ld+json" set:html={JSON.stringify(graph)} />
     <script is:inline>document.documentElement.classList.add('js')</script>
   </head>
   <body data-home={home ? '' : undefined}>

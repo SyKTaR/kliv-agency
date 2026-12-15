@@ -1,0 +1,15 @@
+---
+import Ph from './Ph.astro';
+import type { Case } from '../../data/cases';
+interface Props { c: Case; cat?: string }
+const { c, cat = c.cat } = Astro.props;
+---
+<a class="s-case" href={`/realisations/${c.slug}`} data-cat={cat}>
+  <span class="s-case__vis"><Ph label="Visuel du projet · 16:10" /></span>
+  <span class="pill"><span class="dot dot--blue"></span>{cat}</span>
+  <span class="s-case__b">
+    <span class="s-case__client">{c.client}</span>
+    <span class="s-case__meta">{c.place} · {c.date}</span>
+    <span class="s-case__res">{c.result}</span>
+  </span>
+</a>

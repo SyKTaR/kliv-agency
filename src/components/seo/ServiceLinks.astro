@@ -1,0 +1,12 @@
+---
+import Icon from './Icon.astro';
+import { SERVICE_LINKS } from '../../data/services-seo';
+interface Props { cols3?: boolean; exclude?: string }
+const { cols3 = false, exclude } = Astro.props;
+const items = SERVICE_LINKS.filter((s) => s.href !== exclude);
+---
+<ul class:list={['s-links', { 's-links--3': cols3 }]}>
+  {items.map((s) => (
+    <li data-reveal><a class="s-lcard" href={s.href}><span><strong>{s.title}</strong><span>{s.text}</span></span><span class="s-lcard__arr"><Icon name="fleche" size={18} /></span></a></li>
+  ))}
+</ul>

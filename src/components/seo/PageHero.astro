@@ -1,0 +1,18 @@
+---
+/* Hero en panneau dégradé + halo, comme la landing */
+import Draft from './Draft.astro';
+interface Props { center?: boolean; draft?: boolean }
+const { center = false, draft = false } = Astro.props;
+---
+<header class:list={['s-hero', { 's-hero--center': center }]}>
+  <div class="s-hero__panel">
+    <span class="s-hero__halo" aria-hidden="true"></span>
+    <div class="s-hero__in">
+      <div class="s-hero__main">
+        {draft && <Draft />}
+        <slot />
+      </div>
+      {Astro.slots.has('aside') && <div class="s-hero__aside"><slot name="aside" /></div>}
+    </div>
+  </div>
+</header>

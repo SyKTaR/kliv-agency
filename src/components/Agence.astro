@@ -64,6 +64,10 @@ const OFFRE = ['Design d’interfaces', 'Site sur mesure', 'SEO & GEO', 'Automat
       </article>
     </div>
 
+    <div class="ag-brief" data-reveal>
+      <span class="pill pill--grey"><span class="dot"></span>En bref</span>
+      <p>Kliv Agency est une <strong>agence de design et de création web</strong> basée à <strong>Roissy-en-Brie, en Seine-et-Marne (77)</strong>. On accompagne les TPE, PME, startups et indépendants d’Île-de-France, et partout en France à distance&nbsp;: design UX/UI d’applications et de logiciels, création de sites vitrines et e-commerce, référencement naturel (SEO), visibilité dans les moteurs IA (GEO) et automatisations.</p>
+    </div>
   </div>
 </section>
 
@@ -116,4 +120,13 @@ const OFFRE = ['Design d’interfaces', 'Site sur mesure', 'SEO & GEO', 'Automat
 .ag-step--first{box-shadow:inset 0 0 0 1.5px var(--blue),0 6px 16px -6px rgba(1,126,255,.25)}
 .ag-step--first .ag-step__n{background:var(--blue)}
 .ag-step em{margin-left:auto;font-style:normal;font-weight:500;font-size:9.5px;line-height:12px;color:var(--blue);background:rgba(1,126,255,.1);border-radius:999px;padding:3px 8px;white-space:nowrap}
+
+
+/* en bref (texte de référencement local) */
+.ag-brief{margin-top:32px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.ag-brief .pill{justify-self:start;align-self:start}
+.ag-brief p{font-size:14.5px;line-height:22px;color:var(--mute)}
+.ag-brief strong{font-weight:500;color:var(--body)}
+@media (min-width:900px){.ag-brief{margin-top:56px;padding-top:28px;display:grid;grid-template-columns:1fr 2fr;gap:40px}.ag-brief p{font-size:16px;line-height:26px;max-width:723px}}
+@media (min-width:1200px){.ag-brief{grid-template-columns:357px 1fr}}
 </style>

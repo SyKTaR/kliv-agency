@@ -1,0 +1,85 @@
+---
+/* Gabarit C2 · fiche cas (section 08) */
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/seo/PageHero.astro';
+import Crumbs from '../../components/seo/Crumbs.astro';
+import SecHead from '../../components/seo/SecHead.astro';
+import Ph from '../../components/seo/Ph.astro';
+import ContactBand from '../../components/seo/ContactBand.astro';
+import { CASES, type Case } from '../../data/cases';
+import { SITE } from '../../data/site';
+import '../../styles/seo.css';
+
+export function getStaticPaths() {
+  return CASES.map((c, i) => ({ params: { slug: c.slug }, props: { c, prev: CASES[(i - 1 + CASES.length) % CASES.length], next: CASES[(i + 1) % CASES.length] } }));
+}
+const { c, prev, next } = Astro.props as { c: Case; prev: Case; next: Case };
+const k = c.h1.lastIndexOf(c.blue);
+const url = `${SITE.url}/realisations/${c.slug}`;
+const ld = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${SITE.url}/` },
+  { '@type': 'ListItem', position: 2, name: 'Réalisations', item: `${SITE.url}/realisations` },
+  { '@type': 'ListItem', position: 3, name: c.client, item: url }] }];
+---
+<Base title={c.metaTitle} description={c.metaDesc} jsonLd={ld} noindex={c.draft} ogType="article">
+  <PageHero draft={c.draft}>
+    <Crumbs items={[{ label: 'Accueil', href: '/' }, { label: 'Réalisations', href: '/realisations' }, { label: c.client === '[Client à confirmer]' ? '[Client]' : c.client }]} />
+    <h1 class="s-h1">{c.h1.slice(0, k)}<em>{c.blue}</em>{c.h1.slice(k + c.blue.length)}</h1>
+    <p class="s-chapo">{c.chapo}</p>
+    <ul class="s-tags"><li class="pill"><span class="dot dot--blue"></span>{c.cat}</li><li class="pill"><span class="dot dot--blue"></span>{c.place}</li><li class="pill"><span class="dot dot--blue"></span>{c.date}</li></ul>
+    <div slot="aside" class="s-card s-fiche">
+      <dl class="s-info">{c.fiche.map(([kk, v, isLink]) => <div><dt>{kk}</dt><dd>{isLink && v.startsWith('http') ? <a href={v} rel="noopener" target="_blank">{v}</a> : v}</dd></div>)}</dl>
+    </div>
+  </PageHero>
+
+  <figure class="wrap s-mainvis"><Ph label="Visuel du projet · 16:9" ratio="169" /><figcaption class="s-caption">{c.mainCaption}</figcaption></figure>
+
+  <section class="s-sec" aria-labelledby="pb-t">
+    <div class="wrap s-twocol">
+      <h2 class="s-h2" id="pb-t" data-reveal>Le problème</h2>
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <p class="s-lead" data-reveal>{c.problem.lead}</p>
+        <p class="s-p s-p--mute" data-reveal>{c.problem.text}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="s-sec s-sec--grey" aria-labelledby="fa-t">
+    <div class="wrap">
+      <SecHead id="fa-t" title="Ce qu’on a fait" intro={c.stepsIntro} />
+      <ol class="s-scroll s-scroll--gap24">
+        {c.steps.map(([t, x, d], i) => <li class="s-step s-step--white" data-reveal><span class="s-step__top"><span>{String(i + 1).padStart(2, '0')}</span><span class="s-step__d">{d}</span></span><h3>{t}</h3><p>{x}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="s-sec" aria-labelledby="rs-t">
+    <div class="wrap">
+      <div class="s-dark s-dark--col" data-reveal>
+        <span class="s-dark__tag" style="align-self:flex-start">Le résultat</span>
+        <h2 class="s-dark__t" id="rs-t" style="max-width:760px">{c.outcome.title}</h2>
+        {c.outcome.figures.length > 0 && <ul class="s-figs">{c.outcome.figures.map(([n, l, src]) => <li class="s-fig"><span class="s-fig__n">{n}</span><span class="s-fig__l">{l}</span><span class="s-fig__s">{src}</span></li>)}</ul>}
+        {c.outcome.quote && <blockquote class="s-quote"><p>« {c.outcome.quote} »</p><cite>{c.outcome.author}</cite></blockquote>}
+      </div>
+    </div>
+  </section>
+
+  <section class="s-sec s-sec--tight-top" aria-labelledby="im-t">
+    <div class="wrap">
+      <SecHead id="im-t" title="En images" intro="Captures et photos du projet, montrées avec l’accord du client." />
+      <div class="s-gallery">{c.images.map((cap, i) => <figure data-reveal><Ph label="Visuel du projet · 16:10" /><figcaption>{cap}</figcaption></figure>)}</div>
+    </div>
+  </section>
+
+  <section class="s-sec s-sec--grey" style="padding-block:clamp(48px,7vw,96px)" aria-label="Autres projets">
+    <div class="wrap">
+      <nav class="s-pn" aria-label="Cas précédent et suivant">
+        <a href={`/realisations/${prev.slug}`}><small>← Cas précédent</small><strong>{prev.example ? '[Client précédent] · [prestation]' : `${prev.client} · ${prev.cat}`}</strong></a>
+        <a href={`/realisations/${next.slug}`}><small>Cas suivant →</small><strong>{next.example ? '[Client suivant] · [prestation]' : `${next.client} · ${next.cat}`}</strong></a>
+      </nav>
+      <p style="margin-top:28px"><a class="link s-link-ink" href="/realisations">Toutes les réalisations <span class="arr">→</span></a></p>
+    </div>
+  </section>
+
+  <ContactBand title="Un projet comme celui-ci ?" />
+</Base>

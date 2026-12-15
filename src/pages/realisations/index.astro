@@ -1,0 +1,88 @@
+---
+/* Gabarit C1 · liste des réalisations (section 08) */
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/seo/PageHero.astro';
+import Crumbs from '../../components/seo/Crumbs.astro';
+import SecHead from '../../components/seo/SecHead.astro';
+import CaseCard from '../../components/seo/CaseCard.astro';
+import ServiceLinks from '../../components/seo/ServiceLinks.astro';
+import ContactBand from '../../components/seo/ContactBand.astro';
+import { LIST, FILTERS, FILTER_MIN } from '../../data/cases';
+import { SITE } from '../../data/site';
+import '../../styles/seo.css';
+
+const draft = LIST.some(({ c }) => c.draft);
+const showFilters = LIST.length >= FILTER_MIN;
+const PAGE = 9;
+const ld = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${SITE.url}/` },
+  { '@type': 'ListItem', position: 2, name: 'Réalisations', item: `${SITE.url}/realisations` }] }];
+---
+<Base title="Réalisations : sites, identités et outils sur mesure" description="Des projets datés, avec ce qu’on a fait et ce que ça a changé : sites, identités, outils métier et agents IA pour des entreprises de Seine-et-Marne et d’ailleurs." jsonLd={ld} noindex={draft}>
+  <PageHero center draft={draft}>
+    <Crumbs items={[{ label: 'Accueil', href: '/' }, { label: 'Réalisations' }]} />
+    <h1 class="s-h1">Nos <em>réalisations</em></h1>
+    <p class="s-chapo">Des projets datés, avec ce qu’on a fait et ce que ça a changé. Sites, identités, outils métier et agents IA, pour des entreprises de Seine-et-Marne et d’ailleurs.</p>
+  </PageHero>
+
+  <section class="s-sec" style="padding-top:clamp(40px,5vw,64px)" aria-label="Liste des projets" data-cases>
+    <div class="wrap">
+      <div class="s-listbar">
+        {showFilters && (
+          <div class="s-filters" role="group" aria-label="Filtrer par prestation">
+            {FILTERS.map((f, i) => <button class="s-filter" type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-filter={f}>{f}</button>)}
+          </div>
+        )}
+        <p class="s-count" aria-live="polite" data-count-label><span data-count-n>{LIST.length}</span><span data-count-w>{LIST.length > 1 ? ' projets' : ' projet'}</span></p>
+      </div>
+      {LIST.length ? (
+        <ul class="s-cases">
+          {LIST.map(({ c, cat }, i) => <li data-case={cat} hidden={i >= PAGE ? true : undefined} data-reveal><CaseCard c={c} cat={cat} /></li>)}
+        </ul>
+      ) : null}
+      <div class="s-empty" data-empty hidden={LIST.length ? true : undefined}>
+        <strong>{LIST.length ? 'Aucun projet pour ce filtre' : 'Premières réalisations bientôt en ligne'}</strong>
+        <p>{LIST.length ? 'Essayez une autre prestation, ou parcourez tous les projets.' : 'Chaque projet est publié avec l’accord du client.'}</p>
+        {LIST.length ? <button class="btn btn--ghost" type="button" data-filter="Tous">Voir tous les projets</button> : null}
+      </div>
+      {LIST.length > PAGE && <div class="s-more"><button class="btn btn--ghost btn--lg" type="button" data-more>Voir plus de projets</button></div>}
+    </div>
+  </section>
+
+  <section class="s-sec s-sec--grey" aria-labelledby="cf-t">
+    <div class="wrap">
+      <SecHead id="cf-t" title="Ce qu’on fait" intro="Chaque prestation a sa page : délais, étapes et prix indicatifs." />
+      <ServiceLinks cols3 />
+    </div>
+  </section>
+
+  <ContactBand title="Votre projet, le prochain ?" />
+</Base>
+
+<script>
+  // filtres par prestation + « voir plus »
+  const root = document.querySelector<HTMLElement>('[data-cases]');
+  if (root) {
+    const items = [...root.querySelectorAll<HTMLElement>('[data-case]')];
+    const btns = [...root.querySelectorAll<HTMLButtonElement>('.s-filter')];
+    const empty = root.querySelector<HTMLElement>('[data-empty]')!;
+    const n = root.querySelector<HTMLElement>('[data-count-n]')!;
+    const more = root.querySelector<HTMLButtonElement>('[data-more]');
+    let cur = 'Tous', limit = 9;
+    const render = () => {
+      const match = items.filter((li) => cur === 'Tous' || li.dataset.case === cur);
+      items.forEach((li) => { li.hidden = true; li.style.opacity = '1'; li.style.transform = 'none'; });
+      match.forEach((li, i) => { li.hidden = i >= limit; });
+      n.textContent = String(match.length);
+      root.querySelector<HTMLElement>('[data-count-w]')!.textContent = match.length > 1 ? ' projets' : ' projet';
+      empty.hidden = match.length > 0;
+      if (more) more.parentElement!.hidden = match.length <= limit;
+      btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === cur)));
+    };
+    root.addEventListener('click', (e) => {
+      const f = (e.target as HTMLElement).closest<HTMLElement>('[data-filter]');
+      if (f) { cur = f.dataset.filter!; limit = 9; render(); return; }
+      if ((e.target as HTMLElement).closest('[data-more]')) { limit += 9; render(); }
+    });
+  }
+</script>

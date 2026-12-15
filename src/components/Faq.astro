@@ -1,16 +1,18 @@
 ---
 import { FAQ } from '../data/site';
-const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+interface Props { items?: readonly (readonly [string, string])[]; title?: string; intro?: string; contactHref?: string; grey?: boolean }
+const { items = FAQ, title = 'Vos questions', intro = 'Une autre question ? On vous répond sous 48 h.', contactHref = '#contact', grey = false } = Astro.props;
+const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 ---
-<section class="section faq" id="faq" aria-labelledby="faq-title">
+<section class:list={['section faq', { 'section--grey': grey }]} id="faq" aria-labelledby="faq-title">
   <div class="wrap faq__wrap">
     <div class="faq__intro">
-      <h2 id="faq-title" class="display h-sec" data-split>Vos questions</h2>
-      <p class="lead" data-reveal>Une autre question ? On vous répond sous 48 h.</p>
-      <a class="link" href="#contact" data-contact-mode="msg" data-reveal>Nous écrire <span class="arr">→</span></a>
+      <h2 id="faq-title" class="display h-sec" data-split>{title}</h2>
+      <p class="lead" data-reveal>{intro}</p>
+      <a class="link" href={contactHref} data-contact-mode="msg" data-reveal>Nous écrire <span class="arr">→</span></a>
     </div>
     <div class="faq__list" data-faq>
-      {FAQ.map(([q, a], i) => (
+      {items.map(([q, a], i) => (
         <details class="qa" open={i === 0} data-reveal>
           <summary><span class="qa__q">{q}</span><span class="qa__ic" aria-hidden="true"><i></i><i></i></span></summary>
           <div class="qa__a"><p>{a}</p></div>

@@ -13,10 +13,12 @@ interface Props {
   jsonLd?: Record<string, unknown>[];
   home?: boolean;
   noindex?: boolean;
+  noBanner?: boolean;
 }
-const { title, description = SITE.description, ogType = 'website', jsonLd = [], home = false, noindex = false } = Astro.props;
+const { title, description = SITE.description, ogType = 'website', jsonLd = [], home = false, noindex = false, noBanner = false } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} · Studio design, web et IA en Seine-et-Marne`;
 const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', SITE.url).href;
+const hasCanonical = Astro.routePattern !== '/404';
 const org = {
   '@type': 'ProfessionalService', '@id': ENTITY_IDS.organisation, name: SITE.name, url: SITE.url,
   logo: new URL('/favicon.svg', SITE.url).href, email: SITE.email, telephone: SITE.phoneE164,
@@ -43,7 +45,8 @@ const graph = { '@context': 'https://schema.org', '@graph': [org, website, lucas
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {hasCanonical && <link rel="canonical" href={canonical} />}
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
@@ -53,12 +56,12 @@ const graph = { '@context': 'https://schema.org', '@graph': [org, website, lucas
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    {!noindex && <meta property="og:url" content={canonical} />}
+    {hasCanonical && <meta property="og:url" content={canonical} />}
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(graph)} />
     <script is:inline>document.documentElement.classList.add('js')</script>
   </head>
-  <body data-home={home ? '' : undefined}>
+  <body data-home={home ? '' : undefined} data-no-banner={noBanner ? '' : undefined}>
     <a class="skip" href="#contenu">Aller au contenu</a>
     <CookieConsent />
     <Navbar home={home} />
@@ -71,3 +74,7 @@ const graph = { '@context': 'https://schema.org', '@graph': [org, website, lucas
     </script>
   </body>
 </html>
+
+<style is:global>
+body[data-no-banner] [data-ck-banner]{display:none}
+</style>

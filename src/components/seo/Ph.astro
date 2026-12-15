@@ -1,0 +1,6 @@
+---
+/* Emplacement d’image : à remplacer par une vraie capture (aucune image générée) */
+interface Props { label: string; ratio?: '1610' | '169' | 'tall'; dark?: boolean; white?: boolean }
+const { label, ratio = '1610', dark = false, white = false } = Astro.props;
+---
+<div class:list={['s-ph', { 's-ph--169': ratio === '169', 's-ph--tall': ratio === 'tall', 's-ph--dark': dark, 's-ph--white': white }]} role="img" aria-label={label}><span>{label}</span></div>

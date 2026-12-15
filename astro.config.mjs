@@ -6,6 +6,17 @@ import contact from './api/contact.js';
 import booking from './api/booking.js';
 import slots from './api/booking/slots.js';
 import articleDates from './src/data/article-dates.json' with { type: 'json' };
+import { SERVICE_PAGES } from './src/data/services-seo.ts';
+import { LOCAL_PAGES } from './src/data/locales.ts';
+import { CASES, LIST } from './src/data/cases.ts';
+
+const excludedPaths = new Set([
+  '/404', '/404.html',
+  ...SERVICE_PAGES.filter((page) => page.draft).map(({ slug }) => `/services/${slug}`),
+  ...LOCAL_PAGES.filter((page) => page.draft).map(({ slug }) => `/${slug}`),
+  ...CASES.filter((page) => page.draft).map(({ slug }) => `/realisations/${slug}`),
+  ...(LIST.some(({ c }) => c.draft) ? ['/realisations'] : []),
+]);
 
 // Dates des derniers changements de contenu présents dans Git.
 const lastModified = new Map([
@@ -53,7 +64,7 @@ export default defineConfig({
   site: 'https://www.kliv-agency.fr',
   trailingSlash: 'never',
   integrations: [sitemap({
-    filter: (url) => !['/404', '/404.html'].includes(new URL(url).pathname),
+    filter: (url) => !excludedPaths.has(new URL(url).pathname.replace(/\/$/, '')),
     serialize: (item) => ({ ...item, lastmod: lastModified.get(new URL(item.url).pathname) }),
   })],
   vite: { plugins: [devApi] },

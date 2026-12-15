@@ -1,9 +1,9 @@
 ---
 import { REPERES } from '../data/site';
-interface Props { items?: readonly (readonly [string, string, string])[] }
+interface Props { items?: readonly (readonly [string, string, string])[]; label?: string }
 const items = Astro.props.items ?? REPERES;
 ---
-<section class="reperes" aria-label="Kliv en chiffres">
+<section class="reperes" aria-label={Astro.props.label ?? 'Kliv en chiffres'}>
   <div class="wrap">
     <ul class="reperes__block" data-reveal>
       {items.map(([num, label, text], i) => (

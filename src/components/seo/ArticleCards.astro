@@ -8,8 +8,8 @@ const list = slugs.map((s) => ARTICLES.find((a) => a.slug === s)).filter(Boolean
 <ul class="s-arts">
   {list.map((a) => (
     <li data-reveal><a class="s-art" href={`/journal/${a.slug}`}>
-      <span class="s-art__cover"><MiniCover kind={a.mini} /></span>
-      <span class="s-art__b"><span class="s-art__meta"><span class="pill pill--grey">{a.cat}</span><span>{a.dateLabel} · {a.read}</span></span><strong>{a.title}</strong></span>
+      <span class="s-art__cover"><MiniCover kind={a.mini} category={a.cat} title={a.title} /></span>
+      <span class="s-art__b"><span class="s-art__meta"><span class="pill pill--grey">{a.cat}</span><span>{a.dateLabel}{a.read && ` · ${a.read}`}</span></span><strong>{a.title}</strong></span>
     </a></li>
   ))}
 </ul>

@@ -1,9 +1,9 @@
 ---
 import Icon from './Icon.astro';
 import { SERVICE_LINKS } from '../../data/services-seo';
-interface Props { cols3?: boolean; exclude?: string }
-const { cols3 = false, exclude } = Astro.props;
-const items = SERVICE_LINKS.filter((s) => s.href !== exclude);
+interface Props { cols3?: boolean; exclude?: string; entries?: typeof SERVICE_LINKS }
+const { cols3 = false, exclude, entries = SERVICE_LINKS } = Astro.props;
+const items = entries.filter((s) => s.href !== exclude);
 ---
 <ul class:list={['s-links', { 's-links--3': cols3 }]}>
   {items.map((s) => (

@@ -1,3 +1,5 @@
+import accompagnement from './accompagnement.json' with { type: 'json' };
+
 /* ==========================================================================
    Pages services (gabarit A) : /services/<slug>
    Tout ce qui est entre crochets est à compléter par Lucas. Une page reste
@@ -5,25 +7,55 @@
    draft vaut true.
    ========================================================================== */
 export type Icon = 'ecran' | 'donnees' | 'lien' | 'acces' | 'robot' | 'valide' | 'graphe' | 'contact' | 'mobile' | 'recherche' | 'plume' | 'palette' | 'fichier' | 'cadenas' | 'fleche' | 'chrono';
+type SectionHeading = { label: string; title: string[]; intro: string | null };
+type FeatureSection = SectionHeading & { cards: { title: string; text: string }[] };
+
 export type ServicePage = {
   slug: string; draft: boolean; crumb: string; menu: string; short: string;
-  metaTitle: string; metaDesc: string;
-  h1: string; blue: string; chapo: string; tags: string[]; updated: string;
-  reperes: [string, string, string][];
-  problem: { title: string; p: string[]; signsTitle: string; signs: string[] };
-  deliver: { intro: string; items: [Icon, string, string][] };
-  case: { title: string; meta: string; did: string; result: string };
-  steps: [string, string, string][];
-  tiers: [string, string, string][];
-  price: { variant: 'from' | 'range'; amount: string; factors: string[] };
-  know: [string, string][];
-  faq: [string, string][];
-  articles: string[];
+  metaTitle: string; metaDesc: string; fullTitle?: string; dateModified?: string;
+  h1: string; blue: string; chapo: string; tags?: string[]; updated?: string;
+  actions?: { label: string; href: string }[];
+  preview?: typeof accompagnement.preview;
+  audience?: FeatureSection;
+  examples?: FeatureSection;
+  gain?: typeof accompagnement.gain;
+  reperes?: [string, string, string][];
+  problem?: { title: string; p: string[]; signsTitle: string; signs: string[] };
+  deliver?: { intro: string; title?: string; accent?: string; label?: string; items: [Icon, string, string][] };
+  case?: { title: string; meta: string; did: string; result: string };
+  steps?: [string, string, string?][];
+  stepsHeading?: SectionHeading;
+  tiers?: [string, string, string][];
+  price?: { variant: 'from' | 'range'; amount: string; factors: string[] };
+  know?: [string, string][];
+  faq?: [string, string][];
+  faqHead?: typeof accompagnement.faqHead;
+  related?: typeof accompagnement.related;
+  articles?: string[];
+  contactBand?: false;
 };
 
 const REP_48: [string, string, string] = ['Réactivité', '48 h', 'Pour répondre à votre demande'];
 const REP_1: [string, string, string] = ['Interlocuteur', '1', 'Seul interlocuteur, du début à la fin'];
 const ART_ALL = ['6-details-qui-font-fuir-vos-visiteurs', 'votre-logo-nest-pas-votre-marque', 'votre-signature-mail-est-une-vitrine'];
+
+const { delivery, method, faq, metaTitle, ...publishedCopy } = accompagnement;
+
+export const ACCOMPAGNEMENT: ServicePage = {
+  ...publishedCopy,
+  slug: 'accompagnement', draft: false, menu: accompagnement.h1.slice(0, -1), short: accompagnement.chapo,
+  metaTitle, fullTitle: metaTitle, contactBand: false,
+  deliver: {
+    title: delivery.title[0], accent: delivery.title[1], label: delivery.label, intro: delivery.intro,
+    items: delivery.cards.map(({ title, text }, i) => {
+      const icons: Icon[] = ['valide', 'lien', 'graphe', 'contact'];
+      return [icons[i], title, text];
+    }),
+  },
+  stepsHeading: method,
+  steps: method.cards.map(({ title, text }) => [title, text]),
+  faq: faq.map(([q, a]) => [q, a]),
+};
 
 export const SERVICE_PAGES: ServicePage[] = [
   {
@@ -278,7 +310,8 @@ export const SERVICE_PAGES: ServicePage[] = [
       ['Pouvez-vous aussi créer le site ?', 'Oui. L’identité et le site peuvent être conçus ensemble.']],
     articles: ['votre-logo-nest-pas-votre-marque', 'votre-signature-mail-est-une-vitrine', '6-details-qui-font-fuir-vos-visiteurs'],
   },
+  ACCOMPAGNEMENT,
 ];
 
-export const SERVICE_ORDER = ['site-web', 'refonte-site-web', 'identite-marque', 'outil-metier', 'crm-dashboard', 'agents-ia'];
+export const SERVICE_ORDER = ['site-web', 'refonte-site-web', 'identite-marque', 'outil-metier', 'crm-dashboard', 'agents-ia', ACCOMPAGNEMENT.slug];
 export const SERVICE_LINKS = SERVICE_ORDER.map((s) => SERVICE_PAGES.find((p) => p.slug === s)!).map((p) => ({ href: `/services/${p.slug}`, title: p.menu, text: p.short }));

@@ -1,0 +1,856 @@
+[
+  {
+    "slug": "agence-web-ou-freelance",
+    "cat": "Guide Kliv Agency",
+    "mini": "text",
+    "title": "Agence web ou freelance : comment choisir quand on dirige une TPE ?",
+    "metaTitle": "Agence web ou freelance : comment choisir en TPE | Kliv",
+    "lead": "Un repère clair pour décider de la suite de votre projet.",
+    "heroAction": "Parler de votre projet",
+    "excerpt": "Agence web ou freelance pour votre site ? Les six critères qui comptent vraiment, sept questions à poser et les cas où il vaut mieux ne pas nous choisir.",
+    "description": "Agence web ou freelance pour votre site ? Les six critères qui comptent vraiment, sept questions à poser et les cas où il vaut mieux ne pas nous choisir.",
+    "tocLabel": "Dans ce guide",
+    "toc": [
+      "Ce que recouvrent vraiment « freelance », « agence » et « studio »",
+      "Comparatif : où chaque option est plus à l'aise",
+      "Les six critères qui décident",
+      "Sept questions à poser à n'importe quel prestataire",
+      "Quand ne PAS nous choisir",
+      "Ce que « nous » veut dire chez Kliv",
+      "Questions fréquentes"
+    ],
+    "tocIds": [
+      "ce-que-recouvrent-vraiment-freelance-agence-et-studio",
+      "comparatif-ou-chaque-option-est-plus-a-l-aise",
+      "les-six-criteres-qui-decident",
+      "sept-questions-a-poser-a-n-importe-quel-prestataire",
+      "quand-ne-pas-nous-choisir",
+      "ce-que-nous-veut-dire-chez-kliv",
+      "questions-frequentes"
+    ],
+    "blocks": [
+      {
+        "t": "p",
+        "x": "Agence web ou freelance pour votre site ? Les six critères qui comptent vraiment, sept questions à poser et les cas où il vaut mieux ne pas nous choisir."
+      },
+      {
+        "t": "p",
+        "x": "Pour une TPE, la bonne question n'est pas « agence ou freelance ? » mais « qui répond de mon site dans deux ans ? ». Un freelance est un professionnel indépendant qui travaille seul ; une agence est une structure qui répartit le travail entre plusieurs personnes ou compétences. Aucun des deux n'est meilleur par nature. Le bon choix dépend de six critères : l'étendue du besoin, l'interlocuteur, la continuité du suivi, la propriété de vos accès, la méthode de travail et la capacité à dire non.",
+        "html": "<strong>Pour une TPE, la bonne question n'est pas « agence ou freelance ? » mais « qui répond de mon site dans deux ans ? ».</strong> Un freelance est un professionnel indépendant qui travaille seul ; une agence est une structure qui répartit le travail entre plusieurs personnes ou compétences. Aucun des deux n'est meilleur par nature. Le bon choix dépend de six critères : l'étendue du besoin, l'interlocuteur, la continuité du suivi, la propriété de vos accès, la méthode de travail et la capacité à dire non."
+      },
+      {
+        "t": "h2",
+        "x": "Ce que recouvrent vraiment « freelance », « agence » et « studio »",
+        "id": "ce-que-recouvrent-vraiment-freelance-agence-et-studio"
+      },
+      {
+        "t": "p",
+        "x": "Les trois mots se mélangent dans les recherches, alors qu'ils décrivent des organisations différentes."
+      },
+      {
+        "t": "list",
+        "items": [
+          "Un freelance est un professionnel indépendant. Il travaille seul, sur un ou plusieurs métiers (développement, design, rédaction). Vous avez un seul interlocuteur, qui fait le travail lui-même.",
+          "Une agence est une structure qui réunit plusieurs personnes. Le chef de projet, le designer et le développeur sont souvent des personnes différentes. Vous échangez en général avec un chargé de compte ou de projet.",
+          "Un studio est un mot que se donnent des structures de taille variable, souvent plus petites et plus spécialisées qu'une agence. Le mot ne garantit ni taille ni méthode : il faut demander."
+        ],
+        "html": [
+          "<strong>Un freelance</strong> est un professionnel indépendant. Il travaille seul, sur un ou plusieurs métiers (développement, design, rédaction). Vous avez un seul interlocuteur, qui fait le travail lui-même.",
+          "<strong>Une agence</strong> est une structure qui réunit plusieurs personnes. Le chef de projet, le designer et le développeur sont souvent des personnes différentes. Vous échangez en général avec un chargé de compte ou de projet.",
+          "<strong>Un studio</strong> est un mot que se donnent des structures de taille variable, souvent plus petites et plus spécialisées qu'une agence. Le mot ne garantit ni taille ni méthode : il faut demander."
+        ]
+      },
+      {
+        "t": "p",
+        "x": "Dans les trois cas, ce qui compte pour vous n'est pas le mot sur la carte de visite. C'est ce qui se passe quand le projet est livré, puis quand quelque chose casse ou doit évoluer."
+      },
+      {
+        "t": "h2",
+        "x": "Comparatif : où chaque option est plus à l'aise",
+        "id": "comparatif-ou-chaque-option-est-plus-a-l-aise"
+      },
+      {
+        "t": "p",
+        "x": "Ce tableau décrit des tendances, pas des règles. Un excellent freelance peut très bien tenir un projet complexe ; une agence peut très bien vous laisser sans réponse. Vérifiez toujours au cas par cas."
+      },
+      {
+        "t": "table",
+        "label": "Tableau comparatif",
+        "headers": [
+          "Critère",
+          "Freelance (tendance)",
+          "Agence (tendance)"
+        ],
+        "rows": [
+          [
+            "Interlocuteur",
+            "Une personne, qui fait le travail",
+            "Un référent, qui coordonne d'autres personnes"
+          ],
+          [
+            "Étendue des compétences",
+            "Souvent un métier fort, le reste à compléter",
+            "Plusieurs métiers sous un même toit"
+          ],
+          [
+            "Continuité si la personne est indisponible",
+            "Fragile : tout repose sur un individu",
+            "Meilleure sur le papier, à vérifier concrètement"
+          ],
+          [
+            "Rapidité des échanges",
+            "Directe",
+            "Dépend de l'organisation interne"
+          ],
+          [
+            "Souplesse sur un besoin atypique",
+            "Souvent grande",
+            "Variable selon les process"
+          ],
+          [
+            "Prise en charge de gros projets multi-métiers",
+            "Limitée par le temps d'une personne",
+            "Plus naturelle"
+          ],
+          [
+            "Risque de dépendance",
+            "À une personne",
+            "À une structure"
+          ]
+        ],
+        "rowHeaders": true
+      },
+      {
+        "t": "h2",
+        "x": "Les six critères qui décident",
+        "id": "les-six-criteres-qui-decident"
+      },
+      {
+        "t": "h3",
+        "x": "L'étendue réelle de votre besoin"
+      },
+      {
+        "t": "p",
+        "x": "Un site vitrine de quelques pages n'exige pas les mêmes ressources qu'un site relié à un outil de gestion, avec identité de marque à créer et espace client. Listez ce dont vous avez besoin avant de comparer : sans cette liste, deux propositions ne sont pas comparables."
+      },
+      {
+        "t": "h3",
+        "x": "Qui fait le travail, concrètement"
+      },
+      {
+        "t": "p",
+        "x": "Demandez qui va dessiner, qui va développer, qui répondra à vos mails. Dans une agence, la personne rencontrée en rendez-vous n'est pas toujours celle qui produit. Chez un freelance, c'est la même, mais elle porte tout le projet."
+      },
+      {
+        "t": "h3",
+        "x": "Qui répond dans deux ans"
+      },
+      {
+        "t": "p",
+        "x": "C'est le critère le plus sous-estimé. Un site vit : mises à jour de sécurité, changement d'hébergeur, nouvelle page, évolution de l'offre. Posez la question de la continuité franchement : que se passe-t-il si vous ne pouvez plus travailler avec ce prestataire ? Existe-t-il une documentation, un accès partagé, un moyen de reprendre le site ?"
+      },
+      {
+        "t": "h3",
+        "x": "À qui appartiennent vos accès et vos fichiers"
+      },
+      {
+        "t": "p",
+        "x": "Le nom de domaine, l'hébergement, les comptes d'outils et les fichiers sources doivent être à votre nom, ou vous être remis clairement. Un site dont le domaine est enregistré au nom du prestataire est un site que vous ne contrôlez pas. Faites écrire dans la proposition ce que vous possédez à la fin du projet. Pour les droits sur les créations (logo, textes, images), demandez ce que la proposition prévoit ; en cas de doute, un juriste ou le conseil d'une organisation professionnelle peut préciser ce qu'une cession doit contenir."
+      },
+      {
+        "t": "h3",
+        "x": "La méthode de travail"
+      },
+      {
+        "t": "p",
+        "x": "Un bon prestataire commence par comprendre votre activité, pas par proposer un gabarit. Cherchez : une phase de cadrage, des livrables intermédiaires que vous pouvez valider, une explication de ce qui est inclus et de ce qui ne l'est pas."
+      },
+      {
+        "t": "h3",
+        "x": "La capacité à dire non"
+      },
+      {
+        "t": "p",
+        "x": "Un prestataire qui accepte tout sans questions est un risque. Celui qui vous dit « ce n'est pas le bon outil pour votre problème » vous protège d'un projet mal calibré. Notez qui a posé des questions difficiles pendant le premier échange."
+      },
+      {
+        "t": "h2",
+        "x": "Sept questions à poser à n'importe quel prestataire",
+        "id": "sept-questions-a-poser-a-n-importe-quel-prestataire"
+      },
+      {
+        "t": "p",
+        "x": "Ces questions valent pour un freelance comme pour une agence. Les « bonnes réponses » ci-dessous sont des repères, pas des garanties."
+      },
+      {
+        "t": "list",
+        "items": [
+          "Qui travaille sur mon projet, de la conception à la livraison ?Bonne réponse : des noms et des rôles précis.",
+          "Que se passe-t-il si vous êtes indisponible une semaine, ou si nous arrêtons de travailler ensemble ?Bonne réponse : une procédure, pas un « ça n'arrivera pas ».",
+          "Le nom de domaine, l'hébergement et les comptes seront-ils à mon nom ?Bonne réponse : oui, ou une remise documentée.",
+          "Qu'est-ce qui est inclus, et qu'est-ce qui ne l'est pas ?Bonne réponse : une liste écrite de livrables.",
+          "Comment se passent les modifications après la livraison ?Bonne réponse : un cadre clair (qui, comment, avec quel suivi).",
+          "Pouvez-vous me montrer des travaux comparables et m'en expliquer le contexte ?Bonne réponse : des exemples réels, avec l'accord des clients.",
+          "Dans quels cas me diriez-vous de ne pas faire ce projet avec vous ?Bonne réponse : une réponse précise. Un « aucun » est un signal d'alerte."
+        ],
+        "html": [
+          "<strong>Qui travaille sur mon projet, de la conception à la livraison ?</strong><p><b>Bonne réponse :</b> des noms et des rôles précis.</p>",
+          "<strong>Que se passe-t-il si vous êtes indisponible une semaine, ou si nous arrêtons de travailler ensemble ?</strong><p><b>Bonne réponse :</b> une procédure, pas un « ça n'arrivera pas ».</p>",
+          "<strong>Le nom de domaine, l'hébergement et les comptes seront-ils à mon nom ?</strong><p><b>Bonne réponse :</b> oui, ou une remise documentée.</p>",
+          "<strong>Qu'est-ce qui est inclus, et qu'est-ce qui ne l'est pas ?</strong><p><b>Bonne réponse :</b> une liste écrite de livrables.</p>",
+          "<strong>Comment se passent les modifications après la livraison ?</strong><p><b>Bonne réponse :</b> un cadre clair (qui, comment, avec quel suivi).</p>",
+          "<strong>Pouvez-vous me montrer des travaux comparables et m'en expliquer le contexte ?</strong><p><b>Bonne réponse :</b> des exemples réels, avec l'accord des clients.</p>",
+          "<strong>Dans quels cas me diriez-vous de ne pas faire ce projet avec vous ?</strong><p><b>Bonne réponse :</b> une réponse précise. Un « aucun » est un signal d'alerte.</p>"
+        ],
+        "ordered": true
+      },
+      {
+        "t": "h2",
+        "x": "Quand ne PAS nous choisir",
+        "id": "quand-ne-pas-nous-choisir"
+      },
+      {
+        "t": "p",
+        "x": "Nous préférons vous le dire avant que vous nous écriviez. Un studio comme Kliv n'est probablement pas le bon choix si :"
+      },
+      {
+        "t": "list",
+        "items": [
+          "vous avez besoin d'une équipe nombreuse en parallèle pour un très gros projet avec des échéances contraintes : mieux vaut une structure plus grande ;",
+          "vous cherchez une boutique en ligne à fort volume ou un logiciel de gestion d'entreprise complet (ERP) : ce n'est pas ce que nous proposons ;",
+          "vous voulez un site réalisé à partir d'un modèle, sans cadrage : d'autres solutions sont plus adaptées ;",
+          "vous avez besoin d'une présence permanente sur place, tous les jours : nous travaillons en présentiel ou à distance selon le projet, pas en régie quotidienne ;",
+          "vous cherchez la solution la moins chère possible : ce n'est pas notre positionnement."
+        ],
+        "html": [
+          "<strong>vous avez besoin d'une équipe nombreuse en parallèle</strong> pour un très gros projet avec des échéances contraintes : mieux vaut une structure plus grande ;",
+          "<strong>vous cherchez une boutique en ligne à fort volume ou un logiciel de gestion d'entreprise complet (ERP)</strong> : ce n'est pas ce que nous proposons ;",
+          "<strong>vous voulez un site réalisé à partir d'un modèle, sans cadrage</strong> : d'autres solutions sont plus adaptées ;",
+          "<strong>vous avez besoin d'une présence permanente sur place, tous les jours</strong> : nous travaillons en présentiel ou à distance selon le projet, pas en régie quotidienne ;",
+          "<strong>vous cherchez la solution la moins chère possible</strong> : ce n'est pas notre positionnement."
+        ]
+      },
+      {
+        "t": "p",
+        "x": "Dans ces cas, nous vous orienterons volontiers vers une autre option si nous le pouvons."
+      },
+      {
+        "t": "h2",
+        "x": "Ce que « nous » veut dire chez Kliv",
+        "id": "ce-que-nous-veut-dire-chez-kliv"
+      },
+      {
+        "t": "p",
+        "x": "Pour être transparents : Kliv Agency est portée par Lucas Dos Santos, entrepreneur individuel basé à Roissy-en-Brie, en Seine-et-Marne. Quand vous nous contactez, vous parlez à la personne qui cadre, conçoit et développe votre projet — ce que précise aussi notre page À propos. Le « nous » désigne le studio et sa manière de travailler : cadrage écrit, livrables validés étape par étape, accès à votre nom.",
+        "html": "Pour être transparents : Kliv Agency est portée par Lucas Dos Santos, entrepreneur individuel basé à Roissy-en-Brie, en Seine-et-Marne. Quand vous nous contactez, vous parlez à la personne qui cadre, conçoit et développe votre projet — ce que précise aussi notre page <a href=\"/a-propos\">À propos</a>. Le « nous » désigne le studio et sa manière de travailler : cadrage écrit, livrables validés étape par étape, accès à votre nom."
+      },
+      {
+        "t": "p",
+        "x": "Cela place Kliv plus près d'un freelance que d'une grande agence sur la question de la continuité. C'est pourquoi nous documentons le projet et vous remettons vos accès : le suivi ne doit pas dépendre d'un secret que nous seuls détenons. Voir notre accompagnement.",
+        "html": "Cela place Kliv plus près d'un freelance que d'une grande agence sur la question de la continuité. C'est pourquoi nous documentons le projet et vous remettons vos accès : le suivi ne doit pas dépendre d'un secret que nous seuls détenons. Voir <a href=\"/services/accompagnement\">notre accompagnement</a>."
+      },
+      {
+        "t": "h2",
+        "x": "Questions fréquentes",
+        "id": "questions-frequentes"
+      },
+      {
+        "t": "faq",
+        "items": [
+          {
+            "q": "Un freelance est-il plus risqué qu'une agence ?",
+            "a": "Pas par nature. Le risque principal est la dépendance à une seule personne. Il se réduit en exigeant vos accès, une documentation et une procédure de reprise, quelle que soit la structure.",
+            "html": "Pas par nature. Le risque principal est la dépendance à une seule personne. Il se réduit en exigeant vos accès, une documentation et une procédure de reprise, quelle que soit la structure."
+          },
+          {
+            "q": "Une agence est-elle forcément plus professionnelle ?",
+            "a": "Non. Une structure plus grande a plus de process, mais pas plus de qualité garantie. Jugez sur le cadrage, les exemples réels et la clarté de la proposition.",
+            "html": "Non. Une structure plus grande a plus de process, mais pas plus de qualité garantie. Jugez sur le cadrage, les exemples réels et la clarté de la proposition."
+          },
+          {
+            "q": "À qui doit appartenir le nom de domaine de mon site ?",
+            "a": "À votre entreprise. Vérifiez qu'il est enregistré à votre nom ou que le prestataire s'engage par écrit à vous le transférer.",
+            "html": "À votre entreprise. Vérifiez qu'il est enregistré à votre nom ou que le prestataire s'engage par écrit à vous le transférer."
+          },
+          {
+            "q": "Peut-on changer de prestataire après la livraison ?",
+            "a": "Oui, si vous avez vos accès, les fichiers du site et une documentation minimale. C'est la raison de demander ces éléments dès le départ.",
+            "html": "Oui, si vous avez vos accès, les fichiers du site et une documentation minimale. C'est la raison de demander ces éléments dès le départ."
+          },
+          {
+            "q": "Quelle est la première chose à faire avant de contacter un prestataire ?",
+            "a": "Écrire en quelques lignes votre problème, votre activité et ce que le site doit permettre de faire. Voir préparer votre brief.",
+            "html": "Écrire en quelques lignes votre problème, votre activité et ce que le site doit permettre de faire. Voir préparer votre brief."
+          }
+        ]
+      }
+    ],
+    "cta": {
+      "title": "Parlons de votre projet",
+      "text": "Une question sur votre situation ? Écrivez-nous et nous regarderons ce qui convient à votre projet.",
+      "primaryLabel": "Parler de votre projet",
+      "secondaryLabel": "Découvrir le studio →",
+      "secondaryHref": "/a-propos"
+    }
+  },
+  {
+    "slug": "refonte-ou-nouveau-site",
+    "cat": "Guide Kliv Agency",
+    "mini": "text",
+    "title": "Refondre son site ou repartir de zéro : comment décider sans perdre ce qui fonctionne",
+    "metaTitle": "Refonte de site web ou nouveau site : comment décider | Kliv",
+    "lead": "Un repère clair pour décider de la suite de votre projet.",
+    "heroAction": "Parler de votre projet",
+    "excerpt": "Refondre l'existant ou repartir de zéro ? Les critères de décision, ce qu'il faut conserver (URL, redirections, accès) et quand ne pas toucher à son site.",
+    "description": "Refondre l'existant ou repartir de zéro ? Les critères de décision, ce qu'il faut conserver (URL, redirections, accès) et quand ne pas toucher à son site.",
+    "tocLabel": "Dans ce guide",
+    "toc": [
+      "Refonte, nouveau site, migration : de quoi parle-t-on ?",
+      "Sept questions pour décider",
+      "Quand ne PAS refaire son site",
+      "Ce qu'il faut absolument conserver",
+      "Les redirections : ce que dit Google",
+      "Une checklist avant et après la mise en ligne",
+      "Questions fréquentes"
+    ],
+    "tocIds": [
+      "refonte-nouveau-site-migration-de-quoi-parle-t-on",
+      "sept-questions-pour-decider",
+      "quand-ne-pas-refaire-son-site",
+      "ce-qu-il-faut-absolument-conserver",
+      "les-redirections-ce-que-dit-google",
+      "une-checklist-avant-et-apres-la-mise-en-ligne",
+      "questions-frequentes"
+    ],
+    "blocks": [
+      {
+        "t": "p",
+        "x": "Refondre l'existant ou repartir de zéro ? Les critères de décision, ce qu'il faut conserver (URL, redirections, accès) et quand ne pas toucher à son site."
+      },
+      {
+        "t": "p",
+        "x": "Refondre un site, c'est le transformer en conservant ce qui marche (adresses, contenus utiles, accès) ; repartir de zéro, c'est le reconstruire entièrement, quitte à tout redéfinir. On refond quand l'existant est une bonne base mais ne répond plus à l'usage. On repart de zéro quand la structure, la technique ou le message sont à reprendre en profondeur. Dans les deux cas, la règle est la même : ne jamais supprimer d'adresses qui apportent des visites sans prévoir de redirection permanente vers leur équivalent.",
+        "html": "<strong>Refondre un site, c'est le transformer en conservant ce qui marche (adresses, contenus utiles, accès) ; repartir de zéro, c'est le reconstruire entièrement, quitte à tout redéfinir.</strong> On refond quand l'existant est une bonne base mais ne répond plus à l'usage. On repart de zéro quand la structure, la technique ou le message sont à reprendre en profondeur. Dans les deux cas, la règle est la même : ne jamais supprimer d'adresses qui apportent des visites sans prévoir de redirection permanente vers leur équivalent."
+      },
+      {
+        "t": "h2",
+        "x": "Refonte, nouveau site, migration : de quoi parle-t-on ?",
+        "id": "refonte-nouveau-site-migration-de-quoi-parle-t-on"
+      },
+      {
+        "t": "list",
+        "items": [
+          "Refonte : on part du site existant. On garde son contenu utile, ses adresses, parfois sa technique, et on modifie ce qui ne fonctionne plus (design, parcours, performance, messages).",
+          "Nouveau site (repartir de zéro) : on redéfinit l'objectif, la structure et le contenu, puis on reconstruit. Rien n'est repris par défaut.",
+          "Migration : le déplacement technique d'un site vers une autre plateforme ou un autre domaine. Une refonte comme un nouveau site peuvent impliquer une migration."
+        ],
+        "html": [
+          "<strong>Refonte</strong> : on part du site existant. On garde son contenu utile, ses adresses, parfois sa technique, et on modifie ce qui ne fonctionne plus (design, parcours, performance, messages).",
+          "<strong>Nouveau site (repartir de zéro)</strong> : on redéfinit l'objectif, la structure et le contenu, puis on reconstruit. Rien n'est repris par défaut.",
+          "<strong>Migration</strong> : le déplacement technique d'un site vers une autre plateforme ou un autre domaine. Une refonte comme un nouveau site peuvent impliquer une migration."
+        ]
+      },
+      {
+        "t": "p",
+        "x": "Les trois situations partagent le même risque : perdre des visiteurs qui arrivaient par Google parce que les adresses changent. Les parties 4 et 5 s'y consacrent.",
+        "html": "Les trois situations partagent le même risque : <strong>perdre des visiteurs qui arrivaient par Google parce que les adresses changent</strong>. Les parties 4 et 5 s'y consacrent."
+      },
+      {
+        "t": "h2",
+        "x": "Sept questions pour décider",
+        "id": "sept-questions-pour-decider"
+      },
+      {
+        "t": "list",
+        "items": [
+          "Le site a-t-il un problème de forme ou de fond ? Un design daté se refait en refonte. Un message qui ne correspond plus à votre activité demande de repenser le contenu, donc plutôt un nouveau site.",
+          "Y a-t-il des pages qui apportent déjà des visiteurs ou des contacts ? Si oui, ces adresses sont à protéger. Vous les trouvez dans votre outil de statistiques ou dans la Search Console.",
+          "La technique est-elle un frein ? Site impossible à modifier sans son créateur, mises à jour impossibles, lenteur persistante : cela pèse vers la reconstruction.",
+          "Votre activité a-t-elle changé de direction ? Nouvelle offre, nouveau public, nouvelle zone : le site n'est plus le bon outil, ce n'est pas qu'une question d'apparence.",
+          "Avez-vous accès à tout ? Nom de domaine, hébergement, comptes. Sans accès, le projet commence par la récupération de ces éléments.",
+          "Les contenus existants sont-ils réutilisables ? Textes justes, photos réelles, références : à garder. Textes génériques ou périmés : à réécrire.",
+          "Qu'attendez-vous du site dans l'année qui vient ? Être trouvé, rassurer, convertir en contacts, vendre, gérer une relation client : l'objectif détermine la profondeur du changement."
+        ],
+        "html": [
+          "<strong>Le site a-t-il un problème de forme ou de fond ?</strong> Un design daté se refait en refonte. Un message qui ne correspond plus à votre activité demande de repenser le contenu, donc plutôt un nouveau site.",
+          "<strong>Y a-t-il des pages qui apportent déjà des visiteurs ou des contacts ?</strong> Si oui, ces adresses sont à protéger. Vous les trouvez dans votre outil de statistiques ou dans la Search Console.",
+          "<strong>La technique est-elle un frein ?</strong> Site impossible à modifier sans son créateur, mises à jour impossibles, lenteur persistante : cela pèse vers la reconstruction.",
+          "<strong>Votre activité a-t-elle changé de direction ?</strong> Nouvelle offre, nouveau public, nouvelle zone : le site n'est plus le bon outil, ce n'est pas qu'une question d'apparence.",
+          "<strong>Avez-vous accès à tout ?</strong> Nom de domaine, hébergement, comptes. Sans accès, le projet commence par la récupération de ces éléments.",
+          "<strong>Les contenus existants sont-ils réutilisables ?</strong> Textes justes, photos réelles, références : à garder. Textes génériques ou périmés : à réécrire.",
+          "<strong>Qu'attendez-vous du site dans l'année qui vient ?</strong> Être trouvé, rassurer, convertir en contacts, vendre, gérer une relation client : l'objectif détermine la profondeur du changement."
+        ],
+        "ordered": true
+      },
+      {
+        "t": "p",
+        "x": "Lecture rapide : si vous répondez surtout « forme », « contenu réutilisable » et « pages qui fonctionnent » → refonte. Si vous répondez surtout « fond », « technique bloquante » et « activité qui a changé » → nouveau site.",
+        "html": "<strong>Lecture rapide :</strong> si vous répondez surtout « forme », « contenu réutilisable » et « pages qui fonctionnent » → refonte. Si vous répondez surtout « fond », « technique bloquante » et « activité qui a changé » → nouveau site."
+      },
+      {
+        "t": "h2",
+        "x": "Quand ne PAS refaire son site",
+        "id": "quand-ne-pas-refaire-son-site"
+      },
+      {
+        "t": "p",
+        "x": "Un site neuf ne corrige pas tout. Évitez de refaire si :"
+      },
+      {
+        "t": "list",
+        "items": [
+          "le problème est l'offre ou la visibilité, pas le site. Un beau site ne remplace ni une offre claire ni une présence locale (fiche Google, avis réels, annuaires) ;",
+          "quelques correctifs suffisent : une page d'accueil plus claire, un formulaire qui fonctionne, des images allégées ;",
+          "vous n'avez pas de contenu à y mettre : un site vide ou rempli de généralités ne ramènera personne, qu'il soit neuf ou non ;",
+          "vous ne savez pas qui s'en occupera ensuite : un site non entretenu vieillit vite, quelle que soit sa qualité de départ ;",
+          "le site actuel fonctionne et ramène des demandes : le risque de tout casser dépasse l'intérêt d'un changement d'apparence."
+        ],
+        "html": [
+          "<strong>le problème est l'offre ou la visibilité</strong>, pas le site. Un beau site ne remplace ni une offre claire ni une présence locale (fiche Google, avis réels, annuaires) ;",
+          "<strong>quelques correctifs suffisent</strong> : une page d'accueil plus claire, un formulaire qui fonctionne, des images allégées ;",
+          "<strong>vous n'avez pas de contenu à y mettre</strong> : un site vide ou rempli de généralités ne ramènera personne, qu'il soit neuf ou non ;",
+          "<strong>vous ne savez pas qui s'en occupera ensuite</strong> : un site non entretenu vieillit vite, quelle que soit sa qualité de départ ;",
+          "<strong>le site actuel fonctionne et ramène des demandes</strong> : le risque de tout casser dépasse l'intérêt d'un changement d'apparence."
+        ]
+      },
+      {
+        "t": "p",
+        "x": "Si une simple amélioration suffit, nous vous le dirons plutôt que de proposer une refonte complète."
+      },
+      {
+        "t": "h2",
+        "x": "Ce qu'il faut absolument conserver",
+        "id": "ce-qu-il-faut-absolument-conserver"
+      },
+      {
+        "t": "p",
+        "x": "Avant de toucher à quoi que ce soit, dressez l'inventaire :"
+      },
+      {
+        "t": "list",
+        "items": [
+          "Les adresses (URL) des pages qui reçoivent des visites ou des contacts. Elles sont à lister depuis votre outil de statistiques, la Search Console ou le plan du site.",
+          "Les contenus qui répondent déjà aux questions de vos clients.",
+          "Le nom de domaine, l'hébergement, les accès aux comptes (messagerie du domaine, outils de statistiques, Search Console).",
+          "Les mentions légales, les informations d'entreprise, les formulaires de contact et leurs destinataires.",
+          "Les fichiers originaux : logos, photos, documents."
+        ],
+        "html": [
+          "<strong>Les adresses (URL) des pages qui reçoivent des visites ou des contacts.</strong> Elles sont à lister depuis votre outil de statistiques, la Search Console ou le plan du site.",
+          "<strong>Les contenus qui répondent déjà aux questions de vos clients.</strong>",
+          "<strong>Le nom de domaine, l'hébergement, les accès aux comptes</strong> (messagerie du domaine, outils de statistiques, Search Console).",
+          "<strong>Les mentions légales, les informations d'entreprise, les formulaires de contact et leurs destinataires.</strong>",
+          "<strong>Les fichiers originaux</strong> : logos, photos, documents."
+        ]
+      },
+      {
+        "t": "h2",
+        "x": "Les redirections : ce que dit Google",
+        "id": "les-redirections-ce-que-dit-google"
+      },
+      {
+        "t": "p",
+        "x": "Quand une page change d'adresse, la redirection permanente indique aux visiteurs et aux moteurs où elle se trouve désormais. Google la recommande dans sa documentation :"
+      },
+      {
+        "t": "list",
+        "items": [
+          "Google recommande « une redirection permanente côté serveur chaque fois que c'est possible » pour une page qui change d'adresse ; les codes 301 et 308 signifient qu'une page a été déplacée définitivement et font apparaître la nouvelle adresse dans les résultats de recherche (documentation Google Search Central, Redirects and Google Search).",
+          "Pour une migration, Google conseille d'établir une correspondance entre chaque ancienne et chaque nouvelle adresse, en commençant par les adresses importantes, puis de mettre à jour les liens internes et les balises canonical (Site move with URL changes).",
+          "Ne redirigez pas « de nombreuses anciennes adresses vers une seule page sans rapport » ; limitez les chaînes de redirections ; conservez les redirections « aussi longtemps que possible » (Site move with URL changes).",
+          "Google indique que les redirections permanentes ne font pas perdre de PageRank, mais prévient qu'il faut s'attendre à des fluctuations temporaires de classement pendant la migration."
+        ],
+        "html": [
+          "Google recommande « une redirection permanente côté serveur chaque fois que c'est possible » pour une page qui change d'adresse ; les codes 301 et 308 signifient qu'une page a été déplacée définitivement et font apparaître la nouvelle adresse dans les résultats de recherche (documentation Google Search Central, <em>Redirects and Google Search</em>).",
+          "Pour une migration, Google conseille d'établir une <strong>correspondance entre chaque ancienne et chaque nouvelle adresse</strong>, en commençant par les adresses importantes, puis de mettre à jour les liens internes et les balises canonical (<em>Site move with URL changes</em>).",
+          "Ne redirigez pas « de nombreuses anciennes adresses vers une seule page sans rapport » ; limitez les chaînes de redirections ; conservez les redirections « aussi longtemps que possible » (<em>Site move with URL changes</em>).",
+          "Google indique que les redirections permanentes ne font pas perdre de PageRank, mais prévient qu'il faut s'attendre à des fluctuations temporaires de classement pendant la migration."
+        ]
+      },
+      {
+        "t": "p",
+        "x": "Concrètement, ces règles évitent deux erreurs fréquentes : renvoyer toutes les anciennes pages vers l'accueil, et laisser des adresses en erreur 404 alors qu'elles recevaient des visites."
+      },
+      {
+        "t": "p",
+        "x": "Citations traduites de l'anglais ; les formulations d'origine sont indiquées dans la section Sources.",
+        "html": "<em>Citations traduites de l'anglais ; les formulations d'origine sont indiquées dans la section Sources.</em>"
+      },
+      {
+        "t": "h2",
+        "x": "Une checklist avant et après la mise en ligne",
+        "id": "une-checklist-avant-et-apres-la-mise-en-ligne"
+      },
+      {
+        "t": "h3",
+        "x": "Avant"
+      },
+      {
+        "t": "check",
+        "items": [
+          "Liste des adresses à conserver, avec leur équivalent sur le nouveau site",
+          "Sauvegarde complète de l'ancien site et de ses fichiers",
+          "Accès au domaine, à l'hébergement, à la messagerie, aux statistiques",
+          "Plan des redirections validé",
+          "Formulaires de contact testés de bout en bout (réception réelle du message)",
+          "Nouveau plan du site (sitemap) prêt"
+        ],
+        "html": [
+          "Liste des adresses à conserver, avec leur équivalent sur le nouveau site",
+          "Sauvegarde complète de l'ancien site et de ses fichiers",
+          "Accès au domaine, à l'hébergement, à la messagerie, aux statistiques",
+          "Plan des redirections validé",
+          "Formulaires de contact testés de bout en bout (réception réelle du message)",
+          "Nouveau plan du site (sitemap) prêt"
+        ]
+      },
+      {
+        "t": "h3",
+        "x": "Après"
+      },
+      {
+        "t": "check",
+        "items": [
+          "Les anciennes adresses importantes redirigent bien vers la bonne page",
+          "Le nouveau plan du site est soumis dans la Search Console",
+          "Les erreurs d'exploration sont surveillées pendant les semaines qui suivent",
+          "Les liens internes pointent vers les nouvelles adresses",
+          "Les statistiques sont comparées aux semaines précédant la mise en ligne"
+        ],
+        "html": [
+          "Les anciennes adresses importantes redirigent bien vers la bonne page",
+          "Le nouveau plan du site est soumis dans la Search Console",
+          "Les erreurs d'exploration sont surveillées pendant les semaines qui suivent",
+          "Les liens internes pointent vers les nouvelles adresses",
+          "Les statistiques sont comparées aux semaines précédant la mise en ligne"
+        ]
+      },
+      {
+        "t": "h2",
+        "x": "Questions fréquentes",
+        "id": "questions-frequentes"
+      },
+      {
+        "t": "faq",
+        "items": [
+          {
+            "q": "Quelle différence entre refonte et nouveau site ?",
+            "a": "Une refonte transforme l'existant en conservant ce qui fonctionne (adresses, contenus utiles). Un nouveau site redéfinit la structure et le contenu depuis le début.",
+            "html": "Une refonte transforme l'existant en conservant ce qui fonctionne (adresses, contenus utiles). Un nouveau site redéfinit la structure et le contenu depuis le début."
+          },
+          {
+            "q": "Va-t-on perdre notre référencement en changeant de site ?",
+            "a": "Pas nécessairement. Une redirection permanente de chaque ancienne adresse vers son équivalent limite les pertes, mais des variations temporaires de classement sont normales pendant la migration, selon Google.",
+            "html": "Pas nécessairement. Une redirection permanente de chaque ancienne adresse vers son équivalent limite les pertes, mais des variations temporaires de classement sont normales pendant la migration, selon Google."
+          },
+          {
+            "q": "Faut-il changer de nom de domaine lors d'une refonte ?",
+            "a": "Non, sauf raison de fond (changement de marque par exemple). Garder le domaine évite une étape de migration supplémentaire.",
+            "html": "Non, sauf raison de fond (changement de marque par exemple). Garder le domaine évite une étape de migration supplémentaire."
+          },
+          {
+            "q": "Mon ancien prestataire a disparu, puis-je refaire mon site ?",
+            "a": "Oui, à condition de récupérer ou reconstituer vos accès (domaine, hébergement). C'est la première étape du projet, avant toute décision de design.",
+            "html": "Oui, à condition de récupérer ou reconstituer vos accès (domaine, hébergement). C'est la première étape du projet, avant toute décision de design."
+          },
+          {
+            "q": "Peut-on refondre un site sans tout arrêter ?",
+            "a": "Souvent oui : le nouveau site se construit à côté, puis remplace l'ancien lors d'une bascule préparée, avec redirections.",
+            "html": "Souvent oui : le nouveau site se construit à côté, puis remplace l'ancien lors d'une bascule préparée, avec redirections."
+          }
+        ]
+      }
+    ],
+    "cta": {
+      "title": "Parlons de votre projet",
+      "text": "Une question sur votre situation ? Écrivez-nous et nous regarderons ce qui convient à votre projet.",
+      "primaryLabel": "Parler de votre projet",
+      "secondaryLabel": "Découvrir le studio →",
+      "secondaryHref": "/a-propos"
+    }
+  },
+  {
+    "slug": "remplacer-excel-par-un-outil-sur-mesure",
+    "cat": "Guide Kliv Agency",
+    "mini": "text",
+    "title": "Remplacer Excel par un outil sur mesure : six signes, et quand ne pas le faire",
+    "metaTitle": "Remplacer Excel par un outil sur mesure : quand et quand non",
+    "lead": "Un repère clair pour décider de la suite de votre projet.",
+    "heroAction": "Parler de votre projet",
+    "excerpt": "Six signes que votre tableur ne suffit plus, les alternatives à comparer (Excel mieux structuré, logiciel du marché, outil sur mesure) et quand ne pas changer.",
+    "description": "Six signes que votre tableur ne suffit plus, les alternatives à comparer (Excel mieux structuré, logiciel du marché, outil sur mesure) et quand ne pas changer.",
+    "tocLabel": "Dans ce guide",
+    "toc": [
+      "Qu'est-ce qu'un outil métier sur mesure ?",
+      "Les six signes que votre tableur ne suffit plus",
+      "Quand ne PAS remplacer Excel",
+      "Excel, logiciel du marché ou sur mesure : comment trancher",
+      "Comment se passe le passage, sans tout casser",
+      "Cinq questions à vous poser avant d'écrire à un prestataire",
+      "Questions fréquentes"
+    ],
+    "tocIds": [
+      "qu-est-ce-qu-un-outil-metier-sur-mesure",
+      "les-six-signes-que-votre-tableur-ne-suffit-plus",
+      "quand-ne-pas-remplacer-excel",
+      "excel-logiciel-du-marche-ou-sur-mesure-comment-trancher",
+      "comment-se-passe-le-passage-sans-tout-casser",
+      "cinq-questions-a-vous-poser-avant-d-ecrire-a-un-prestataire",
+      "questions-frequentes"
+    ],
+    "blocks": [
+      {
+        "t": "p",
+        "x": "Six signes que votre tableur ne suffit plus, les alternatives à comparer (Excel mieux structuré, logiciel du marché, outil sur mesure) et quand ne pas changer."
+      },
+      {
+        "t": "p",
+        "x": "Un outil métier sur mesure est une application web conçue pour votre façon de travailler, qui remplace des tableurs et des ressaisies par une seule source de données partagée. Il devient utile quand plusieurs personnes modifient les mêmes informations, que des versions se contredisent, ou qu'une erreur de saisie coûte du temps ou de l'argent. Il est inutile quand un seul fichier bien tenu par une seule personne suffit, ou qu'un logiciel du marché couvre déjà votre besoin.",
+        "html": "<strong>Un outil métier sur mesure est une application web conçue pour votre façon de travailler, qui remplace des tableurs et des ressaisies par une seule source de données partagée.</strong> Il devient utile quand plusieurs personnes modifient les mêmes informations, que des versions se contredisent, ou qu'une erreur de saisie coûte du temps ou de l'argent. Il est inutile quand un seul fichier bien tenu par une seule personne suffit, ou qu'un logiciel du marché couvre déjà votre besoin."
+      },
+      {
+        "t": "h2",
+        "x": "Qu'est-ce qu'un outil métier sur mesure ?",
+        "id": "qu-est-ce-qu-un-outil-metier-sur-mesure"
+      },
+      {
+        "t": "p",
+        "x": "Un outil métier est une application, en général accessible depuis un navigateur, qui reprend les étapes réelles de votre activité : saisir une demande, la suivre, relancer, facturer, éditer un document. Il est « sur mesure » parce que son vocabulaire, ses écrans et ses règles viennent de votre fonctionnement, au lieu de vous demander de vous adapter à un logiciel générique."
+      },
+      {
+        "t": "p",
+        "x": "Il peut prendre plusieurs formes : un suivi de dossiers pour une équipe, un espace où vos clients déposent des documents, un tableau de bord, un formulaire qui crée automatiquement un dossier et prévient la bonne personne. Voir notre page outil métier sur mesure.",
+        "html": "Il peut prendre plusieurs formes : un suivi de dossiers pour une équipe, un espace où vos clients déposent des documents, un tableau de bord, un formulaire qui crée automatiquement un dossier et prévient la bonne personne. Voir notre page <a href=\"/services/outil-metier\">outil métier sur mesure</a>."
+      },
+      {
+        "t": "h2",
+        "x": "Les six signes que votre tableur ne suffit plus",
+        "id": "les-six-signes-que-votre-tableur-ne-suffit-plus"
+      },
+      {
+        "t": "h3",
+        "x": "Signe 1 — Plusieurs versions du même fichier circulent"
+      },
+      {
+        "t": "p",
+        "x": "« Planning_final_v3_OK.xlsx » existe sur trois ordinateurs et personne ne sait lequel fait foi. Dès que deux personnes modifient une information, vous avez un problème de source de vérité."
+      },
+      {
+        "t": "h3",
+        "x": "Signe 2 — Les mêmes données sont recopiées à plusieurs endroits"
+      },
+      {
+        "t": "p",
+        "x": "Un documents commerciaux ressaisi dans une facture, un contact recopié dans un planning. Chaque ressaisie est une occasion d'erreur et une perte de temps répétée."
+      },
+      {
+        "t": "h3",
+        "x": "Signe 3 — Une personne est indispensable pour comprendre le fichier"
+      },
+      {
+        "t": "p",
+        "x": "Formules imbriquées, onglets cachés, macros que seul son auteur maîtrise. Le jour où cette personne s'absente, l'activité ralentit."
+      },
+      {
+        "t": "h3",
+        "x": "Signe 4 — Vous ne savez plus qui a modifié quoi"
+      },
+      {
+        "t": "p",
+        "x": "Pas d'historique clair, pas de droits différenciés : tout le monde peut tout changer, y compris par erreur."
+      },
+      {
+        "t": "h3",
+        "x": "Signe 5 — Des erreurs ont déjà eu des conséquences"
+      },
+      {
+        "t": "p",
+        "x": "Un mauvais chiffre repris dans une décision, une relance oubliée, un client facturé deux fois. Les erreurs de tableur ne sont pas un cas rare : le chercheur Raymond R. Panko, qui a synthétisé quinze années de travaux sur le sujet, conclut que ces erreurs sont « à la fois fréquentes et loin d'être anodines » (résumé de son article Spreadsheet Errors: What We Know. What We Think We Can Do, voir Sources).",
+        "html": "Un mauvais chiffre repris dans une décision, une relance oubliée, un client facturé deux fois. Les erreurs de tableur ne sont pas un cas rare : le chercheur Raymond R. Panko, qui a synthétisé quinze années de travaux sur le sujet, conclut que ces erreurs sont « à la fois fréquentes et loin d'être anodines » (résumé de son article <em>Spreadsheet Errors: What We Know. What We Think We Can Do</em>, voir Sources)."
+      },
+      {
+        "t": "h3",
+        "x": "Signe 6 — Le fichier ne se connecte à rien"
+      },
+      {
+        "t": "p",
+        "x": "Vous exportez, vous copiez, vous collez entre votre tableur, votre messagerie, votre comptabilité. Chaque passage manuel est une friction que l'on peut souvent automatiser."
+      },
+      {
+        "t": "p",
+        "x": "Repère simple : un seul signe, rarement. Trois signes ou plus, régulièrement, et un tableur ne suffit probablement plus.",
+        "html": "<strong>Repère simple :</strong> un seul signe, rarement. Trois signes ou plus, régulièrement, et un tableur ne suffit probablement plus."
+      },
+      {
+        "t": "h2",
+        "x": "Quand ne PAS remplacer Excel",
+        "id": "quand-ne-pas-remplacer-excel"
+      },
+      {
+        "t": "p",
+        "x": "Remplacer un tableur est un projet. Il ne vaut pas la peine dans ces cas :"
+      },
+      {
+        "t": "list",
+        "items": [
+          "Une seule personne utilise le fichier, il est clair, et personne d'autre n'en dépend. Mieux vaut un modèle propre qu'un outil.",
+          "Le besoin change tous les mois et vous ne savez pas encore ce que vous voulez suivre. Un tableur est un très bon outil d'exploration ; figez le besoin avant de construire.",
+          "Un logiciel du marché couvre déjà l’essentiel de votre besoin et les besoins restants sont secondaires. Utilisez-le.",
+          "Le vrai problème est organisationnel : personne ne sait qui saisit quoi. Un outil ne résoudra pas un process mal défini ; clarifiez d'abord les rôles.",
+          "Vous n'avez personne pour porter le changement côté équipe. Un outil qu'on n'adopte pas est un coût sans bénéfice."
+        ],
+        "html": [
+          "<strong>Une seule personne utilise le fichier</strong>, il est clair, et personne d'autre n'en dépend. Mieux vaut un modèle propre qu'un outil.",
+          "<strong>Le besoin change tous les mois</strong> et vous ne savez pas encore ce que vous voulez suivre. Un tableur est un très bon outil d'exploration ; figez le besoin avant de construire.",
+          "<strong>Un logiciel du marché couvre déjà l’essentiel de votre besoin</strong> et les besoins restants sont secondaires. Utilisez-le.",
+          "<strong>Le vrai problème est organisationnel</strong> : personne ne sait qui saisit quoi. Un outil ne résoudra pas un process mal défini ; clarifiez d'abord les rôles.",
+          "<strong>Vous n'avez personne pour porter le changement</strong> côté équipe. Un outil qu'on n'adopte pas est un coût sans bénéfice."
+        ]
+      },
+      {
+        "t": "p",
+        "x": "Si votre situation ressemble à l'un de ces cas, nous vous le dirons, y compris si cela nous prive d'une mission."
+      },
+      {
+        "t": "h2",
+        "x": "Excel, logiciel du marché ou sur mesure : comment trancher",
+        "id": "excel-logiciel-du-marche-ou-sur-mesure-comment-trancher"
+      },
+      {
+        "t": "table",
+        "label": "Tableau comparatif",
+        "headers": [
+          "Situation",
+          "Option la plus raisonnable"
+        ],
+        "rows": [
+          [
+            "Un utilisateur, besoin simple et stable",
+            "Un tableur bien structuré"
+          ],
+          [
+            "Plusieurs utilisateurs, besoin courant (facturation, CRM générique, gestion de projet)",
+            "Un logiciel du marché, à tester avec votre vrai cas"
+          ],
+          [
+            "Plusieurs utilisateurs, processus particulier à votre métier que les logiciels existants gèrent mal",
+            "Un outil sur mesure"
+          ],
+          [
+            "Des données à relier entre plusieurs outils sans les ressaisir",
+            "Une automatisation, parfois sans écran supplémentaire"
+          ],
+          [
+            "Un besoin incertain",
+            "Un prototype ou un essai court avant de s'engager"
+          ]
+        ],
+        "rowHeaders": true
+      },
+      {
+        "t": "p",
+        "x": "Une règle utile : testez d'abord les logiciels du marché avec un cas réel de votre activité. Si deux ou trois essais butent sur les mêmes points précis, ces points sont le cahier des charges de votre outil sur mesure.",
+        "html": "Une règle utile : <strong>testez d'abord les logiciels du marché avec un cas réel de votre activité.</strong> Si deux ou trois essais butent sur les mêmes points précis, ces points sont le cahier des charges de votre outil sur mesure."
+      },
+      {
+        "t": "h2",
+        "x": "Comment se passe le passage, sans tout casser",
+        "id": "comment-se-passe-le-passage-sans-tout-casser"
+      },
+      {
+        "t": "list",
+        "items": [
+          "Observer l'existant. On regarde comment vos fichiers sont réellement utilisés, avec les personnes qui s'en servent, y compris les exceptions et les contournements.",
+          "Choisir un périmètre réduit. Un seul flux au départ (par exemple le suivi des demandes), pas toute l'entreprise d'un coup.",
+          "Faire un prototype testable pour valider les écrans et les règles avant le développement complet.",
+          "Reprendre vos données existantes dans le nouvel outil, avec des contrôles pour repérer les anomalies.",
+          "Faire cohabiter ancien et nouveau sur une courte période, puis basculer.",
+          "Prévoir l'après : documentation, formation, évolutions. Voir l'accompagnement."
+        ],
+        "html": [
+          "<strong>Observer l'existant.</strong> On regarde comment vos fichiers sont réellement utilisés, avec les personnes qui s'en servent, y compris les exceptions et les contournements.",
+          "<strong>Choisir un périmètre réduit.</strong> Un seul flux au départ (par exemple le suivi des demandes), pas toute l'entreprise d'un coup.",
+          "<strong>Faire un prototype testable</strong> pour valider les écrans et les règles avant le développement complet.",
+          "<strong>Reprendre vos données existantes</strong> dans le nouvel outil, avec des contrôles pour repérer les anomalies.",
+          "<strong>Faire cohabiter ancien et nouveau</strong> sur une courte période, puis basculer.",
+          "<strong>Prévoir l'après</strong> : documentation, formation, évolutions. Voir <a href=\"/services/accompagnement\">l'accompagnement</a>."
+        ],
+        "ordered": true
+      },
+      {
+        "t": "p",
+        "x": "Le point d'attention le plus fréquent est la reprise des données : un tableur accumule des habitudes de saisie (dates écrites de trois façons, doublons) qu'il faut nettoyer avant d'importer."
+      },
+      {
+        "t": "h2",
+        "x": "Cinq questions à vous poser avant d'écrire à un prestataire",
+        "id": "cinq-questions-a-vous-poser-avant-d-ecrire-a-un-prestataire"
+      },
+      {
+        "t": "list",
+        "items": [
+          "Qui utilise le fichier aujourd'hui, et combien de personnes y saisissent des données ?",
+          "Quelle erreur ou quelle perte de temps vous a déjà coûté quelque chose ?",
+          "Quelles informations doivent absolument être retrouvées vite, et par qui ?",
+          "Quels autres outils (messagerie, comptabilité, site) devraient échanger avec lui ?",
+          "Qui, dans l'entreprise, sera la personne référente du projet ?"
+        ],
+        "html": [
+          "Qui utilise le fichier aujourd'hui, et combien de personnes y saisissent des données ?",
+          "Quelle erreur ou quelle perte de temps vous a déjà coûté quelque chose ?",
+          "Quelles informations doivent absolument être retrouvées vite, et par qui ?",
+          "Quels autres outils (messagerie, comptabilité, site) devraient échanger avec lui ?",
+          "Qui, dans l'entreprise, sera la personne référente du projet ?"
+        ],
+        "ordered": true
+      },
+      {
+        "t": "p",
+        "x": "Ces cinq réponses suffisent pour un premier échange utile. Vous pouvez nous les adresser via la page de contact.",
+        "html": "Ces cinq réponses suffisent pour un premier échange utile. Vous pouvez nous les adresser via la <a href=\"/#contact\">page de contact</a>."
+      },
+      {
+        "t": "h2",
+        "x": "Questions fréquentes",
+        "id": "questions-frequentes"
+      },
+      {
+        "t": "faq",
+        "items": [
+          {
+            "q": "Qu'est-ce qu'un outil métier sur mesure ?",
+            "a": "Une application conçue pour le fonctionnement réel d'une entreprise, qui remplace des tableurs et des ressaisies par une source de données partagée.",
+            "html": "Une application conçue pour le fonctionnement réel d'une entreprise, qui remplace des tableurs et des ressaisies par une source de données partagée."
+          },
+          {
+            "q": "Un CRM sur mesure remplace-t-il un tableur de suivi de clients ?",
+            "a": "Il le remplace utilement quand plusieurs personnes suivent les mêmes contacts, avec des relances et un historique. Pour un suivi à une seule personne, un tableur propre ou un logiciel du marché suffit souvent.",
+            "html": "Il le remplace utilement quand plusieurs personnes suivent les mêmes contacts, avec des relances et un historique. Pour un suivi à une seule personne, un tableur propre ou un logiciel du marché suffit souvent."
+          },
+          {
+            "q": "Peut-on garder Excel pour certaines tâches ?",
+            "a": "Oui. Beaucoup d'outils permettent l'export vers un tableur pour l'analyse ponctuelle. L'objectif est de retirer Excel du rôle de base de données, pas de l'interdire.",
+            "html": "Oui. Beaucoup d'outils permettent l'export vers un tableur pour l'analyse ponctuelle. L'objectif est de retirer Excel du rôle de base de données, pas de l'interdire."
+          },
+          {
+            "q": "Que devient mon historique de données ?",
+            "a": "Il est repris dans le nouvel outil après nettoyage. Le tableur d'origine est conservé tel quel pendant la transition.",
+            "html": "Il est repris dans le nouvel outil après nettoyage. Le tableur d'origine est conservé tel quel pendant la transition."
+          },
+          {
+            "q": "Combien de temps pour que l'équipe s'approprie l'outil ?",
+            "a": "Cela dépend de l'équipe et de la conduite du changement. Un périmètre réduit au départ et une personne référente facilitent l'adoption.",
+            "html": "Cela dépend de l'équipe et de la conduite du changement. Un périmètre réduit au départ et une personne référente facilitent l'adoption."
+          }
+        ]
+      }
+    ],
+    "cta": {
+      "title": "Parlons de votre projet",
+      "text": "Une question sur votre situation ? Écrivez-nous et nous regarderons ce qui convient à votre projet.",
+      "primaryLabel": "Parler de votre projet",
+      "secondaryLabel": "Découvrir le studio →",
+      "secondaryHref": "/a-propos"
+    }
+  }
+]

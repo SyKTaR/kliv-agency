@@ -1,0 +1,171 @@
+{
+  "metaTitle": "À propos — Kliv Agency, Roissy-en-Brie (77)",
+  "description": "Notre studio, basé à Roissy-en-Brie, conçoit des sites web, des identités de marque et des outils métier utiles aux entreprises de Seine-et-Marne.",
+  "dateModified": "2026-10-29",
+  "hero": {
+    "title": [
+      "Derrière",
+      "Kliv Agency."
+    ],
+    "lead": "Un studio proche de ses clients, une méthode claire et des projets conçus pour durer. Basé à Roissy-en-Brie, en Seine-et-Marne.",
+    "links": [
+      {
+        "label": "Parler de votre projet",
+        "href": "/#contact"
+      },
+      {
+        "label": "Voir les services",
+        "href": "/#services"
+      }
+    ],
+    "photoAlt": "Portrait de Lucas Dos Santos, fondateur de Kliv Agency",
+    "place": "Roissy-en-Brie, Seine-et-Marne",
+    "reply": "Réponse sous 48 h",
+    "name": "Lucas Dos Santos",
+    "role": "Fondateur · Design & développement"
+  },
+  "quote": {
+    "text": "On échange directement avec vous, on comprend votre besoin, puis on conçoit et on développe la solution qui y répond vraiment.",
+    "label": "Notre façon de travailler en une phrase",
+    "tags": [
+      "Un seul interlocuteur",
+      "Le besoin avant tout",
+      "Des projets qui durent"
+    ]
+  },
+  "who": {
+    "label": "Qui est derrière",
+    "title": [
+      "Lucas Dos Santos,",
+      "entrepreneur individuel."
+    ],
+    "intro": null,
+    "text": "Kliv Agency est dirigée par Lucas Dos Santos, basé à Roissy-en-Brie. Pas d'intermédiaire, pas de commercial : vous échangez directement avec la personne qui conçoit et développe votre projet.",
+    "facts": [
+      [
+        "Statut",
+        "Entreprise individuelle"
+      ],
+      [
+        "Basé à",
+        "Roissy-en-Brie (77)"
+      ],
+      [
+        "Zone",
+        "Seine-et-Marne & Île-de-France"
+      ],
+      [
+        "Format",
+        "En présentiel ou à distance"
+      ]
+    ],
+    "links": [
+      {
+        "label": "Agence web à Roissy-en-Brie",
+        "href": "/agence-web-roissy-en-brie"
+      },
+      {
+        "label": "Agence web en Seine-et-Marne",
+        "href": "/agence-web-seine-et-marne"
+      }
+    ]
+  },
+  "studio": {
+    "label": "Ce que fait Kliv",
+    "title": [
+      "Trois métiers,",
+      "un même studio."
+    ],
+    "intro": null,
+    "link": {
+      "label": "Voir tous les services",
+      "href": "/#services"
+    },
+    "cards": [
+      {
+        "title": "Sites web",
+        "text": "Sites vitrines, refontes et plateformes plus complexes, conçus pour être compris autant qu’appréciés."
+      },
+      {
+        "title": "Identité de marque",
+        "text": "Logo, charte graphique et direction artistique, pour une image cohérente sur tous vos supports."
+      },
+      {
+        "title": "Outils métier",
+        "text": "CRM, tableaux de bord et espaces clients sur mesure, pour simplifier votre travail au quotidien."
+      }
+    ]
+  },
+  "commitments": {
+    "label": "Nos engagements",
+    "title": [
+      "Ce que Kliv",
+      "ne fait pas."
+    ],
+    "intro": "Parce que dire ce qu'on refuse, c'est aussi dire comment on travaille.",
+    "cards": [
+      {
+        "title": "Ce qu’on ne fait pas",
+        "items": [
+          "Revendre une solution standard avec une finition « sur mesure »",
+          "Se lancer sans avoir défini votre besoin réel",
+          "Vous laisser investir dans un projet qui ne règle pas votre problème"
+        ]
+      },
+      {
+        "title": "Ce qu’on fait à la place",
+        "items": [
+          "Concevoir et développer une solution vraiment adaptée",
+          "Commencer par comprendre votre besoin, avec vous",
+          "Vous le dire franchement quand un projet ne sert pas"
+        ]
+      }
+    ]
+  },
+  "principles": {
+    "label": "Notre façon de travailler",
+    "title": [
+      "Proche, clair,",
+      "et fait pour durer."
+    ],
+    "intro": "Trois principes qui guident chaque projet, du premier échange à la mise en ligne.",
+    "cards": [
+      {
+        "title": "Un échange direct",
+        "text": "Vous parlez à la personne qui fait. Les décisions sont rapides et rien ne se perd entre deux interlocuteurs."
+      },
+      {
+        "title": "Le besoin avant la solution",
+        "text": "On ne propose rien avant d’avoir compris ce que vous cherchez vraiment à résoudre."
+      },
+      {
+        "title": "Des projets qui durent",
+        "text": "Des bases saines, une prise en main et une documentation pour rester autonome."
+      }
+    ]
+  },
+  "zone": {
+    "label": "Zone d'intervention",
+    "title": [
+      "Seine-et-Marne",
+      "& Île-de-France."
+    ],
+    "intro": "Le studio accompagne surtout des entreprises et indépendants de la région, en présentiel ou à distance selon le projet.",
+    "links": [
+      {
+        "label": "Parler de votre projet",
+        "href": "/#contact"
+      },
+      {
+        "label": "Voir les services",
+        "href": "/#services"
+      }
+    ],
+    "tags": [
+      "Roissy-en-Brie",
+      "Seine-et-Marne",
+      "Île-de-France",
+      "Ou à distance"
+    ]
+  }
+}

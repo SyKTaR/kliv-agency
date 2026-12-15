@@ -65,12 +65,47 @@
     },
     {
       "source": "/pages/guides/index.html",
-      "destination": "/guides",
+      "destination": "/journal",
       "statusCode": 301
     },
     {
-      "source": "/pages/guides/:slug.html",
-      "destination": "/guides/:slug",
+      "source": "/guides",
+      "destination": "/journal",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides/index",
+      "destination": "/journal",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides/agence-web-ou-freelance",
+      "destination": "/journal/agence-web-ou-freelance",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/guides/agence-web-ou-freelance.html",
+      "destination": "/journal/agence-web-ou-freelance",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides/refonte-ou-nouveau-site",
+      "destination": "/journal/refonte-ou-nouveau-site",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/guides/refonte-ou-nouveau-site.html",
+      "destination": "/journal/refonte-ou-nouveau-site",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides/remplacer-excel-par-un-outil-sur-mesure",
+      "destination": "/journal/remplacer-excel-par-un-outil-sur-mesure",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/guides/remplacer-excel-par-un-outil-sur-mesure.html",
+      "destination": "/journal/remplacer-excel-par-un-outil-sur-mesure",
       "statusCode": 301
     }
   ],

@@ -1,0 +1,19 @@
+---
+import SecHead from './SecHead.astro';
+interface Props {
+  id: string;
+  group: { label: string; title: string[]; intro: string | null; cards: { title: string; text: string }[] };
+  grey?: boolean;
+}
+const { id, group, grey = false } = Astro.props;
+---
+<section class:list={['s-sec', { 's-sec--grey': grey }]} aria-labelledby={id}>
+  <div class="wrap">
+    <SecHead id={id} eyebrow={group.label} title={group.title[0]} accent={group.title[1]} intro={group.intro ?? undefined} />
+    <ul class="s-grid s-grid--3">
+      {group.cards.map(({ title, text }) => <li class:list={['s-feat', { 's-feat--grey': !grey }]} data-reveal>
+        <div class="s-feat__txt"><h3 class="s-h3">{title}</h3><p>{text}</p></div>
+      </li>)}
+    </ul>
+  </div>
+</section>

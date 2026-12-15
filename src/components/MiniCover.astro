@@ -1,12 +1,13 @@
 ---
 /* Vignettes simplifiées des cartes du journal (maquette « Le journal ») */
-interface Props { kind: string }
-const { kind } = Astro.props;
+interface Props { kind: string; category?: string; title?: string }
+const { kind, category, title } = Astro.props;
 const W = 337, H = 190;
 const px = (x: number) => `${(x / W) * 100}%`, py = (y: number) => `${(y / H) * 100}%`;
 const box = (x: number, y: number, w: number, h: number) => `left:${px(x)};top:${py(y)};width:${px(w)};height:${py(h)}`;
 ---
-<div class="mini" aria-hidden="true">
+<div class:list={['mini', { 'mini--text': kind === 'text' }]} aria-hidden="true">
+  {kind === 'text' && <><span class="mini__category">{category}</span><span class="mini__title">{title}</span></>}
   {kind === 'logo' && <>
     <span class="mini__b mini__logo" style={box(136, 63, 64, 64)}><span></span></span>
     {[[60, 40], [250, 48], [70, 130], [240, 128]].map(([x, y], i) => <span class="mini__b mini__chip" style={`${box(x, y, 46, 18)};--d:${i * .12}s`}></span>)}
@@ -29,3 +30,9 @@ const box = (x: number, y: number, w: number, h: number) => `left:${px(x)};top:$
     </span>
   </>}
 </div>
+
+<style>
+.mini--text{display:flex;flex-direction:column;justify-content:center;gap:.5rem;padding:1rem;background:var(--grey);container-type:inline-size}
+.mini__category{color:var(--mute);font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.mini__title{color:var(--ink);font-size:clamp(1rem, 7cqi, 1.625rem);font-weight:600;line-height:1.15;text-wrap:balance}
+</style>

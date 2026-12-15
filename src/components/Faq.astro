@@ -1,15 +1,16 @@
 ---
 import { FAQ } from '../data/site';
-interface Props { items?: readonly (readonly [string, string])[]; title?: string; intro?: string; contactHref?: string; grey?: boolean }
-const { items = FAQ, title = 'Vos questions', intro = 'Une autre question ? On vous répond sous 48 h.', contactHref = '#contact', grey = false } = Astro.props;
+interface Props { items?: readonly (readonly [string, string])[]; title?: string; intro?: string; contactHref?: string; grey?: boolean; eyebrow?: string; contactLabel?: string }
+const { items = FAQ, title = 'Vos questions', intro = 'Une autre question ? On vous répond sous 48 h.', contactHref = '#contact', grey = false, eyebrow, contactLabel } = Astro.props;
 const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 ---
 <section class:list={['section faq', { 'section--grey': grey }]} id="faq" aria-labelledby="faq-title">
   <div class="wrap faq__wrap">
     <div class="faq__intro">
+      {eyebrow && <p class="s-kicker" data-reveal>{eyebrow}</p>}
       <h2 id="faq-title" class="display h-sec" data-split>{title}</h2>
       <p class="lead" data-reveal>{intro}</p>
-      <a class="link" href={contactHref} data-contact-mode="msg" data-reveal>Nous écrire <span class="arr">→</span></a>
+      <a class="link" href={contactHref} data-contact-mode="msg" data-reveal>{contactLabel ?? 'Nous écrire'} <span class="arr" aria-hidden="true">→</span></a>
     </div>
     <div class="faq__list" data-faq>
       {items.map(([q, a], i) => (

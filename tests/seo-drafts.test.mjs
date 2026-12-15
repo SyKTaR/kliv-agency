@@ -1,20 +1,32 @@
 import assert from 'node:assert/strict';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import test from 'node:test';
+import { join, sep } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import test, { after, before } from 'node:test';
 import { build } from 'astro';
 import { CASES, LIST } from '../src/data/cases.ts';
 import { LOCAL_PAGES } from '../src/data/locales.ts';
 import { SERVICE_PAGES } from '../src/data/services-seo.ts';
 import { SITE } from '../src/data/site.ts';
+import { checkLegacyUrls, readMainRoutes } from '../tools/check-legacy-urls.mjs';
+import { htmlPage, readHead } from '../tools/llms.mjs';
+import guides from '../src/data/guides.json' with { type: 'json' };
 
-test('Les pages SEO en préparation portent noindex et restent hors sitemap', async (t) => {
-  const outDir = await mkdtemp(join(tmpdir(), 'kliv-seo-drafts-'));
-  t.after(() => rm(outDir, { recursive: true, force: true }));
+let outDir;
+let outUrl;
+let sitemap;
+before(async () => {
+  outDir = await mkdtemp(join(tmpdir(), 'kliv-seo-'));
+  outUrl = pathToFileURL(outDir + sep);
   await build({ outDir, logLevel: 'silent' });
+  sitemap = await readFile(join(outDir, 'sitemap-0.xml'), 'utf8');
+});
+after(async () => {
+  if (outDir) await rm(outDir, { recursive: true, force: true });
+});
 
-  const sitemap = await readFile(join(outDir, 'sitemap-0.xml'), 'utf8');
+test('Les pages SEO en préparation portent noindex et restent hors sitemap', async () => {
   const locations = new Set(Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>/g), ([, url]) => url));
   const pages = [
     ...SERVICE_PAGES.map(({ slug, draft }) => [`/services/${slug}`, draft]),
@@ -27,5 +39,30 @@ test('Les pages SEO en préparation portent noindex et restent hors sitemap', as
     const html = await readFile(join(outDir, path, 'index.html'), 'utf8');
     assert.equal(/<meta name="robots" content="noindex, follow"\s*\/?>/.test(html), draft, path);
     assert.equal(locations.has(SITE.url + path), !draft, path);
+  }
+});
+
+test('Les 16 adresses de main et leurs alias aboutissent directement à une page construite', async () => {
+  const legacy = process.env.KLIV_MAIN_SOURCE ? await readMainRoutes(process.env.KLIV_MAIN_SOURCE) : undefined;
+  const results = await checkLegacyUrls(outUrl, { legacy });
+  assert.equal(results.filter(({ group }) => group === 'Page publiée').length, 16);
+});
+
+test('Le sitemap date les reprises et llms.txt réutilise les métadonnées des seules pages indexables', async () => {
+  const newPaths = ['/a-propos', '/services/accompagnement', '/journal', ...guides.map(({ slug }) => `/journal/${slug}`)];
+  const locations = new Map(Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>(?:<lastmod>(.*?)<\/lastmod>)?/g), ([, url, date]) => [url, date]));
+  for (const path of newPaths) {
+    assert.ok(/^\d{4}-\d{2}-\d{2}T/.test(locations.get(SITE.url + path)), path);
+    const { canonical, noindex } = readHead(await htmlPage(path, outUrl));
+    assert.equal(canonical, SITE.url + path);
+    assert.equal(noindex, false);
+  }
+  const llms = await readFile(join(outDir, 'llms.txt'), 'utf8');
+  const entries = Array.from(llms.matchAll(/^- \[.*\]\((https:\/\/[^)]+)\): (.+)$/gm), ([, url, description]) => [url, description]);
+  assert.deepEqual(entries.map(([url]) => url).sort(), [...locations.keys()].sort());
+  for (const [url, description] of entries) {
+    const head = readHead(await htmlPage(new URL(url).pathname, outUrl));
+    assert.equal(head.description, description, url);
+    assert.equal(head.noindex, false, url);
   }
 });

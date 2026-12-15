@@ -2,23 +2,28 @@ import desk from '../generated/articles-desktop.json';
 import mob from '../generated/articles-mobile.json';
 import figures from '../generated/figures.json';
 import dates from './article-dates.json';
+import guides from './guides.json';
 
 export type Fig = { w: number; h: number; html: string };
 export const FIGS = figures as Record<string, Fig>;
 
 export type Block =
-  | { t: 'p'; x: string }
-  | { t: 'h2'; x: string; n?: number }
+  | { t: 'p'; x: string; html?: string }
+  | { t: 'h2'; x: string; n?: number; id?: string }
+  | { t: 'h3'; x: string }
+  | { t: 'table'; label: string; headers: string[]; rows: string[][]; rowHeaders: boolean }
+  | { t: 'faq'; items: { q: string; a: string; html: string }[] }
   | { t: 'quote'; x: string }
   | { t: 'callout'; h: string; x: string }
-  | { t: 'list' | 'check'; items: string[] }
+  | { t: 'list' | 'check'; items: string[]; html?: string[]; ordered?: boolean }
   | { t: 'cards'; items: { n: string; h: string; x: string }[] }
   | { t: 'fig'; d: string; m: string; cap: string };
 
 export type Article = {
-  slug: string; cat: string; read: string; title: string; lead: string; excerpt: string; description: string;
-  datePublished: string; dateModified: string; dateLabel: string; cover: { d: string; m: string }; mini: string;
-  toc: string[]; blocks: Block[]; cta: { title: string; text: string };
+  slug: string; cat: string; read?: string; title: string; metaTitle?: string; heroAction?: string; lead: string; excerpt: string; description: string;
+  datePublished: string; dateModified: string; dateLabel: string; cover?: { d: string; m: string }; mini: string;
+  toc: string[]; tocLabel?: string; tocIds?: string[]; blocks: Block[];
+  cta: { title: string; text: string; primaryLabel?: string; secondaryLabel?: string; secondaryHref?: string };
 };
 
 const META = [
@@ -32,7 +37,7 @@ const META = [
 
 const monthFormat = new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
-export const ARTICLES: Article[] = (desk as any[]).map((a, i) => {
+export const LANDING_ARTICLES: Article[] = (desk as any[]).map((a, i) => {
   const m = (mob as any[])[i];
   const meta = META[i];
   const articleDates = dates[meta.slug];
@@ -47,6 +52,17 @@ export const ARTICLES: Article[] = (desk as any[]).map((a, i) => {
     cover: { d: a.cover, m: m.cover }, toc: a.toc, blocks, cta: a.cta,
   };
 });
+
+type DatedSlug = keyof typeof dates;
+
+export const ARTICLES: Article[] = [
+  ...LANDING_ARTICLES,
+  ...guides.map((guide) => {
+    const articleDates = dates[guide.slug as DatedSlug];
+    const month = monthFormat.format(new Date(articleDates.datePublished));
+    return { ...guide, ...articleDates, dateLabel: month[0].toUpperCase() + month.slice(1), blocks: guide.blocks as Block[] };
+  }),
+];
 
 export const bySlug = (s: string) => ARTICLES.find(a => a.slug === s)!;
 /** identifiant d’ancre stable pour les intertitres */

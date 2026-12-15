@@ -8,6 +8,7 @@ import { ENTITY_IDS, SITE } from '../data/site';
 
 interface Props {
   title?: string;
+  fullTitle?: string;
   description?: string;
   ogType?: 'website' | 'article';
   jsonLd?: Record<string, unknown>[];
@@ -16,7 +17,7 @@ interface Props {
   noBanner?: boolean;
 }
 const { title, description = SITE.description, ogType = 'website', jsonLd = [], home = false, noindex = false, noBanner = false } = Astro.props;
-const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} · Studio design, web et IA en Seine-et-Marne`;
+const fullTitle = Astro.props.fullTitle ?? (title ? `${title} | ${SITE.name}` : `${SITE.name} · Studio design, web et IA en Seine-et-Marne`);
 const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', SITE.url).href;
 const hasCanonical = Astro.routePattern !== '/404';
 const org = {

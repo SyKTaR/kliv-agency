@@ -15,6 +15,15 @@
     "@fontsource-variable/geist": "^5.3.1",
     "@fontsource/bebas-neue": "^5.3.1",
     "astro": "^7.4.14",
-    "gsap": "^3.15.1"
+    "gsap": "^3.15.1",
+    "parse5": "^8.1.1"
+  },
+  "devDependencies": {
+    "@vercel/routing-utils": "^6.6.2"
+  },
+  "overrides": {
+    "@vercel/routing-utils": {
+      "path-to-regexp": "6.3.0"
+    }
   }
 }

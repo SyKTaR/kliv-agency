@@ -1,0 +1,122 @@
+---
+import Base from '../layouts/Base.astro';
+import Reperes from '../components/Reperes.astro';
+import PageHero from '../components/seo/PageHero.astro';
+import SecHead from '../components/seo/SecHead.astro';
+import ContactBand from '../components/seo/ContactBand.astro';
+import Ph from '../components/seo/Ph.astro';
+import Crumbs from '../components/seo/Crumbs.astro';
+import { ENTITY_IDS, SITE } from '../data/site';
+import about from '../data/about.json';
+import '../styles/seo.css';
+
+const { hero, quote, who, studio, commitments, principles, zone } = about;
+const url = `${SITE.url}/a-propos`;
+const ld = [
+  { '@type': 'AboutPage', '@id': url, url, name: about.metaTitle, description: about.description,
+    dateModified: about.dateModified, isPartOf: { '@id': ENTITY_IDS.site },
+    about: [{ '@id': ENTITY_IDS.organisation }, { '@id': ENTITY_IDS.lucas }] },
+  { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'À propos', item: url },
+  ] },
+];
+---
+<Base fullTitle={about.metaTitle} description={about.description} jsonLd={ld}>
+  <PageHero>
+    <Crumbs items={[{ label: 'Accueil', href: '/' }, { label: 'À propos' }]} />
+    <h1 class="s-h1">{hero.title[0]} <em>{hero.title[1]}</em></h1>
+    <p class="s-chapo">{hero.lead}</p>
+    <div class="s-btns">
+      {hero.links.map(({ href, label }, i) => (
+        <a class:list={['btn btn--lg', { 'btn--ghost': i !== 0 }]} href={href}
+           data-contact-mode={href === '/#contact' ? 'msg' : undefined}>{label}</a>
+      ))}
+    </div>
+    <figure class="about-portrait" slot="aside">
+      <Ph label={hero.photoAlt} />
+      <figcaption>
+        <ul class="s-tags"><li class="pill">{hero.place}</li><li class="pill">{hero.reply}</li></ul>
+        <strong>{hero.name}</strong>
+        <span>{hero.role}</span>
+      </figcaption>
+    </figure>
+  </PageHero>
+
+  <section class="s-sec" aria-label={quote.label}>
+    <div class="wrap">
+      <blockquote class="s-quote-light about-quote"><p>{quote.text}</p></blockquote>
+      <ul class="s-tags about-tags">{quote.tags.map((tag) => <li class="pill">{tag}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="s-sec s-sec--grey" aria-labelledby="qui">
+    <div class="wrap s-split">
+      <div class="s-split__txt">
+        <SecHead id="qui" eyebrow={who.label} title={who.title[0]} accent={who.title[1]} />
+        <p class="s-p">{who.text}</p>
+      </div>
+      <div>
+        <dl class="about-facts">
+          {who.facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+        </dl>
+        <div class="about-links">
+          {who.links.map(({ href, label }) => <a class="link s-link-ink" href={href}>{label}</a>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s-sec" aria-labelledby="studio">
+    <div class="wrap">
+      <SecHead id="studio" eyebrow={studio.label} title={studio.title[0]} accent={studio.title[1]} />
+      <a class="link s-link-ink about-studio-link" href={studio.link.href}>{studio.link.label}</a>
+      <ul class="s-grid s-grid--3">
+        {studio.cards.map(({ title, text }) => <li class="s-feat s-feat--grey"><div class="s-feat__txt"><h3 class="s-h3">{title}</h3><p>{text}</p></div></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="s-sec s-sec--grey" aria-labelledby="engagements">
+    <div class="wrap">
+      <SecHead id="engagements" eyebrow={commitments.label} title={commitments.title[0]} accent={commitments.title[1]} intro={commitments.intro} />
+      <div class="s-grid s-grid--2">
+        {commitments.cards.map(({ title, items }) => (
+          <section class="s-feat">
+            <div class="s-feat__txt"><h3 class="s-h3">{title}</h3>
+              <ul class="about-commitments">{items.map((item) => <li>{item}</li>)}</ul>
+            </div>
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="s-sec about-principles" aria-labelledby="principes">
+    <div class="wrap">
+      <SecHead id="principes" eyebrow={principles.label} title={principles.title[0]} accent={principles.title[1]} intro={principles.intro} />
+    </div>
+    <Reperes label={principles.label} items={principles.cards.map(({ title, text }, i) => [`0${i + 1}`, title, text] as const)} />
+  </section>
+
+  <ContactBand eyebrow={zone.label} title={zone.title[0]} accent={zone.title[1]} text={zone.intro} actions={zone.links} />
+  <ul class="wrap s-tags about-zone-tags" aria-label={zone.label}>
+    {zone.tags.map((tag) => <li class="pill">{tag}</li>)}
+  </ul>
+</Base>
+
+<style>
+.about-portrait{max-width:25rem;margin-inline:auto;border-radius:1.5rem;overflow:hidden;background:#fff}
+.about-portrait :global(.s-ph){border-radius:0;aspect-ratio:1}
+.about-portrait figcaption{display:grid;gap:.5rem;padding:1rem}
+.about-portrait figcaption>span{color:var(--mute)}
+.about-quote{margin-top:0}
+.about-tags,.about-links{margin-top:1rem}
+.about-links{display:grid;gap:.75rem;justify-items:start}
+.about-facts>div{display:grid;grid-template-columns:6rem 1fr;gap:1rem;padding:.75rem 0;border-bottom:1px solid var(--line)}
+.about-facts dt{font-weight:600}
+.about-studio-link{margin-bottom:1rem}
+.about-commitments{display:grid;gap:.75rem;list-style:disc;padding-inline-start:1.125rem;color:var(--body)}
+.about-principles :global(.reperes){padding-bottom:0}
+.about-zone-tags{margin-block:-1rem 2rem;justify-content:center}
+</style>

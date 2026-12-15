@@ -1,6 +1,6 @@
 ---
 import MiniCover from './MiniCover.astro';
-import { ARTICLES } from '../data/articles';
+import { LANDING_ARTICLES } from '../data/articles';
 import '../styles/journal-card.css';
 ---
 <section class="section section--grey journal" id="journal" aria-labelledby="journal-title" data-journal>
@@ -32,7 +32,7 @@ import '../styles/journal-card.css';
         </div>
       </div>
 
-      {ARTICLES.map((a) => (
+      {LANDING_ARTICLES.map((a) => (
         <a class="jcard" href={`/journal/${a.slug}`} data-article-link={a.slug} data-reveal>
           <span class="jcard__cover"><MiniCover kind={a.mini} /></span>
           <span class="jcard__body">

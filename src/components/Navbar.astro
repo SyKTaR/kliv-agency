@@ -1,12 +1,18 @@
 ---
 import KlivMark from './KlivMark.astro';
+import { ACCOMPAGNEMENT } from '../data/services-seo';
 import { SERVICES, SITE } from '../data/site';
 interface Props { home?: boolean }
 const { home = false } = Astro.props;
 const p = home ? '' : '/';
+const menuServices = [
+  ...SERVICES.map(({ n, id, menu, menuDesc }) => ({ n, id, menu, menuDesc, href: `${p}#service-${id}` })),
+  { n: '05', id: 'suivi', menu: ACCOMPAGNEMENT.menu, menuDesc: ACCOMPAGNEMENT.tags?.join(' · '), href: '/services/accompagnement' },
+];
 const icons: Record<string, string> = {
   design: '<span class="ic-screen"></span><span class="ic-bar"></span>',
   site: '<span class="ic-win"></span><span class="ic-winbar"></span>',
+  suivi: '<span class="ic-win"></span><span class="ic-winbar"></span>',
   seo: '<span class="ic-loupe"></span><span class="ic-manche"></span>',
   ia: '<span class="ic-node"></span><span class="ic-link"></span><span class="ic-node ic-node--ai"></span>',
 };
@@ -36,8 +42,8 @@ const icons: Record<string, string> = {
     <div class="mega__services">
       <p class="mega__title">Ce qu’on met en place</p>
       <div class="mega__grid">
-        {SERVICES.map((s) => (
-          <a class="mega__svc" href={`${p}#service-${s.id}`}>
+        {menuServices.map((s) => (
+          <a class="mega__svc" href={s.href}>
             <span class="mega__icon" set:html={icons[s.id]} />
             <span class="mega__txt"><strong>{s.menu}</strong><span>{s.menuDesc}</span></span>
             <span class="mega__arr" aria-hidden="true">→</span>
@@ -60,8 +66,8 @@ const icons: Record<string, string> = {
     <div class="mnav__body">
       <div class="mnav__services">
         <p class="mnav__label">Services</p>
-        {SERVICES.map((s) => (
-          <a class="mnav__svc" href={`${p}#service-${s.id}`} data-mnav-link><span><em>{s.n}</em>{s.menu}</span><span aria-hidden="true">→</span></a>
+        {menuServices.map((s) => (
+          <a class="mnav__svc" href={s.href} data-mnav-link><span><em>{s.n}</em>{s.menu}</span><span aria-hidden="true">→</span></a>
         ))}
       </div>
       <div class="mnav__links">

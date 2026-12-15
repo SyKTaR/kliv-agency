@@ -1,13 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ArticleBody from '../../components/ArticleBody.astro';
-import { ARTICLES } from '../../data/articles';
+import { ARTICLES, type Article } from '../../data/articles';
 import { ENTITY_IDS, SITE } from '../../data/site';
 
 export function getStaticPaths() {
   return ARTICLES.map((a) => ({ params: { slug: a.slug }, props: { a } }));
 }
-const { a } = Astro.props;
+const { a } = Astro.props as { a: Article };
 const ld = {
   '@type': 'BlogPosting', headline: a.title, description: a.description,
   datePublished: a.datePublished, dateModified: a.dateModified, inLanguage: 'fr-FR', articleSection: a.cat,
@@ -15,12 +15,19 @@ const ld = {
   publisher: { '@id': ENTITY_IDS.organisation },
   mainEntityOfPage: `${SITE.url}/journal/${a.slug}`,
 };
+const faq = a.blocks.find((block) => block.t === 'faq');
+const faqLd = faq ? [{
+  '@type': 'FAQPage',
+  mainEntity: faq.items.map(({ q, a }) => ({
+    '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+}] : [];
 const crumbs = { '@type': 'BreadcrumbList', itemListElement: [
   { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${SITE.url}/` },
   { '@type': 'ListItem', position: 2, name: 'Journal', item: `${SITE.url}/journal` },
   { '@type': 'ListItem', position: 3, name: a.title, item: `${SITE.url}/journal/${a.slug}` } ] };
 ---
-<Base title={a.title} description={a.description} ogType="article" jsonLd={[ld, crumbs]}>
+<Base title={a.title} fullTitle={a.metaTitle} description={a.description} ogType="article" jsonLd={[ld, crumbs, ...faqLd]}>
   <div class="page-article">
     <span class="page-progress" data-page-progress aria-hidden="true"></span>
     <div class="wrap">

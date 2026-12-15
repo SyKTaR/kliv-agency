@@ -1,8 +1,9 @@
 ---
-interface Props { title: string; intro?: string; id?: string }
-const { title, intro, id } = Astro.props;
+interface Props { title: string; intro?: string; id?: string; eyebrow?: string; accent?: string }
+const { title, intro, id, eyebrow, accent } = Astro.props;
 ---
 <div class="sec-head">
-  <h2 class="s-h2" id={id} data-reveal>{title}</h2>
+  {eyebrow && <p class="s-kicker" data-reveal>{eyebrow}</p>}
+  <h2 class="s-h2" id={id} data-reveal>{title}{accent && <> <em>{accent}</em></>}</h2>
   {intro && <p class="lead" data-reveal>{intro}</p>}
 </div>

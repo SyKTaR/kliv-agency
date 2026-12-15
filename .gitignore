@@ -4,3 +4,4 @@ dist/
 tools/figs/_page.html
 .DS_Store
 dist-preview/
+/public/llms.txt

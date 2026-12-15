@@ -14,10 +14,10 @@ import '../../styles/journal-card.css';
       <div class="jlist">
         {ARTICLES.map((a) => (
           <a class="jcard" href={`/journal/${a.slug}`} data-reveal>
-            <span class="jcard__cover"><MiniCover kind={a.mini} /></span>
+            <span class="jcard__cover"><MiniCover kind={a.mini} category={a.cat} title={a.title} /></span>
             <span class="jcard__body">
-              <span class="jcard__meta"><span class="pill pill--grey">{a.cat}</span><span>{a.dateLabel}<span class="jcard__read"> · {a.read} de lecture</span></span></span>
-              <strong class="jcard__title">{a.title}</strong>
+              <span class="jcard__meta"><span class:list={['pill pill--grey', { 'sr-only': a.mini === 'text' }]}>{a.cat}</span><span>{a.dateLabel}{a.read && <span class="jcard__read"> · {a.read} de lecture</span>}</span></span>
+              <strong class:list={['jcard__title', { 'sr-only': a.mini === 'text' }]}>{a.title}</strong>
               <span class="jcard__desc">{a.excerpt}</span>
               <span class="link">Lire l’article <span class="arr">→</span></span>
             </span>

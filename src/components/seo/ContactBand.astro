@@ -1,19 +1,25 @@
 ---
 import Icon from './Icon.astro';
 import { SITE } from '../../data/site';
-interface Props { title?: string; text?: string }
-const { title = 'Un projet en tête ? Parlons-en.', text = 'Premier échange gratuit, sans engagement. Réponse sous 48 h.' } = Astro.props;
+interface Props { title?: string; text?: string; eyebrow?: string; accent?: string; actions?: { label: string; href: string }[] }
+const { title = 'Un projet en tête ? Parlons-en.', text = 'Premier échange gratuit, sans engagement. Réponse sous 48 h.', eyebrow, accent, actions } = Astro.props;
 ---
 <section class="s-contact" aria-labelledby="band-t">
   <div class="wrap">
     <div class="s-band" data-reveal>
       <div>
-        <h2 class="s-band__t" id="band-t">{title}</h2>
+        {eyebrow && <p class="s-kicker">{eyebrow}</p>}
+        <h2 class="s-band__t" id="band-t">{title}{accent && ` ${accent}`}</h2>
         <p>{text}</p>
       </div>
       <div class="s-band__act">
-        <a class="btn btn--white btn--lg" href="/#contact" data-contact-mode="msg">Parler de mon projet</a>
-        <a class="s-band__tel" href={`tel:${SITE.phoneE164}`}><Icon name="tel" size={18} />{SITE.phone}</a>
+        {actions ? actions.map(({ href, label }, i) => (
+          <a class={i === 0 ? 'btn btn--white btn--lg' : 's-band__tel'} href={href}
+             data-contact-mode={href === '/#contact' ? 'msg' : undefined}>{label}</a>
+        )) : <>
+          <a class="btn btn--white btn--lg" href="/#contact" data-contact-mode="msg">Parler de mon projet</a>
+          <a class="s-band__tel" href={`tel:${SITE.phoneE164}`}><Icon name="tel" size={18} />{SITE.phone}</a>
+        </>}
       </div>
     </div>
   </div>

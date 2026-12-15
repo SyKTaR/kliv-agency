@@ -153,7 +153,7 @@ export function initJournal(fit: (root: ParentNode) => (() => void) | void) {
         if (PREVIEW && h.startsWith('../../')) a.setAttribute('href', ROOT + h.slice(6));
       });
       reader.querySelector('[data-reader-cat]')!.textContent = art.dataset.cat!;
-      reader.querySelector('[data-reader-read]')!.textContent = `${art.dataset.read} de lecture`;
+      reader.querySelector('[data-reader-read]')!.textContent = art.dataset.read ? `${art.dataset.read} de lecture` : '';
       scroller.scrollTo({ top: 0, behavior: 'instant' });
       cleanupFigures = fit(inner) || undefined;
       cleanupArticle = enhanceArticle(art, scroller, progress);
@@ -163,7 +163,7 @@ export function initJournal(fit: (root: ParentNode) => (() => void) | void) {
         history.pushState({ article: slug }, '', articleUrl(slug));
         pathname = location.pathname;
       }
-      document.title = `${art.dataset.title} | Kliv Agency`;
+      document.title = art.dataset.metaTitle ?? `${art.dataset.title} | Kliv Agency`;
       closeButton.focus({ preventScroll: true });
     };
 

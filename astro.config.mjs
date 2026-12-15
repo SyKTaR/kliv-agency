@@ -9,6 +9,9 @@ import articleDates from './src/data/article-dates.json' with { type: 'json' };
 import { SERVICE_PAGES } from './src/data/services-seo.ts';
 import { LOCAL_PAGES } from './src/data/locales.ts';
 import { CASES, LIST } from './src/data/cases.ts';
+import about from './src/data/about.json' with { type: 'json' };
+import { SITE } from './src/data/site.ts';
+import { llms } from './tools/llms.mjs';
 
 const excludedPaths = new Set([
   '/404', '/404.html',
@@ -18,6 +21,8 @@ const excludedPaths = new Set([
   ...(LIST.some(({ c }) => c.draft) ? ['/realisations'] : []),
 ]);
 
+const isIndexable = (pathname) => !excludedPaths.has(pathname.replace(/\/$/, ''));
+
 // Dates des derniers changements de contenu présents dans Git.
 const lastModified = new Map([
   ['/', '2026-12-14'],
@@ -25,6 +30,8 @@ const lastModified = new Map([
   ['/mentions-legales', '2026-12-14'],
   ['/confidentialite', '2026-12-14'],
   ['/cookies', '2026-12-14'],
+  ['/a-propos', about.dateModified],
+  ...SERVICE_PAGES.filter((page) => page.dateModified).map(({ slug, dateModified }) => [`/services/${slug}`, dateModified]),
   ...Object.entries(articleDates).map(([slug, dates]) => [`/journal/${slug}`, dates.dateModified]),
 ]);
 
@@ -61,12 +68,12 @@ const devApi = {
 // Site statique. Le formulaire et la réservation passent par les fonctions Vercel
 // du dossier api/ (voir api/README.md) : aucun adaptateur n’est nécessaire.
 export default defineConfig({
-  site: 'https://www.kliv-agency.fr',
+  site: SITE.url,
   trailingSlash: 'never',
   integrations: [sitemap({
-    filter: (url) => !excludedPaths.has(new URL(url).pathname.replace(/\/$/, '')),
+    filter: (url) => isIndexable(new URL(url).pathname),
     serialize: (item) => ({ ...item, lastmod: lastModified.get(new URL(item.url).pathname) }),
-  })],
+  }), llms(SITE, isIndexable)],
   vite: { plugins: [devApi] },
   build: { inlineStylesheets: 'auto' },
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },

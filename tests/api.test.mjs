@@ -245,3 +245,33 @@ test('jours fériés : 11 par an, ni proposés ni réservables', async () => {
   assert.equal((await call(deliverBooking, { method: 'POST', body: { ...booking, date: '2027-01-01' }, fetchImpl: notion.fetchImpl })).status, 400);
   assert.equal(notion.calls.length, 0);
 });
+
+test('limite anti-abus : 429 au-delà de la limite par IP, autres IP non touchées', async () => {
+  const calls = [];
+  const deliver = async () => { calls.push(1); return { status: 200, json: { success: true } }; };
+  const handler = toHandler(deliver, { limit: { max: 2, windowMs: 60000 } });
+  const run = async (ip) => {
+    const headers = {};
+    const res = { setHeader: (k, v) => { headers[k] = v; }, status(code) { this.code = code; return this; }, json(value) { this.body = value; } };
+    await handler({ method: 'POST', body: {}, headers: { 'x-forwarded-for': `${ip}, 10.0.0.1` } }, res);
+    return { res, headers };
+  };
+  assert.equal((await run('1.1.1.1')).res.code, 200);
+  assert.equal((await run('1.1.1.1')).res.code, 200);
+  const blocked = await run('1.1.1.1');
+  assert.equal(blocked.res.code, 429);
+  assert.equal(blocked.res.body.error, MESSAGES.tooMany);
+  assert.ok(Number(blocked.headers['Retry-After']) > 0);
+  assert.equal((await run('2.2.2.2')).res.code, 200);
+  assert.equal(calls.length, 3);
+});
+
+test('créneaux : cache CDN seulement sur les réponses 200', async () => {
+  const handlerFor = (status) => toHandler(async () => ({ status, json: {} }), { cache: 'public, s-maxage=60' });
+  for (const [status, expected] of [[200, 'public, s-maxage=60'], [500, 'no-store']]) {
+    const headers = {};
+    const res = { setHeader: (k, v) => { headers[k] = v; }, status() { return this; }, json() {} };
+    await handlerFor(status)({ method: 'GET', query: {}, headers: {} }, res);
+    assert.equal(headers['Cache-Control'], expected);
+  }
+});

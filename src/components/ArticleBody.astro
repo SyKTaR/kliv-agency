@@ -58,7 +58,7 @@ const bold = (s: string) => { const [b, r] = s.split('|'); return r ? `<strong>$
             <table>
               <thead><tr>{b.headers.map((cell) => <th scope="col">{cell}</th>)}</tr></thead>
               <tbody>{b.rows.map((row) => <tr>{row.map((cell, j) =>
-                j === 0 && b.rowHeaders ? <th scope="row">{cell}</th> : <td>{cell}</td>
+                j === 0 && b.rowHeaders ? <th scope="row">{cell}</th> : <td data-label={b.headers[j]}>{cell}</td>
               )}</tr>)}</tbody>
             </table>
           </div>

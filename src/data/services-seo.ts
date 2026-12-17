@@ -39,7 +39,7 @@ const REP_48: [string, string, string] = ['Réactivité', '48 h', 'Pour répondr
 const REP_1: [string, string, string] = ['Interlocuteur', '1', 'Seul interlocuteur, du début à la fin'];
 const QUOTE = 'Le prix dépend des éléments listés dans le bloc « Sur devis ». On commence par un échange sur vos objectifs, avec une réponse sous 48 h. Vous recevez ensuite une proposition détaillée.';
 const PLANNING = "Tout dépend du périmètre. Vous recevez un planning précis avec la proposition, et on s'y tient.";
-const OWNERSHIP = 'À vous. Fichiers de design, code, contenus et accès vous appartiennent dès la livraison.';
+const OWNERSHIP = 'À vous. Fichiers de design, code, contenus et accès vous appartiennent une fois le projet réglé.';
 const TOOL_HOSTING = 'Nous vous expliquons où sont hébergées vos données.';
 const SITE_COST = 'Les sites sont hébergés sur Vercel. Le coût est précisé dans la proposition.';
 const TOOL_COST = 'Le coût est précisé dans la proposition.';
@@ -147,13 +147,13 @@ export const SERVICE_PAGES: ServicePage[] = [
     articles: ART_ALL,
   },
   {
-    slug: 'agents-ia', draft: true, crumb: 'Agents IA', menu: 'Agents IA pour PME', short: 'Des assistants qui préparent le travail répétitif, validé par vous.',
+    slug: 'agents-ia', draft: false, crumb: 'Agents IA', menu: 'Agents IA pour PME', short: 'Des assistants qui préparent le travail répétitif, validé par vous.',
     metaTitle: 'Agents IA pour PME',
     metaDesc: 'Kliv Agency installe des agents IA qui trient, préparent et relancent à votre place, avec votre validation à chaque étape du travail.',
     h1: 'Agents IA pour PME : déléguer le travail répétitif', blue: 'répétitif',
     chapo: 'Un agent IA prépare le travail répétitif à votre place : trier les demandes, rédiger des brouillons, remplir vos outils, relancer. Vous gardez la décision finale. Kliv Agency les installe et les relie à vos outils pour les TPE et PME de Seine-et-Marne et d’Île-de-France.',
-    tags: ['Agents IA', '[Délai indicatif]', 'Seine-et-Marne et à distance'], updated: '[date]',
-    reperes: [REP_48, ['Délai indicatif', '[n] sem.', 'Pour un premier agent, de l’échange à la mise en service'], REP_1],
+    tags: ['Agents IA', 'Seine-et-Marne et à distance'], updated: '17 décembre 2026', dateModified: '2026-12-17',
+    reperes: [REP_48, REP_1],
     problem: {
       title: 'Quand les tâches répétitives prennent la journée',
       p: ['Trier les e-mails, recopier une demande dans le CRM, préparer un devis type, relancer un client : chaque tâche prend quelques minutes, mais elles reviennent sans arrêt.',
@@ -166,22 +166,21 @@ export const SERVICE_PAGES: ServicePage[] = [
       ['valide', 'Votre validation à chaque étape', 'Rien ne part sans votre accord : l’agent propose, vous décidez.'],
       ['lien', 'Reliés à vos outils', 'Messagerie, formulaire, agenda, CRM : l’agent travaille là où sont vos données.'],
       ['cadenas', 'Un cadre clair', 'Ce que l’agent peut lire, ce qu’il peut faire, et un journal de ses actions.']] },
-    case: { title: '[Le problème du client en une phrase]', meta: '[Client à confirmer] · [Commune] · [mois année]', did: 'Ce qu’on a fait : [2 lignes sur l’agent installé et les outils reliés].', result: '[Résultat mesuré, si disponible]' },
-    steps: [['Repérer les tâches à déléguer', 'On liste avec vous ce qui revient le plus et ce qui peut être préparé.', '[1 semaine]'],
-      ['Définir le cadre', 'Ce que l’agent lit, ce qu’il prépare, ce que vous validez.', '[quelques jours]'],
-      ['Installer et relier vos outils', 'Mise en place de l’agent et connexions à vos outils actuels.', '[2 à 4 sem.]'],
-      ['Tester sur de vrais cas', 'Une période d’essai, avec vos retours, puis les réglages.', '[1 à 2 sem.]'],
-      ['Mettre en service et suivre', 'Suivi des résultats et ajustements dans la durée.', '[en continu]']],
-    tiers: [['Un premier agent', 'Une tâche, un ou deux outils reliés', '[2 à 4 sem.]'], ['Plusieurs agents', 'Plusieurs tâches, circuit de validation', '[4 à 8 sem.]'], ['Agents connectés à un outil sur mesure', 'Avec un CRM ou un outil métier', '[8 sem. et +]']],
-    price: { variant: 'from', amount: '[montant à fixer par Lucas]', factors: ['Le nombre de tâches confiées', 'Les outils à relier', 'Le volume traité chaque mois', 'Le niveau de validation souhaité'] },
+    steps: [['Repérer les tâches à déléguer', 'On liste avec vous ce qui revient le plus et ce qui peut être préparé.'],
+      ['Définir le cadre', 'Ce que l’agent lit, ce qu’il prépare, ce que vous validez.'],
+      ['Installer et relier vos outils', 'Mise en place de l’agent et connexions à vos outils actuels.'],
+      ['Tester sur de vrais cas', 'Une période d’essai, avec vos retours, puis les réglages.'],
+      ['Mettre en service et suivre', 'Suivi des résultats et ajustements dans la durée.']],
+    tiers: [['Un premier agent', 'Une tâche, un ou deux outils reliés'], ['Plusieurs agents', 'Plusieurs tâches, circuit de validation'], ['Agents connectés à un outil sur mesure', 'Avec un CRM ou un outil métier']],
+    price: { variant: 'from', factors: ['Le nombre de tâches confiées', 'Les outils à relier', 'Le volume traité chaque mois', 'Le niveau de validation souhaité'] },
     know: [['L’IA remplace-t-elle mon équipe ?', 'Non. L’agent prépare le travail répétitif ; les décisions et les échanges importants restent humains.'],
       ['Mes données sont-elles en sécurité ?', 'Les fournisseurs d’IA et le lieu de traitement sont choisis au cadrage selon la sensibilité de vos données, et indiqués dans la proposition. On définit ensemble ce que l’agent peut lire et ce qu’il ne voit pas.'],
       ['Et si l’agent se trompe ?', 'C’est pour ça que vous validez : l’agent propose un brouillon, vous corrigez ou acceptez avant que quoi que ce soit parte.'],
       ['Faut-il changer d’outils ?', 'Non. L’agent se branche sur vos outils actuels quand c’est possible.'],
-      ['Combien de temps gagne-t-on ?', '[À mesurer sur votre cas : on fixe ensemble l’indicateur à suivre avant la mise en service.]'],
-      ['Que coûte un agent une fois en service ?', '[Coût mensuel (abonnements IA, hébergement, suivi) à confirmer par Lucas]. Il est annoncé avant le début du projet.']],
-    faq: [['Combien coûte un agent IA pour une PME ?', '[Réponse en 2 ou 3 phrases, avec le prix de départ validé par Lucas.] Le détail est dans le bloc « Prix indicatifs ».'],
-      ['Combien de temps pour mettre en place un premier agent ?', '[Délai validé par Lucas.] Le planning est fixé avec le devis.'],
+      ['Combien de temps gagne-t-on ?', 'Cela dépend de vos tâches. On fixe ensemble l’indicateur à suivre avant la mise en service, pour mesurer le gain sur votre cas.'],
+      ['Que coûte un agent une fois en service ?', 'Le coût mensuel (abonnements IA, hébergement, suivi) est précisé dans la proposition, avant le début du projet.']],
+    faq: [['Combien coûte un agent IA pour une PME ?', QUOTE],
+      ['Combien de temps pour mettre en place un premier agent ?', PLANNING],
       ['Quelles tâches peut-on confier à un agent ?', 'Les tâches répétitives et bien définies : trier, résumer, préparer un brouillon, remplir une fiche, relancer.'],
       ['Qui valide ce que fait l’agent ?', 'Vous, ou la personne que vous désignez. Rien ne part sans validation humaine.'],
       ['L’agent fonctionne-t-il avec mes outils actuels ?', 'Dans la plupart des cas, oui : messagerie, agenda, formulaire et CRM. On le vérifie au premier échange.'],

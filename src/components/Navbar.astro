@@ -5,8 +5,10 @@ import { SERVICES, SITE } from '../data/site';
 interface Props { home?: boolean }
 const { home = false } = Astro.props;
 const p = home ? '' : '/';
+// entrées qui ont leur propre page : on y mène directement (maillage interne) ; les autres restent des ancres de l'accueil
+const pages: Record<string, string> = { site: '/services/site-web', ia: '/services/agents-ia' };
 const menuServices = [
-  ...SERVICES.map(({ n, id, menu, menuDesc }) => ({ n, id, menu, menuDesc, href: `${p}#service-${id}` })),
+  ...SERVICES.map(({ n, id, menu, menuDesc }) => ({ n, id, menu, menuDesc, href: pages[id] ?? `${p}#service-${id}` })),
   { n: '05', id: 'suivi', menu: ACCOMPAGNEMENT.menu, menuDesc: ACCOMPAGNEMENT.tags?.join(' · '), href: '/services/accompagnement' },
 ];
 const icons: Record<string, string> = {
@@ -98,7 +100,7 @@ const icons: Record<string, string> = {
 .nav__item--mega.is-open .nav__link svg{transform:rotate(180deg)}
 .nav__cta{display:none;font-size:14px;padding:11px 22px}
 @media (min-width:1024px){.nav__cta{display:inline-flex}}
-.nav__burger{width:40px;height:40px;border-radius:50%;background:var(--ink);display:grid;place-content:center;gap:4px;flex:none}
+.nav__burger{width:44px;height:44px;border-radius:50%;background:var(--ink);display:grid;place-content:center;gap:4px;flex:none}
 .nav__burger span{display:block;width:14px;height:1.8px;border-radius:2px;background:#fff;transition:transform .35s var(--ease)}
 .nav.is-menu .nav__burger span:first-child{transform:translateY(2.9px) rotate(45deg)}
 .nav.is-menu .nav__burger span:last-child{transform:translateY(-2.9px) rotate(-45deg)}
@@ -147,8 +149,8 @@ const icons: Record<string, string> = {
 .mnav__svc em{font-style:normal;font-weight:500;font-size:13px;color:var(--soft);margin-right:14px}
 .mnav__svc>span:last-child{color:var(--mute);font-weight:500;font-size:17px}
 .mnav__body{display:flex;flex-direction:column;gap:32px}
-.mnav__links{display:flex;flex-direction:column;gap:14px}
-.mnav__links a{font-weight:600;font-size:30px;line-height:36px;letter-spacing:-.8px}
+.mnav__links{display:flex;flex-direction:column;gap:6px}
+.mnav__links a{padding-block:4px;font-weight:600;font-size:30px;line-height:36px;letter-spacing:-.8px}
 .mnav__foot{display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:32px}
 .mnav__mail{font-size:14px;color:var(--mute)}
 .nav.is-menu .mnav__body>*,.nav.is-menu .mnav__foot{animation:mnavIn .5s var(--ease-out) both}

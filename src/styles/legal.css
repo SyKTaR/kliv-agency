@@ -27,7 +27,7 @@
 .lg-toc__t{font-weight:500;font-size:13px;color:var(--mute);margin-bottom:12px}
 .lg-toc ol{display:flex;flex-direction:column;gap:12px}
 .lg-toc a{display:flex;gap:10px;align-items:baseline;font-weight:500;font-size:15px;line-height:18px}
-.lg-toc__n{font-size:13px;color:var(--soft);min-width:15px}
+.lg-toc__n{font-size:13px;color:var(--mute);min-width:15px}
 .lg-text{display:flex;flex-direction:column;gap:40px;min-width:0}
 @media (min-width:768px){.lg-body{padding:72px var(--gutter) 0}}
 @media (min-width:1024px){
@@ -46,7 +46,7 @@
 
 /* blocs */
 .lg-block{display:flex;flex-direction:column;gap:14px;font-size:16px;line-height:26px;color:var(--body)}
-.lg-block__n{font-weight:500;font-size:13px;line-height:17px;color:var(--soft)}
+.lg-block__n{font-weight:500;font-size:13px;line-height:17px;color:var(--mute)}
 .lg-block h2{font-weight:600;font-size:22px;line-height:28px;letter-spacing:-.2px;color:var(--ink)}
 .lg-block .link{align-self:flex-start;white-space:normal}
 @media (min-width:768px){

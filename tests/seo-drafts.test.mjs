@@ -18,9 +18,9 @@ let outUrl;
 let sitemap;
 const publishedPaths = [
   '/services/site-web', '/services/refonte-site-web', '/services/identite-marque',
-  '/services/outil-metier', '/services/crm-dashboard',
+  '/services/outil-metier', '/services/crm-dashboard', '/services/agents-ia',
 ];
-const draftPaths = ['/services/agents-ia', '/realisations', '/realisations/exemple'];
+const draftPaths = ['/realisations', '/realisations/exemple'];
 before(async () => {
   outDir = await mkdtemp(join(tmpdir(), 'kliv-seo-'));
   outUrl = pathToFileURL(outDir + sep);
@@ -75,7 +75,7 @@ test('Les 16 adresses de main et leurs alias aboutissent directement à une page
 test('Le sitemap date les reprises et llms.txt réutilise les métadonnées des seules pages indexables', async () => {
   const newPaths = ['/a-propos', '/services/accompagnement', '/journal', ...guides.map(({ slug }) => `/journal/${slug}`)];
   const locations = new Map(Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>(?:<lastmod>(.*?)<\/lastmod>)?/g), ([, url, date]) => [url, date]));
-  assert.equal(locations.size, 18);
+  assert.equal(locations.size, 19);
   for (const path of publishedPaths) {
     assert.match(locations.get(SITE.url + path), /^2026-12-17T/, path);
   }

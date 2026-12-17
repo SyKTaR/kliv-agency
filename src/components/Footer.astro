@@ -2,9 +2,12 @@
 import KlivMark from './KlivMark.astro';
 import { SITE } from '../data/site';
 import { SERVICE_LINKS } from '../data/services-seo';
+import { LIST } from '../data/cases';
 interface Props { home?: boolean }
 const { home = false } = Astro.props;
 const p = home ? '' : '/';
+/* Réalisations : lien affiché seulement quand un vrai cas validé par le client est publié */
+const hasCases = LIST.some(({ c }) => !c.draft);
 ---
 <footer class="foot">
   <div class="wrap">
@@ -16,7 +19,7 @@ const p = home ? '' : '/';
       <div class="foot__cols">
         <div>
           <p class="foot__h">Navigation</p>
-          <a href={`${p}#services`}>Services</a><a href={`${p}#methode`}>Méthode</a><a href="/a-propos">À propos</a><a href="/realisations">Réalisations</a><a href="/journal">Articles</a><a href={`${p}#faq`}>FAQ</a>
+          <a href={`${p}#services`}>Services</a><a href={`${p}#methode`}>Méthode</a><a href="/a-propos">À propos</a>{hasCases && <a href="/realisations">Réalisations</a>}<a href="/journal">Articles</a><a href={`${p}#faq`}>FAQ</a>
         </div>
         <div>
           <p class="foot__h">Prestations</p>
@@ -53,10 +56,9 @@ const p = home ? '' : '/';
 .foot__cols{display:grid;grid-template-columns:1fr 1fr;gap:24px 16px}
 @media (min-width:640px){.foot__cols{grid-template-columns:repeat(3,auto);gap:28px 48px}}
 @media (min-width:1200px){.foot__cols{display:flex;gap:44px}}
-.foot__cols div{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
-.foot__h{font-weight:500;font-size:12px;letter-spacing:.6px;color:var(--soft)}
-@media (min-width:1024px){.foot__h{color:var(--mute)}}
-.foot__cols a{font-size:14px;font-weight:400;transition:color .2s}
+.foot__cols div{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.foot__h{font-weight:500;font-size:12px;letter-spacing:.6px;color:var(--mute)}
+.foot__cols a{font-size:14px;font-weight:400;padding-block:2px;transition:color .2s}
 @media (min-width:1024px){.foot__cols a{font-weight:500}}
 .foot__cols a:hover{color:var(--blue)}
 .foot__bottom{margin-top:28px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--mute)}

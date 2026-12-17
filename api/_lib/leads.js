@@ -26,6 +26,7 @@ export const MESSAGES = {
   taken: 'Ce créneau n’est plus disponible. Choisissez-en un autre.',
   failure: 'Envoi impossible pour le moment',
   slotsFailure: 'Créneaux indisponibles pour le moment',
+  tooMany: 'Trop de demandes. Réessayez dans quelques minutes',
 };
 
 // Valeurs des boutons « Votre projet » → options du select Notion « Type de projet ».
@@ -336,14 +337,60 @@ export async function deliverBooking(options) {
   }
 }
 
+/* ---------- limite anti-abus ---------- */
+
+// Limites par adresse IP, gardées en mémoire par instance de fonction : un garde-fou
+// contre les scripts qui enchaînent les envois. Une limite globale stricte se règle
+// en plus dans le pare-feu Vercel (voir api/README.md).
+export const LIMITS = {
+  contact: { max: 5, windowMs: 10 * 60000 },
+  booking: { max: 3, windowMs: 60 * 60000 },
+  slots: { max: 60, windowMs: 60000 },
+};
+const MAX_TRACKED = 5000;
+
+export function createRateLimiter({ max, windowMs }) {
+  const hits = new Map();
+  return function allow(key, now = Date.now()) {
+    const recent = (hits.get(key) || []).filter(t => now - t < windowMs);
+    if (recent.length >= max) {
+      hits.set(key, recent);
+      return { ok: false, retryAfter: Math.ceil((windowMs - (now - recent[0])) / 1000) };
+    }
+    recent.push(now);
+    hits.delete(key);
+    hits.set(key, recent);
+    // Oublie les adresses les plus anciennes pour borner la mémoire.
+    while (hits.size > MAX_TRACKED) hits.delete(hits.keys().next().value);
+    return { ok: true };
+  };
+}
+
+export function clientIp(req) {
+  const forwarded = req?.headers?.['x-forwarded-for'];
+  const first = String(Array.isArray(forwarded) ? forwarded[0] : forwarded || '').split(',')[0].trim();
+  return first || req?.headers?.['x-real-ip'] || req?.socket?.remoteAddress || 'inconnue';
+}
+
 // Adapte une fonction deliver* à la signature (req, res) de Vercel.
-export function toHandler(deliver) {
+// limit : limite par IP ; cache : en-tête Cache-Control des réponses 200 (no-store par défaut).
+export function toHandler(deliver, { limit, cache } = {}) {
+  const allow = limit ? createRateLimiter(limit) : null;
   return async function handler(req, res) {
+    if (allow) {
+      const verdict = allow(clientIp(req));
+      if (!verdict.ok) {
+        res.setHeader('Cache-Control', 'no-store');
+        res.setHeader('Retry-After', String(verdict.retryAfter));
+        res.status(429).json({ error: MESSAGES.tooMany });
+        return;
+      }
+    }
     let body = null;
     // Vercel lève une erreur à la lecture de req.body si le JSON est illisible.
     try { body = req.body; } catch { /* body reste null → 400 */ }
     const { status, json } = await deliver({ method: req.method, body, query: req.query, env: process.env });
-    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('Cache-Control', status === 200 && cache ? cache : 'no-store');
     res.status(status).json(json);
   };
 }

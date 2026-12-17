@@ -11,6 +11,7 @@
 .ck-banner__btns{display:flex;gap:8px;align-self:stretch}
 .ck-banner__btns .btn{flex:1;padding:12px 16px}
 .ck-banner__links{display:flex;gap:16px;justify-content:center;align-self:stretch;font-weight:500;font-size:14px}
+.ck-banner__links :is(button,a){min-height:24px;display:inline-flex;align-items:center}
 .ck-banner__links button{color:var(--blue);font-weight:500}
 .ck-banner__links a{color:var(--mute)}
 @media (min-width:768px){

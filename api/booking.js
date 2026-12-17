@@ -1,3 +1,3 @@
-import { deliverBooking, toHandler } from './_lib/leads.js';
+import { LIMITS, deliverBooking, toHandler } from './_lib/leads.js';
 
-export default toHandler(deliverBooking);
+export default toHandler(deliverBooking, { limit: LIMITS.booking });

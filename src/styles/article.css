@@ -130,6 +130,17 @@
 .b-table th{color:var(--ink);font-weight:600}
 .b-table thead{background:var(--grey)}
 .b-table tbody tr:last-child>*{border-bottom:0}
+/* mobile : chaque ligne devient une carte, chaque cellule reprend le titre de sa colonne */
+@media (max-width:639px){
+  .b-table{overflow:visible}
+  .b-table table,.b-table tbody,.b-table tr,.b-table :is(th,td){display:block;min-width:0}
+  .b-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .b-table tbody tr{border-bottom:1px solid var(--line);padding:.5rem 0}
+  .b-table tbody tr:last-child{border-bottom:0}
+  .b-table :is(th,td){border-bottom:0;padding:.5rem 1rem}
+  .b-table tbody th{font-size:1.0625rem}
+  .b-table td::before{content:attr(data-label);display:block;font-size:.8125rem;font-weight:600;color:var(--mute)}
+}
 .b-faq details{border-bottom:1px solid var(--line)}
 .b-faq summary{padding:1rem 0;font-weight:600;cursor:pointer}
 .b-faq .b-p{padding-bottom:1rem}

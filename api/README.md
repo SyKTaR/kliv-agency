@@ -32,6 +32,12 @@ Les erreurs répondent `{ error: "message en français" }`.
 - Si Notion ne répond pas, la route renvoie une erreur, jamais de créneaux inventés.
 - Deux réservations envoyées exactement en même temps pourraient passer toutes les deux.
 
+## Limite anti-abus
+
+- Par adresse IP et par instance de fonction (`LIMITS` dans `_lib/leads.js`) : 5 messages / 10 min, 3 réservations / heure, 60 lectures de créneaux / min. Au-delà : 429.
+- `/api/booking/slots` est mis en cache 60 s par le CDN Vercel ; la réservation revérifie toujours le créneau dans Notion.
+- Pour une limite globale stricte, ajouter une règle « Rate limit » sur `/api/*` dans le pare-feu Vercel (tableau de bord du projet).
+
 ## Variables d’environnement
 
 | Variable | Requise | Rôle |

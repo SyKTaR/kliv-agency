@@ -9,7 +9,7 @@ export function getStaticPaths() {
 }
 const { a } = Astro.props as { a: Article };
 const ld = {
-  '@type': 'BlogPosting', headline: a.title, description: a.description,
+  '@type': 'BlogPosting', headline: a.title, description: a.description, image: `${SITE.url}/og-kliv.jpg`,
   datePublished: a.datePublished, dateModified: a.dateModified, inLanguage: 'fr-FR', articleSection: a.cat,
   author: { '@id': ENTITY_IDS.lucas },
   publisher: { '@id': ENTITY_IDS.organisation },

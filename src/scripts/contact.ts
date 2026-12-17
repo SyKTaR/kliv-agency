@@ -114,7 +114,7 @@ export function initContact() {
   const form = box.querySelector<HTMLFormElement>('[data-contact-form]')!;
   const err = form.querySelector<HTMLElement>('[data-form-err]')!;
   const sel = form.querySelector<HTMLSelectElement>('select')!;
-  sel.classList.toggle('is-set', false); sel.addEventListener('change', () => sel.classList.add('is-set'));
+  sel.classList.toggle('is-set', false); sel.addEventListener('change', () => sel.classList.toggle('is-set', sel.value !== ''));
   box.addEventListener('input', (e) => {
     const f = e.target as HTMLElement;
     f.closest('.field')?.classList.remove('is-invalid'); f.removeAttribute('aria-invalid');
@@ -127,7 +127,8 @@ export function initContact() {
     const r = await api(form.action, { ...Object.fromEntries(new FormData(form)), ...provenance() });
     busy(btn, false);
     if (!r.ok) {
-      showError(err, r.status === 400 ? `${r.data?.error ?? 'Données invalides'}.` : 'Votre message n’a pas pu être envoyé. Réessayez dans un instant.');
+      btn.focus();
+      showError(err, r.status === 400 || r.status === 429 ? `${r.data?.error ?? 'Données invalides'}.` : 'Votre message n’a pas pu être envoyé. Réessayez dans un instant.');
       return;
     }
     trackLead('formulaire');
@@ -172,7 +173,7 @@ export function initContact() {
     selDay = d; selSlot = null; slotErr.hidden = true; updateRecap();
     const mine = ++request;
     if (d.getMonth() !== view.getMonth()) { view = new Date(d.getFullYear(), d.getMonth(), 1); renderCal(); }
-    grid.querySelectorAll<HTMLElement>('.day').forEach((b) => { const on = b.dataset.day === iso(d); b.classList.toggle('is-sel', on); b.setAttribute('aria-pressed', String(on)); });
+    grid.querySelectorAll<HTMLElement>('button.day').forEach((b) => { const on = b.dataset.day === iso(d); b.classList.toggle('is-sel', on); b.setAttribute('aria-pressed', String(on)); });
     dayEl.textContent = `${cap(DAYS[d.getDay()])} ${d.getDate()} ${MONTHS[d.getMonth()]}`;
     slotsEl.removeAttribute('role'); // « listbox » seulement quand il contient des créneaux
     slotsEl.innerHTML = '<p class="slots__empty">Chargement des créneaux…</p>';
@@ -229,7 +230,8 @@ export function initContact() {
       return;
     }
     if (!r.ok) {
-      showError(bookingErr, r.status === 400 ? `${r.data?.error ?? 'Données invalides'}.` : 'La réservation n’a pas abouti. Réessayez dans un instant.');
+      btn.focus();
+      showError(bookingErr, r.status === 400 || r.status === 429 ? `${r.data?.error ?? 'Données invalides'}.` : 'La réservation n’a pas abouti. Réessayez dans un instant.');
       return;
     }
     trackLead('rendez-vous');

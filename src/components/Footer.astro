@@ -2,7 +2,6 @@
 import KlivMark from './KlivMark.astro';
 import { SITE } from '../data/site';
 import { SERVICE_LINKS } from '../data/services-seo';
-import { LOCAL_PAGES } from '../data/locales';
 interface Props { home?: boolean }
 const { home = false } = Astro.props;
 const p = home ? '' : '/';
@@ -22,10 +21,6 @@ const p = home ? '' : '/';
         <div>
           <p class="foot__h">Prestations</p>
           {SERVICE_LINKS.map((link) => <a href={link.href}>{link.title}</a>)}
-        </div>
-        <div>
-          <p class="foot__h">Agence web</p>
-          {LOCAL_PAGES.map((page) => <a href={`/${page.slug}`}>{page.place}</a>)}
         </div>
         <div>
           <p class="foot__h">Contact</p>

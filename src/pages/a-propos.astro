@@ -60,9 +60,11 @@ const ld = [
         <dl class="about-facts">
           {who.facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
         </dl>
-        <div class="about-links">
-          {who.links.map(({ href, label }) => <a class="link s-link-ink" href={href}>{label}</a>)}
-        </div>
+        {who.links?.length > 0 && (
+          <div class="about-links">
+            {who.links.map(({ href, label }) => <a class="link s-link-ink" href={href}>{label}</a>)}
+          </div>
+        )}
       </div>
     </div>
   </section>

@@ -7,7 +7,6 @@ import test, { after, before } from 'node:test';
 import { build } from 'astro';
 import { parse } from 'parse5';
 import { CASES, LIST } from '../src/data/cases.ts';
-import { LOCAL_PAGES } from '../src/data/locales.ts';
 import { SERVICE_PAGES } from '../src/data/services-seo.ts';
 import { SITE } from '../src/data/site.ts';
 import { checkLegacyUrls, readMainRoutes } from '../tools/check-legacy-urls.mjs';
@@ -20,9 +19,8 @@ let sitemap;
 const publishedPaths = [
   '/services/site-web', '/services/refonte-site-web', '/services/identite-marque',
   '/services/outil-metier', '/services/crm-dashboard',
-  '/agence-web-roissy-en-brie', '/agence-web-seine-et-marne',
 ];
-const draftPaths = ['/services/agents-ia', '/agence-web-pontault-combault', '/realisations', '/realisations/exemple'];
+const draftPaths = ['/services/agents-ia', '/realisations', '/realisations/exemple'];
 before(async () => {
   outDir = await mkdtemp(join(tmpdir(), 'kliv-seo-'));
   outUrl = pathToFileURL(outDir + sep);
@@ -37,7 +35,6 @@ test('Les pages SEO en préparation portent noindex et restent hors sitemap', as
   const locations = new Set(Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>/g), ([, url]) => url));
   const pages = new Map([
     ...SERVICE_PAGES.map(({ slug, draft }) => [`/services/${slug}`, draft]),
-    ...LOCAL_PAGES.map(({ slug, draft }) => [`/${slug}`, draft]),
     ...CASES.map(({ slug, draft }) => [`/realisations/${slug}`, draft]),
     ['/realisations', LIST.some(({ c }) => c.draft)],
     ...publishedPaths.map((path) => [path, false]),
@@ -78,7 +75,7 @@ test('Les 16 adresses de main et leurs alias aboutissent directement à une page
 test('Le sitemap date les reprises et llms.txt réutilise les métadonnées des seules pages indexables', async () => {
   const newPaths = ['/a-propos', '/services/accompagnement', '/journal', ...guides.map(({ slug }) => `/journal/${slug}`)];
   const locations = new Map(Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>(?:<lastmod>(.*?)<\/lastmod>)?/g), ([, url, date]) => [url, date]));
-  assert.equal(locations.size, 20);
+  assert.equal(locations.size, 18);
   for (const path of publishedPaths) {
     assert.match(locations.get(SITE.url + path), /^2026-12-17T/, path);
   }

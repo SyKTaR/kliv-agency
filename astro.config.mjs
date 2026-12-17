@@ -7,7 +7,6 @@ import booking from './api/booking.js';
 import slots from './api/booking/slots.js';
 import articleDates from './src/data/article-dates.json' with { type: 'json' };
 import { SERVICE_PAGES } from './src/data/services-seo.ts';
-import { LOCAL_PAGES } from './src/data/locales.ts';
 import { CASES, LIST } from './src/data/cases.ts';
 import about from './src/data/about.json' with { type: 'json' };
 import { SITE } from './src/data/site.ts';
@@ -16,7 +15,6 @@ import { llms } from './tools/llms.mjs';
 const excludedPaths = new Set([
   '/404', '/404.html',
   ...SERVICE_PAGES.filter((page) => page.draft).map(({ slug }) => `/services/${slug}`),
-  ...LOCAL_PAGES.filter((page) => page.draft).map(({ slug }) => `/${slug}`),
   ...CASES.filter((page) => page.draft).map(({ slug }) => `/realisations/${slug}`),
   ...(LIST.some(({ c }) => c.draft) ? ['/realisations'] : []),
 ]);
@@ -32,7 +30,6 @@ const lastModified = new Map([
   ['/cookies', '2026-12-14'],
   ['/a-propos', about.dateModified],
   ...SERVICE_PAGES.filter((page) => page.dateModified).map(({ slug, dateModified }) => [`/services/${slug}`, dateModified]),
-  ...LOCAL_PAGES.filter((page) => page.dateModified).map(({ slug, dateModified }) => [`/${slug}`, dateModified]),
   ...Object.entries(articleDates).map(([slug, dates]) => [`/journal/${slug}`, dates.dateModified]),
 ]);
 

@@ -44,13 +44,28 @@
       "statusCode": 301
     },
     {
+      "source": "/agence-web-roissy-en-brie",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/agence-web-seine-et-marne",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/agence-web-pontault-combault",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
       "source": "/pages/agence-web-roissy-en-brie.html",
-      "destination": "/agence-web-roissy-en-brie",
+      "destination": "/",
       "statusCode": 301
     },
     {
       "source": "/pages/agence-web-seine-et-marne.html",
-      "destination": "/agence-web-seine-et-marne",
+      "destination": "/",
       "statusCode": 301
     },
     {

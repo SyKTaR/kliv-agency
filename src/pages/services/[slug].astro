@@ -22,7 +22,7 @@ export function getStaticPaths() {
 const { s } = Astro.props as { s: ServicePage };
 const url = `${SITE.url}/services/${s.slug}`;
 const [before, after] = [s.h1.slice(0, s.h1.lastIndexOf(s.blue)), s.h1.slice(s.h1.lastIndexOf(s.blue) + s.blue.length)];
-const ld = [
+const ld: Record<string, unknown>[] = [
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${SITE.url}/` },
     { '@type': 'ListItem', position: 2, name: 'Services', item: `${SITE.url}/#services` },
@@ -31,10 +31,15 @@ const ld = [
     provider: { '@id': ENTITY_IDS.organisation },
     areaServed: [{ '@type': 'AdministrativeArea', name: 'Seine-et-Marne' }, { '@type': 'AdministrativeArea', name: 'Île-de-France' }] },
 ];
-const price = s.price && (s.price.variant === 'from' ? `À partir de ${s.price.amount} € HT` : `Entre ${s.price.amount} € HT`);
+if (s.dateModified && s.updated) {
+  ld.push({ '@context': 'https://schema.org', '@type': 'WebPage', url, dateModified: s.dateModified });
+}
+const price = s.price?.amount && (s.price.variant === 'from' ? `À partir de ${s.price.amount} € HT` : `Entre ${s.price.amount} € HT`);
+const hasTierDuration = s.tiers?.some(([, , duration]) => Boolean(duration));
+const priceTitle = price ? 'Délais et prix indicatifs' : hasTierDuration ? 'Délais et devis' : 'Chaque projet est chiffré sur mesure';
 ---
 <Base title={s.metaTitle} fullTitle={s.fullTitle} description={s.metaDesc} jsonLd={ld} noindex={s.draft}>
-  <PageHero draft={s.draft}>
+  <PageHero draft={s.draft} showAside={Boolean(s.preview || s.draft)}>
     <Crumbs items={[{ label: 'Accueil', href: '/' }, { label: 'Services', href: '/#services' }, { label: s.crumb }]} />
     <h1 class="s-h1">{before}<em>{s.blue}</em>{after}</h1>
     <p class="s-chapo">{s.chapo}</p>
@@ -44,10 +49,10 @@ const price = s.price && (s.price.variant === 'from' ? `À partir de ${s.price.a
            data-contact-mode={href === '/#contact' ? 'msg' : undefined}>{label}</a>
       )) : <>
         <a class="btn btn--lg" href="/#contact" data-contact-mode="msg">Parler de mon projet</a>
-        {s.price && <a class="btn btn--ghost btn--lg" href="#prix">Voir les prix</a>}
+        {s.price && <a class="btn btn--ghost btn--lg" href="#prix">{price ? 'Voir les prix' : 'Sur devis'}</a>}
       </>}
     </div>
-    {s.tags?.length && <ul class="s-tags">{s.tags.map((t) => <li class="pill"><span class="dot dot--blue"></span>{t}</li>)}</ul>}
+    {s.tags && s.tags.length > 0 && <ul class="s-tags">{s.tags.map((t) => <li class="pill"><span class="dot dot--blue"></span>{t}</li>)}</ul>}
     {s.updated && <p class="s-upd">Mis à jour le {s.updated}</p>}
     <div slot="aside">
       {s.preview ? <div class="s-card s-cycle" aria-hidden="true">
@@ -64,7 +69,7 @@ const price = s.price && (s.price.variant === 'from' ? `À partir de ${s.price.a
     </div>
   </PageHero>
 
-  {s.reperes?.length && <div class="s-reperes"><Reperes items={s.reperes.map(([l, v, t]) => [v, l, t] as const)} /></div>}
+  {s.reperes && s.reperes.length > 0 && <div class="s-reperes"><Reperes items={s.reperes.map(([l, v, t]) => [v, l, t] as const)} /></div>}
 
   <!-- Le problème -->
   {(s.problem) && <section class="s-sec" aria-labelledby="pb-t">
@@ -112,7 +117,7 @@ const price = s.price && (s.price.variant === 'from' ? `À partir de ${s.price.a
   </section>}
 
   <!-- Les étapes -->
-  {(s.steps?.length) && <section class="s-sec s-sec--grey" aria-labelledby="et-t">
+  {s.steps && s.steps.length > 0 && <section class="s-sec s-sec--grey" aria-labelledby="et-t">
     <div class="wrap">
       <SecHead id="et-t" title={s.stepsHeading?.title[0] ?? 'Les étapes, de l’échange à la mise en ligne'}
                accent={s.stepsHeading?.title[1]} eyebrow={s.stepsHeading?.label}
@@ -128,27 +133,28 @@ const price = s.price && (s.price.variant === 'from' ? `À partir de ${s.price.a
   {s.examples && <ServiceFeatures id="interventions" group={s.examples} />}
 
   <!-- Délais et prix -->
-  {(s.price || s.tiers?.length) && <section class="s-sec" id="prix" aria-labelledby="px-t">
+  {(s.price || Boolean(s.tiers?.length)) && <section class="s-sec" id="prix" aria-labelledby="px-t">
     <div class="wrap">
-      <SecHead id="px-t" title="Délais et prix indicatifs" intro="Chaque projet est chiffré sur mesure. Ces repères donnent un ordre d’idée avant le premier échange." />
+      <SecHead id="px-t" title={s.price ? priceTitle : 'Délais indicatifs'}
+               intro={price ? 'Chaque projet est chiffré sur mesure. Ces repères donnent un ordre d’idée avant le premier échange.' : undefined} />
       <div class="s-split" style="gap:24px 32px">
-        {s.tiers?.length && <div class="s-tiers">
-          {s.tiers.map(([t, x, d]) => <div class="s-tier" data-reveal><span><strong>{t}</strong><span>{x}</span></span><span class="s-tier__d">{d}</span></div>)}
-          <p class="s-note">Durées indicatives : elles se précisent après le premier échange.</p>
+        {s.tiers && s.tiers.length > 0 && <div class="s-tiers">
+          {s.tiers.map(([t, x, d]) => <div class="s-tier" data-reveal><span><strong>{t}</strong><span>{x}</span></span>{d && <span class="s-tier__d">{d}</span>}</div>)}
+          {hasTierDuration && <p class="s-note">Durées indicatives : elles se précisent après le premier échange.</p>}
         </div>}
         {s.price && <div class="s-price" data-reveal>
-          <p class="s-price__k">Prix indicatifs</p>
-          <p class="s-price__amount">{price}</p>
+          {price && <p class="s-price__k">Prix indicatifs</p>}
+          <p class="s-price__amount">{price || 'Sur devis'}</p>
           <p class="s-price__h">Ce qui fait varier le prix</p>
           <ul>{s.price.factors.map((f) => <li>{f}</li>)}</ul>
-          <small>Prix indicatifs, devis précis après un premier échange.</small>
+          {price && <small>Prix indicatifs, devis précis après un premier échange.</small>}
         </div>}
       </div>
     </div>
   </section>}
 
   <!-- Bon à savoir -->
-  {(s.know?.length) && <section class="s-sec s-sec--grey" aria-labelledby="bs-t">
+  {s.know && s.know.length > 0 && <section class="s-sec s-sec--grey" aria-labelledby="bs-t">
     <div class="wrap">
       <SecHead id="bs-t" title="Bon à savoir avant de se lancer" intro="Les réponses détaillées aux questions qu’on nous pose avant chaque projet." />
       <div class="s-know">
@@ -161,11 +167,11 @@ const price = s.price && (s.price.variant === 'from' ? `À partir de ${s.price.a
     <div class="wrap">
       <SecHead id="gain" title={s.gain.title} />
       <blockquote class="s-quote-light"><p>{s.gain.text}</p></blockquote>
-      <ul class="s-tags s-cycle-tags">{s.gain.tags.map((tag) => <li class="pill">{tag}</li>)}</ul>
+      {s.gain.tags.length > 0 && <ul class="s-tags s-cycle-tags">{s.gain.tags.map((tag) => <li class="pill">{tag}</li>)}</ul>}
     </div>
   </section>}
 
-  {s.faq?.length && <Faq items={s.faq} title={s.faqHead?.title.join(' ') ?? 'Questions fréquentes'}
+  {s.faq && s.faq.length > 0 && <Faq items={s.faq} title={s.faqHead?.title.join(' ') ?? 'Questions fréquentes'}
     eyebrow={s.faqHead?.label} intro={s.faqHead?.intro ?? undefined}
     contactHref={s.faqHead?.link.href ?? '/#contact'} contactLabel={s.faqHead?.link.label} />}
 

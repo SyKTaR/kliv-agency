@@ -15,6 +15,7 @@ interface Props {
   home?: boolean;
   noindex?: boolean;
   noBanner?: boolean;
+  addressRegion?: string;
 }
 const { title, description = SITE.description, ogType = 'website', jsonLd = [], home = false, noindex = false, noBanner = false } = Astro.props;
 const fullTitle = Astro.props.fullTitle ?? (title ? `${title} | ${SITE.name}` : `${SITE.name} · Studio design, web et IA en Seine-et-Marne`);
@@ -24,7 +25,7 @@ const org = {
   '@type': 'ProfessionalService', '@id': ENTITY_IDS.organisation, name: SITE.name, url: SITE.url,
   logo: new URL('/favicon.svg', SITE.url).href, email: SITE.email, telephone: SITE.phoneE164,
   description: SITE.description, areaServed: [{ '@type': 'AdministrativeArea', name: 'Seine-et-Marne' }, { '@type': 'AdministrativeArea', name: 'Île-de-France' }, { '@type': 'Country', name: 'France' }],
-  address: { '@type': 'PostalAddress', addressLocality: 'Roissy-en-Brie', postalCode: '77680', addressRegion: 'Seine-et-Marne', addressCountry: 'FR' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Roissy-en-Brie', postalCode: '77680', addressRegion: Astro.props.addressRegion ?? 'Seine-et-Marne', addressCountry: 'FR' },
   sameAs: ['https://www.linkedin.com/company/kliv-agency/', SITE.linkedin, SITE.instagram],
   knowsAbout: ['Design UX/UI', 'Création de sites web', 'Référencement naturel (SEO)', 'GEO', 'Automatisations', 'Agents IA'],
   founder: { '@id': ENTITY_IDS.lucas },

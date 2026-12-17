@@ -11,9 +11,9 @@ import Ph from '../components/seo/Ph.astro';
 import ContactBand from '../components/seo/ContactBand.astro';
 import ServiceLinks from '../components/seo/ServiceLinks.astro';
 import CaseCard from '../components/seo/CaseCard.astro';
-import { LOCAL_PAGES, ADDRESS, HOURS, GOOGLE_PROFILE, type LocalPage } from '../data/locales';
+import { LOCAL_PAGES, type LocalPage } from '../data/locales';
 import { LIST } from '../data/cases';
-import { SITE } from '../data/site';
+import { ENTITY_IDS, SITE } from '../data/site';
 import '../styles/seo.css';
 
 export function getStaticPaths() {
@@ -21,17 +21,20 @@ export function getStaticPaths() {
 }
 const { l } = Astro.props as { l: LocalPage };
 const url = `${SITE.url}/${l.slug}`;
-const projects = LIST.slice(0, 3);
-const ld = [
+const projects = l.projectsIntro ? LIST.slice(0, 3) : [];
+const ld: Record<string, unknown>[] = [
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${SITE.url}/` },
     { '@type': 'ListItem', position: 2, name: l.metaTitle, item: url }] },
 ];
+if (l.dateModified) {
+  ld.push({ '@context': 'https://schema.org', '@type': 'WebPage', url, dateModified: l.dateModified, about: { '@id': ENTITY_IDS.organisation } });
+}
 ---
-<Base title={l.metaTitle} description={l.metaDesc} jsonLd={ld} noindex={l.draft}>
+<Base title={l.metaTitle} description={l.metaDesc} jsonLd={ld} noindex={l.draft} addressRegion="Île-de-France">
   <PageHero draft={l.draft}>
     <Crumbs items={[{ label: 'Accueil', href: '/' }, { label: 'Agence web' }, { label: l.crumb }]} />
-    <h1 class="s-h1">{l.h1[0]}<br /><em>{l.h1[1]}</em></h1>
+    <h1 class="s-h1">{l.h1[0]}{' '}<br /><em>{l.h1[1]}</em></h1>
     <p class="s-chapo">{l.chapo}</p>
     <div class="s-btns">
       <a class="btn btn--lg" href="/#contact" data-contact-mode="rdv">Prendre rendez-vous</a>
@@ -39,7 +42,7 @@ const ld = [
     </div>
     <p class="s-upd">Mis à jour le {l.updated}</p>
     <div slot="aside" class="s-card s-studio">
-      <Ph label="Photo du studio ou de Lucas · optionnelle" />
+      {l.draft && <Ph label="Photo du studio ou de Lucas · optionnelle" />}
       <div class="s-studio__in">
         <p class="s-studio__t"><span class="s-dot"></span>{l.heroCard.title}</p>
         <dl class="s-info">{l.heroCard.rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
@@ -47,72 +50,71 @@ const ld = [
     </div>
   </PageHero>
 
-  <div class="s-reperes"><Reperes items={l.reperes.map(([a, v, t]) => [v, a, t] as const)} /></div>
+  {l.reperes && l.reperes.length > 0 && <div class="s-reperes"><Reperes items={l.reperes.map(([a, v, t]) => [v, a, t] as const)} /></div>}
 
   <!-- Pourquoi un studio local -->
-  <section class="s-sec" aria-labelledby="lo-t">
+  {(Boolean(l.reasons?.length) || l.quote) && <section class="s-sec" aria-labelledby="lo-t">
     <div class="wrap">
       <SecHead id="lo-t" title="Un studio voisin, pas une agence de plus" intro="On travaille avec les entreprises d’ici, en face à face quand c’est utile." />
-      <ul class="s-grid s-grid--3">
+      {l.reasons && l.reasons.length > 0 && <ul class:list={['s-grid', l.reasons.length === 2 ? 's-grid--2' : 's-grid--3']}>
         {l.reasons.map(([ic, t, d]) => <li class="s-feat s-feat--grey" data-reveal><span class="s-pastille s-pastille--white"><Icon name={ic} /></span><span class="s-feat__txt"><h3 class="s-h3">{t}</h3><p>{d}</p></span></li>)}
-      </ul>
-      <blockquote class="s-quote-light" data-reveal><p>« {l.quote} »</p><cite>Lucas Dos Santos, fondateur de Kliv Agency</cite></blockquote>
+      </ul>}
+      {l.quote && <blockquote class="s-quote-light" data-reveal><p>« {l.quote} »</p><cite>Lucas Dos Santos, fondateur de Kliv Agency</cite></blockquote>}
     </div>
-  </section>
+  </section>}
 
   <!-- Ce qu’on fait ici : maillage vers les 6 pages services -->
   <section class="s-sec s-sec--grey" aria-labelledby="sv-t">
     <div class="wrap">
-      <SecHead id="sv-t" title="Ce qu’on fait pour les entreprises du secteur" intro="Six services, chacun avec sa page détaillée : délais, étapes et prix indicatifs." />
+      <SecHead id="sv-t" title="Ce qu’on fait pour les entreprises du secteur"
+               intro={l.draft ? 'Six services, chacun avec sa page détaillée : délais, étapes et prix indicatifs.' : undefined} />
       <ServiceLinks />
     </div>
   </section>
 
   <!-- Projets près de chez vous -->
-  <section class="s-sec" aria-labelledby="pj-t">
+  {projects.length > 0 && <section class="s-sec" aria-labelledby="pj-t">
     <div class="wrap">
       <SecHead id="pj-t" title="Des projets près de chez vous" intro={l.projectsIntro} />
-      {projects.length ? (
-        <ul class="s-scroll s-scroll--w300 s-scroll--gap24">{projects.map(({ c, cat }) => <li data-reveal><CaseCard c={c} cat={cat} /></li>)}</ul>
-      ) : (
-        <div class="s-empty"><strong>Projets locaux à venir</strong><p>Les premiers projets du secteur arrivent. En attendant, voici toutes nos réalisations.</p><a class="btn btn--ghost" href="/realisations">Voir les réalisations</a></div>
-      )}
+      <ul class="s-scroll s-scroll--w300 s-scroll--gap24">{projects.map(({ c, cat }) => <li data-reveal><CaseCard c={c} cat={cat} /></li>)}</ul>
       <p style="margin-top:32px"><a class="link" href="/realisations">Toutes les réalisations <span class="arr">→</span></a></p>
     </div>
-  </section>
+  </section>}
 
   <!-- Zone desservie -->
-  <section class="s-sec s-sec--tight-top" aria-labelledby="zn-t">
+  {(Boolean(l.communes?.length) || l.travel || l.travelTime) && <section class="s-sec s-sec--tight-top" aria-labelledby="zn-t">
     <div class="wrap">
-      <div class="s-dark" style="align-items:stretch" data-reveal>
+      <div class:list={['s-dark', { 's-dark--col': !l.draft }]} style="align-items:stretch" data-reveal>
         <div class="s-dark__txt">
           <span class="s-dark__tag">Zone desservie</span>
           <h2 class="s-dark__t" id="zn-t">Où l’on se déplace</h2>
-          <ul class="s-communes">{l.communes.map((c) => <li>{c}</li>)}</ul>
-          <p class="s-travel"><Icon name="route" size={18} />{l.travel}</p>
+          {l.communes && l.communes.length > 0 && <ul class="s-communes">{l.communes.map((c) => <li>{c}</li>)}</ul>}
+          {l.travel && <p class="s-dark__p">{l.travel}</p>}
+          {l.travelTime && <p class="s-travel"><Icon name="route" size={18} />{l.travelTime}</p>}
         </div>
-        <div class="s-dark__vis" style="background:none"><Ph label="Plan de la zone · image statique, optionnelle" ratio="tall" dark /></div>
+        {l.draft && <div class="s-dark__vis" style="background:none"><Ph label="Plan de la zone · image statique, optionnelle" ratio="tall" dark /></div>}
       </div>
     </div>
-  </section>
+  </section>}
 
-  <Faq items={l.faq} title={l.faqTitle} contactHref="/#contact" />
+  {l.faq && l.faq.length > 0 && <Faq items={l.faq} title={l.faqTitle} contactHref="/#contact" />}
 
   <!-- Nous trouver -->
   <section class="s-sec s-sec--grey" aria-labelledby="nt-t">
     <div class="wrap">
-      <SecHead id="nt-t" title="Nous trouver" intro="Les mêmes informations que sur la fiche Google, écrites de la même façon partout." />
+      <SecHead id="nt-t" title="Nous trouver"
+               intro={l.googleProfile ? 'Les mêmes informations que sur la fiche Google, écrites de la même façon partout.' : undefined} />
       <div class="s-find">
         <div class="s-find__card" data-reveal>
           <dl class="s-info">
-            <div><dt>Adresse</dt><dd>{ADDRESS}</dd></div>
+            {l.address && <div><dt>Adresse</dt><dd>{l.address}</dd></div>}
             <div><dt>Téléphone</dt><dd><a href={`tel:${SITE.phoneE164}`}>{SITE.phone}</a></dd></div>
             <div><dt>E-mail</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
-            <div><dt>Horaires</dt><dd>{HOURS}</dd></div>
+            {l.hours && <div><dt>Horaires</dt><dd>{l.hours}</dd></div>}
           </dl>
-          <a class="link" style="color:var(--blue-aa)" href={GOOGLE_PROFILE.startsWith('http') ? GOOGLE_PROFILE : '#'}>Voir la fiche Google <span class="arr">→</span></a>
+          {l.googleProfile && <a class="link" style="color:var(--blue-aa)" href={l.googleProfile}>Voir la fiche Google <span class="arr">→</span></a>}
         </div>
-        <div data-reveal><Ph label="Plan · image statique, optionnelle" ratio="tall" white /></div>
+        {l.draft && <div data-reveal><Ph label="Plan · image statique, optionnelle" ratio="tall" white /></div>}
       </div>
     </div>
   </section>

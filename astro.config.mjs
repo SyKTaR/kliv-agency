@@ -32,6 +32,7 @@ const lastModified = new Map([
   ['/cookies', '2026-12-14'],
   ['/a-propos', about.dateModified],
   ...SERVICE_PAGES.filter((page) => page.dateModified).map(({ slug, dateModified }) => [`/services/${slug}`, dateModified]),
+  ...LOCAL_PAGES.filter((page) => page.dateModified).map(({ slug, dateModified }) => [`/${slug}`, dateModified]),
   ...Object.entries(articleDates).map(([slug, dates]) => [`/journal/${slug}`, dates.dateModified]),
 ]);
 
